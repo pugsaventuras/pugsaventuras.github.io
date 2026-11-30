@@ -157,7 +157,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
 
   function render() {
     const nm = NOMES[modo];
-    $("placar").innerHTML = `<span class="${modo === "dois" ? "joy" : ""}${vez === 0 ? " vez" : ""}">${nm[0]}: ${maos[0].length} 🁢</span><span class="${modo === "dois" ? "jane" : ""}${vez === 1 ? " vez" : ""}">${nm[1]}: ${maos[1].length} 🁢</span><span>Monte: ${monte.length}</span>`;
+    $("placar").innerHTML = `<span class="${modo === "dois" ? "joy" : ""}${vez === 0 ? " vez" : ""}">${nm[0]}: ${maos[0].length} pedras</span><span class="${modo === "dois" ? "jane" : ""}${vez === 1 ? " vez" : ""}">${nm[1]}: ${maos[1].length} pedras</span><span>Monte: ${monte.length}</span>`;
     // pedras do outro (de costas)
     const outro = modo === "vo" ? 1 : 1 - vez;
     $("oponente").innerHTML = `${nm[outro]}: ` + maos[outro].map(() => '<i class="do-costas"></i>').join("");
