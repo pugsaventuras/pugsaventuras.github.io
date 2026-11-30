@@ -112,7 +112,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
 // Deck: dar pão às carpas. Movimento das pessoas só com vídeo do Flow (regra 16); os peixinhos são figurinhas nadando.
 (() => {
   const $ = (id) => document.getElementById(id);
-  const LIBERA = Infinity; // ← por enquanto só a Joice; trocar pela data quando ela aprovar (jogo novo sai sábado/domingo, regra 19)
+  const LIBERA = Date.parse("2026-12-06T15:00:00Z"); // dom 06/12, 9h Texas / 12h Brasília (Joice 30/11; antes disso só a Joice)
   const QUEM = { biso: "👴 Biso", bisa: "👵 Bisa" };
   // [quem, texto, arquivo]
   const FALAS = {
