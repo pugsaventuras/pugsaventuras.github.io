@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O dominó do vô Joaquim | Pugs Aventuras</title>
+<meta name="description" content="Área da família no Clube Pugs Aventuras.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="Pugs Aventuras">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#d7f0fc">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header class="topo">
+<a class="marca" href="index.html" aria-label="Pugs Aventuras, página inicial"><img src="imagens/marca-pugs-aventuras.png" alt=""><span class="marca-nome">Pugs <span class="av">Aven</span><span class="tu">turas</span></span></a>
+<nav aria-label="Abas do site"><ul><li><a href="index.html">Episódios</a></li><li><a href="musiquinhas.html">Musiquinhas</a></li><li><a href="colorir.html">Para colorir</a></li><li><a href="datas-especiais.html">Datas especiais</a></li><li><a href="sobre-a-joy.html">Joy e Jane</a></li><li><a href="assinatura.html" class="clube">Clube</a></li><li><a href="entrar.html" class="entrar">Entrar</a></li></ul></nav>
+</header>
+<main>
+<style>
+.do-wrap{max-width:1100px;margin:0 auto}
+.do-fala{margin:0 auto 10px;box-shadow:0 3px 0 var(--marrom);background:#fffdf3;border:3px solid var(--marrom);border-radius:18px;padding:6px 12px;font:700 clamp(1rem,3.4vw,1.35rem) Fredoka,Arial,sans-serif;color:var(--marrom);text-align:center;min-height:1.6em}
+.do-fala .quem{color:#b05a2a}
+.do-placar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}
+.do-placar span{font:700 clamp(1rem,3vw,1.3rem) Fredoka,Arial,sans-serif;color:var(--marrom);background:#fff;border:3px solid var(--marrom);border-radius:16px;padding:4px 14px}
+.do-placar .vez{background:#fff3b0}
+.do-placar .joy{background:#d6ecff}.do-placar .jane{background:#ffe0ee}
+.do-mesa{position:relative;background:#c98f56 repeating-linear-gradient(176deg,transparent 0 34px,rgba(120,70,30,.18) 34px 37px);border:4px solid var(--marrom);border-radius:24px;box-shadow:0 5px 0 var(--marrom);padding:14px 10px;min-height:120px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;--t:clamp(17px,3.6vw,28px)}
+.do-mesa .vazia{font:700 clamp(1rem,3vw,1.3rem) Fredoka,Arial,sans-serif;color:#fff;-webkit-text-stroke:.6px var(--marrom)}
+.do-oponente{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 10px;font:700 1rem Fredoka,Arial,sans-serif;color:var(--marrom)}
+.do-costas{width:18px;height:34px;border-radius:5px;background:#4a2c17;border:2px solid #2d1a0c;display:inline-block}
+.do-mao{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 8px;--t:clamp(34px,8.5vw,54px)}
+.do-pedra{display:inline-flex;flex-direction:column;background:#fffdf6;border:3px solid #4a2c17;border-radius:12px;padding:2px;box-shadow:0 3px 0 #4a2c17;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:default}
+.do-mesa .do-pedra{border-width:2px;border-radius:8px;box-shadow:0 2px 0 #4a2c17;padding:1px}
+.do-mesa .do-pedra.nova{animation:do-entra .5s ease-out}
+@keyframes do-entra{from{transform:scale(1.5);opacity:.3}}
+.do-metade{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:var(--t);height:var(--t);padding:12%;gap:8%;box-sizing:border-box}
+.do-metade+.do-metade{border-top:2px solid #4a2c17}
+.do-pedra.deitada{flex-direction:row}.do-pedra.deitada .do-metade+.do-metade{border-top:0;border-left:2px solid #4a2c17}
+.do-bol{border-radius:50%}
+.do-mao .do-pedra{cursor:pointer}
+.do-mao .do-pedra.pode{animation:do-pisca 1.3s ease-in-out infinite}
+@keyframes do-pisca{50%{box-shadow:0 0 0 6px #ffd54a,0 3px 0 #4a2c17;transform:translateY(-4px)}}
+.do-mao .do-pedra.nao{opacity:.5}
+.do-mao .do-pedra.escolhida{box-shadow:0 0 0 6px #7bd36b,0 3px 0 #4a2c17;transform:translateY(-8px);animation:none}
+.do-ponta{font:700 clamp(1.4rem,4vw,2rem) Fredoka,Arial,sans-serif;background:#ffd54a;border:3px solid var(--marrom);border-radius:16px;box-shadow:0 3px 0 var(--marrom);padding:2px 12px;cursor:pointer;animation:do-pisca 1s infinite}
+.do-acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.do-acoes .pisca{animation:do-pisca 1.2s infinite}
+.do-modos{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:6px 0 14px}
+.do-modos button{font:700 clamp(1.1rem,3.6vw,1.4rem) Fredoka,Arial,sans-serif;color:var(--marrom);background:#fff;border:3px solid var(--marrom);border-radius:22px;padding:12px 20px;cursor:pointer;box-shadow:0 4px 0 var(--marrom);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:200px}
+.do-modos button small{font:500 .9rem Fredoka,Arial,sans-serif}
+.do-modos .ic{font-size:1.8rem}
+.do-cores{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0;font:600 1rem Fredoka,Arial,sans-serif;color:var(--marrom);--t:30px}
+.do-cores span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.do-fim{text-align:center;margin:12px auto;max-width:640px}
+.do-chuva{position:fixed;z-index:60;font-size:2.2rem;pointer-events:none;top:-50px;animation:do-cai 2.2s ease-in forwards}
+@keyframes do-cai{to{transform:translateY(110vh) rotate(300deg)}}
+@media (prefers-reduced-motion:reduce){.do-mao .do-pedra.pode,.do-ponta,.do-acoes .pisca{animation:none;box-shadow:0 0 0 6px #ffd54a}}
+</style>
+<div class="jogo-topo"><a class="botao" href="clube.html">← Clube</a><h1 class="jogo-titulo">O dominó do vô Joaquim</h1></div>
+<div id="esperando" class="cartao" style="text-align:center">Abrindo... 🐾</div>
+<div id="jogo" class="do-wrap" hidden>
+ <div class="do-fala" id="fala">Escolha uma brincadeira!</div>
+ <div id="escolha">
+  <div class="do-modos">
+   <button type="button" id="b-vo"><span class="ic">👴 × 👦</span>Jogar contra o vô Joaquim<small>Você joga no time do Ravi!</small></button>
+   <button type="button" id="b-dois"><span class="ic">🐶🐶</span>Time da Joy × Time da Jane<small>Para jogar de 2 no mesmo tablet</small></button>
+  </div>
+  <p style="text-align:center;font:600 1.05rem Fredoka,Arial,sans-serif;color:var(--marrom);margin:4px 0">Encoste a pedra que tem o MESMO número da ponta.<br>Conte as bolinhas! Cada número tem a sua cor:</p>
+  <div class="do-cores" id="cores"></div>
+ </div>
+ <div id="partida" hidden>
+  <div class="do-placar" id="placar"></div>
+  <div class="do-oponente" id="oponente"></div>
+  <div class="do-mesa" id="mesa"></div>
+  <div class="do-mao" id="mao"></div>
+  <div class="do-acoes">
+   <button type="button" class="botao rosa" id="comprar" hidden>🛒 Comprar uma pedra</button>
+   <button type="button" class="botao rosa" id="passar" hidden>➡️ Passar a vez</button>
+   <button type="button" class="botao" id="voltar">Mudar</button>
+  </div>
+ </div>
+ <div class="do-fim" id="fim" hidden>
+  <p class="festa-titulo" id="fim-txt" style="margin:0 0 8px">🎉</p>
+  <button type="button" class="botao rosa" id="denovo">Jogar de novo</button>
+  <button type="button" class="botao" id="outra">Outra brincadeira</button>
+ </div>
+</div>
+</main>
+
+<div class="colinas" aria-hidden="true"></div>
+<footer><div class="dentro">
+<div><img class="rodape-logo" src="imagens/marca-pugs-aventuras.png" alt=""><b>Pugs Aventuras</b><br><small>Uma história real cheia de amor.</small><br><small>As aventuras da Joy e da Jane, feitas com amor pela Joice e pelo Geraldo.</small></div>
+<div>YouTube: <a href="https://www.youtube.com/@PugsAventuras">@PugsAventuras</a><br>
+Instagram: <a href="https://www.instagram.com/pugsaventuras/">@pugsaventuras</a><br>
+<a class="botao zap" style="font-size:1rem;padding:6px 16px;margin:6px 0" href="https://wa.me/16505825298?text=Oi!%20Vim%20pelo%20site%20Pugs%20Aventuras%20%F0%9F%90%BE">💬 Fale com a gente no WhatsApp</a><br>
+Contato: <a href="mailto:pugsaventuras@gmail.com">pugsaventuras@gmail.com</a></div>
+<div><small>Episódio novo toda quarta-feira, 19h (Brasília).<br>Este site fala com os pais. 🐾<br>
+Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></div>
+</div></footer>
+<script src="supabase.js"></script>
+<script src="clube.js"></script>
+<script src="sons.js"></script>
+<script>
+// 🁫 O dominó do vô Joaquim (Joice 30/11): dominó de 0 a 6, cada número com as bolinhas de uma cor, como o que o vô ensinou o Ravi.
+// A criança joga no time do Ravi contra o vô (fácil: ele joga qualquer pedra que serve), ou 2 jogadores (Joy × Jane).
+// A voz conta o número que encostou (numero-0..6, voz da Joice). Falas do vô entram quando a Vozes fizer o clone (VOZ_VO).
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const LIBERA = Date.parse("2026-12-13T15:00:00Z"); // dom 13/12, 9h Texas / 12h Brasília (sugestão do Site; antes disso só a Joice)
+  const VOZ_VO = false; // ← true quando existirem sons/voz/domino-*.mp3 (voz do vô Joaquim clonada)
+  const COR = ["#fff", "#e53935", "#fb8c00", "#c9a400", "#43a047", "#1e88e5", "#8e24aa"];
+  const POS = { 0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  const FALAS = {
+    vamos: ["vo", "Vamos jogar dominó, criançada?", "domino-vamos-jogar"], suavez: ["vo", "Sua vez!", "domino-sua-vez"], minha: ["vo", "Agora é o vô!", "domino-minha-vez"],
+    conta: ["vo", "Conta as bolinhas!", "domino-conta"], tenho: ["vo", "Hum... essa eu tenho!", "domino-essa-eu-tenho"], compra: ["vo", "Não tem? Compra uma pedra!", "domino-compra"],
+    passo: ["vo", "Passo! O vô não tem essa.", "domino-passo"], bem: ["vo", "Muito bem!", "domino-muito-bem"], ganhou: ["vo", "Ganhou do vô! Igualzinho o Ravi!", "domino-ganhou"],
+    voganhou: ["vo", "Essa o vô ganhou! Vamos de novo?", "domino-vo-ganhou"], empate: ["vo", "Empatou! Vamos de novo?", "domino-empate"],
+    tjoy: ["", "O time da Joy ganhou! 🐶💙", "cp-time-joy"], tjane: ["", "O time da Jane ganhou! 🐶💗", "cp-time-jane"], tempate: ["", "Empate! Os dois times foram muito bem!", "cp-empate"],
+  };
+  const QUEM = { vo: "👴 Vô Joaquim" };
+  let audioAtual = null;
+  function falar(k, extra) {
+    const [q, txt, arq] = FALAS[k];
+    $("fala").innerHTML = (q ? `<span class="quem">${QUEM[q]}:</span> ` : "") + txt + (extra ? " " + extra : "");
+    const temVoz = q !== "vo" || VOZ_VO;
+    if (!temVoz || (typeof PugsSom !== "undefined" && PugsSom.ligado === false)) return;
+    try { if (audioAtual) audioAtual.pause(); audioAtual = new Audio("sons/voz/" + arq + ".mp3"); audioAtual.play().catch(() => {}); } catch (e) {}
+  }
+  const texto = (t) => { $("fala").innerHTML = t; };
+  const som = (f) => { try { if (typeof PugsSom !== "undefined" && PugsSom[f]) PugsSom[f](); } catch (e) {} };
+  const numero = (n) => { try { if (typeof PugsSom !== "undefined") PugsSom.numero(n); } catch (e) {} };
+
+  function metade(n) {
+    const d = document.createElement("span"); d.className = "do-metade";
+    for (let i = 0; i < 9; i++) { const b = document.createElement("i"); if (POS[n].includes(i)) { b.className = "do-bol"; b.style.background = COR[n]; } d.appendChild(b); }
+    return d;
+  }
+  function pedraEl(a, b, deitada, tag) {
+    const p = document.createElement(tag || "span"); if (tag === "button") p.type = "button";
+    p.className = "do-pedra" + (deitada ? " deitada" : ""); p.append(metade(a), metade(b));
+    p.setAttribute("aria-label", `pedra ${a} e ${b}`); return p;
+  }
+  // legenda das cores
+  for (let n = 0; n <= 6; n++) { const s = document.createElement("span"); const m = metade(n); m.style.border = "3px solid #4a2c17"; m.style.borderRadius = "8px"; m.style.background = "#fffdf6"; s.append(m, String(n)); $("cores").appendChild(s); }
+
+  let modo = "vo", mesa = [], maos = [[], []], monte = [], vez = 0, passes = 0, rodando = false, escolhida = null, fila = 0, novaIdx = -1;
+  const NOMES = { vo: ["👦 Ravi e você", "👴 Vô Joaquim"], dois: ["💙 Time da Joy", "💗 Time da Jane"] };
+  const embaralhar = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const L = () => mesa[0][0], R = () => mesa[mesa.length - 1][1];
+  const lados = (p) => { if (!mesa.length) return ["R"]; const s = []; if (p.includes(L())) s.push("L"); if (p.includes(R()) && !(L() === R() && s.length)) s.push("R"); return s; };
+  const jogaveis = (j) => maos[j].map((p, i) => (lados(p).length ? i : -1)).filter((i) => i >= 0);
+  const pontos = (j) => maos[j].reduce((s, p) => s + p[0] + p[1], 0);
+
+  function render() {
+    const nm = NOMES[modo];
+    $("placar").innerHTML = `<span class="${modo === "dois" ? "joy" : ""}${vez === 0 ? " vez" : ""}">${nm[0]}: ${maos[0].length} 🁢</span><span class="${modo === "dois" ? "jane" : ""}${vez === 1 ? " vez" : ""}">${nm[1]}: ${maos[1].length} 🁢</span><span>Monte: ${monte.length}</span>`;
+    // pedras do outro (de costas)
+    const outro = modo === "vo" ? 1 : 1 - vez;
+    $("oponente").innerHTML = `${nm[outro]}: ` + maos[outro].map(() => '<i class="do-costas"></i>').join("");
+    // mesa
+    const m = $("mesa"); m.innerHTML = "";
+    if (!mesa.length) m.innerHTML = '<span class="vazia">Coloque a primeira pedra! 👇</span>';
+    const escolhendo = escolhida !== null && lados(maos[vez][escolhida]).length > 1;
+    if (escolhendo) { const b = document.createElement("button"); b.type = "button"; b.className = "do-ponta"; b.textContent = "⬅ aqui"; b.onclick = () => jogar(vez, escolhida, "L"); m.appendChild(b); }
+    mesa.forEach((p, i) => { const e = pedraEl(p[0], p[1], p[0] !== p[1]); if (i === novaIdx) e.classList.add("nova"); m.appendChild(e); });
+    if (escolhendo) { const b = document.createElement("button"); b.type = "button"; b.className = "do-ponta"; b.textContent = "aqui ➡"; b.onclick = () => jogar(vez, escolhida, "R"); m.appendChild(b); }
+    // mão de quem joga (no modo vô, sempre a da criança)
+    const quem = modo === "vo" ? 0 : vez, mao = $("mao"); mao.innerHTML = "";
+    const minhaVez = rodando && (modo === "dois" || vez === 0);
+    const ok = minhaVez ? jogaveis(quem) : [];
+    maos[quem].forEach((p, i) => {
+      const e = pedraEl(p[0], p[1], false, "button");
+      if (minhaVez) e.classList.add(ok.includes(i) ? "pode" : "nao"); if (i === escolhida) e.classList.add("escolhida");
+      e.onclick = () => tocarPedra(i); mao.appendChild(e);
+    });
+    $("comprar").hidden = !(minhaVez && !ok.length && monte.length); $("comprar").classList.add("pisca");
+    $("passar").hidden = !(minhaVez && !ok.length && !monte.length); $("passar").classList.add("pisca");
+  }
+
+  function tocarPedra(i) {
+    if (!rodando || (modo === "vo" && vez !== 0)) return;
+    const s = lados(maos[vez][i]);
+    if (!s.length) { som("erro"); const pts = mesa.length ? (L() === R() ? `${L()}` : `${L()} ou ${R()}`) : ""; texto(`Essa não encosta. Procure uma pedra com ${pts} bolinhas! 🔎`); return; }
+    if (s.length === 1) return jogar(vez, i, s[0]);
+    escolhida = i; texto("Essa serve nas duas pontas! Toque onde quer colocar 👆"); render();
+  }
+
+  function jogar(j, i, lado) {
+    const p = maos[j][i]; let casou = null;
+    if (!mesa.length) { mesa.push(p); novaIdx = 0; }
+    else if (lado === "R") { casou = R(); mesa.push(p[0] === casou ? [p[0], p[1]] : [p[1], p[0]]); novaIdx = mesa.length - 1; }
+    else { casou = L(); mesa.unshift(p[1] === casou ? [p[0], p[1]] : [p[1], p[0]]); novaIdx = 0; }
+    maos[j].splice(i, 1); escolhida = null; passes = 0; som("pop");
+    if (casou !== null) numero(casou);
+    render();
+    if (!maos[j].length) return terminar(j);
+    proxima();
+  }
+
+  function comprar() {
+    if (!monte.length) return; maos[vez].push(monte.pop()); som("virar"); render();
+    if (jogaveis(vez).length) texto("Achou uma que serve? Ela está piscando! ✨"); else if (monte.length) texto("Ainda não serve... compre mais uma! 🛒"); else texto("Acabou o monte. Passe a vez! ➡️");
+  }
+  function passar() { passes++; if (passes >= 2) return bloqueado(); proxima(); }
+
+  function proxima() {
+    vez = 1 - vez; const f = ++fila;
+    if (modo === "dois") { render(); texto(vez === 0 ? "Vez do Time da Joy! 💙" : "Vez do Time da Jane! 💗"); return; }
+    if (vez === 0) { render(); setTimeout(() => { if (f === fila) falar(Math.random() < 0.5 ? "suavez" : "conta"); }, 900); return; }
+    render(); falar("minha");
+    setTimeout(() => turnoVo(f), 1700);
+  }
+  function turnoVo(f) {
+    if (f !== fila || !rodando) return;
+    let ok = jogaveis(1);
+    if (!ok.length && monte.length) { maos[1].push(monte.pop()); som("virar"); render(); return setTimeout(() => turnoVo(f), 900); }
+    if (!ok.length) { falar("passo"); passes++; if (passes >= 2) return setTimeout(bloqueado, 1500); return setTimeout(() => { if (f === fila) proxima(); }, 1800); }
+    const i = ok[Math.floor(Math.random() * ok.length)], s = lados(maos[1][i]); // o vô é fácil: joga qualquer uma que serve
+    falar("tenho"); setTimeout(() => { if (f === fila) jogar(1, i, s[Math.floor(Math.random() * s.length)]); }, 1100);
+  }
+
+  function chuva(simbs) { for (let i = 0; i < 26; i++) { const b = document.createElement("span"); b.className = "do-chuva"; b.textContent = simbs[i % simbs.length]; b.style.left = Math.random() * 96 + "vw"; b.style.animationDelay = Math.random() * 1.2 + "s"; document.body.appendChild(b); setTimeout(() => b.remove(), 3600); } }
+  function terminar(j, msg) {
+    rodando = false; ++fila; render();
+    let t;
+    if (modo === "vo") {
+      if (j === 0) { t = msg || "Você ganhou do vô Joaquim! Igualzinho o Ravi! 🎉"; falar("ganhou"); som("festa"); chuva(["⭐", "🎉", "🐾", "💛"]); }
+      else if (j === 1) { t = msg || "O vô Joaquim ganhou essa! Vamos de novo? 😄"; falar("voganhou"); }
+      else { t = "Empatou! 🤝"; falar("empate"); }
+    } else {
+      if (j === 0) { t = msg || "O Time da Joy ganhou! 💙"; falar("tjoy"); som("festa"); chuva(["💙", "⭐", "🐾"]); }
+      else if (j === 1) { t = msg || "O Time da Jane ganhou! 💗"; falar("tjane"); som("festa"); chuva(["💗", "⭐", "🐾"]); }
+      else { t = "Empate! 🤝"; falar("tempate"); }
+    }
+    $("fim-txt").textContent = t; $("fim").hidden = false; setTimeout(() => $("fim").scrollIntoView({ behavior: "smooth", block: "center" }), 300);
+  }
+  function bloqueado() { // ninguém consegue jogar: ganha quem tem menos bolinhas na mão
+    const a = pontos(0), b = pontos(1);
+    if (a === b) return terminar(-1);
+    const g = a < b ? 0 : 1;
+    terminar(g, (modo === "vo" ? (g === 0 ? "Ninguém tinha pedra... e você ganhou com menos bolinhas! 🎉" : "Ninguém tinha pedra... o vô ganhou com menos bolinhas! 😄") : (g === 0 ? "O Time da Joy ganhou com menos bolinhas! 💙" : "O Time da Jane ganhou com menos bolinhas! 💗")) + ` (${a} × ${b})`);
+  }
+
+  function comecar(m) {
+    modo = m; ++fila; const todas = []; for (let a = 0; a <= 6; a++) for (let b = a; b <= 6; b++) todas.push([a, b]);
+    embaralhar(todas); maos = [todas.slice(0, 7), todas.slice(7, 14)]; monte = todas.slice(14);
+    mesa = []; vez = 0; passes = 0; escolhida = null; novaIdx = -1; rodando = true;
+    $("escolha").hidden = true; $("fim").hidden = true; $("partida").hidden = false;
+    if (m === "vo") falar("vamos"); else texto("Vez do Time da Joy! 💙 Coloque a primeira pedra.");
+    render();
+  }
+  $("b-vo").onclick = () => comecar("vo");
+  $("b-dois").onclick = () => comecar("dois");
+  $("denovo").onclick = () => comecar(modo);
+  $("comprar").onclick = comprar; $("passar").onclick = passar;
+  const menu = () => { ++fila; rodando = false; $("fim").hidden = true; $("partida").hidden = true; $("escolha").hidden = false; texto("Escolha uma brincadeira!"); };
+  $("voltar").onclick = menu; $("outra").onclick = menu;
+  window.__domino = { get estado() { return { modo, mesa, maos, monte, vez, rodando }; }, jogaveis, lados };
+
+  const abrir = () => { $("esperando").hidden = true; $("jogo").hidden = false; };
+  const souAdmin = () => (typeof pugsSouAdmin === "function" ? pugsSouAdmin() : Promise.resolve(false));
+  pugsSoNoClube().then(async (f) => {
+    if (!f) return;
+    if (Date.now() < LIBERA && !(await souAdmin()) && !(await souAdmin())) { location.href = "clube.html"; return; } // por enquanto só a Joice
+    abrir();
+  });
+})();
+</script>
+
+</body></html>
