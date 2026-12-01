@@ -131,7 +131,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   const FALAS = {
     vamos: ["vo", "Vamos jogar dominó, criançada?", "domino-vamos-jogar"], suavez: ["vo", "Sua vez!", "domino-sua-vez"], minha: ["vo", "Agora é o vô!", "domino-minha-vez"],
     conta: ["vo", "Conta as bolinhas!", "domino-conta"], tenho: ["vo", "Hum... essa eu tenho!", "domino-essa-eu-tenho"], compra: ["vo", "Não tem? Compra uma pedra!", "domino-compra"],
-    passo: ["vo", "Passo! O vô não tem essa.", "domino-passo"], bem: ["vo", "Muito bem!", "domino-muito-bem"], ganhou: ["vo", "Ganhou do vô! Igualzinho o Ravi!", "domino-ganhou"],
+    passo: ["vo", "Passo! O vô não tem essa.", "domino-passo"], bem: ["vo", "Muito bem!", "domino-muito-bem"], ganhou: ["vo", "Ganhou do vô! Igual ao Ravi!", "domino-ganhou"],
     voganhou: ["vo", "Essa o vô ganhou! Vamos de novo?", "domino-vo-ganhou"], empate: ["vo", "Empatou! Vamos de novo?", "domino-empate"],
     tjoy: ["", "O time da Joy ganhou! 🐶💙", "cp-time-joy"], tjane: ["", "O time da Jane ganhou! 🐶💗", "cp-time-jane"], tempate: ["", "Empate! Os dois times foram muito bem!", "cp-empate"],
   };
@@ -277,7 +277,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     rodando = false; ++fila; clearTimeout(dicaT); render();
     let t;
     if (modo === "vo") {
-      if (j === 0) { t = msg || "Você ganhou do vô Joaquim! Igualzinho o Ravi! 🎉"; falar("ganhou"); som("festa"); chuva(["⭐", "🎉", "🐾", "💛"]); }
+      if (j === 0) { t = msg || "Você ganhou do vô Joaquim! Igual ao Ravi! 🎉"; falar("ganhou"); som("festa"); chuva(["⭐", "🎉", "🐾", "💛"]); }
       else if (j === 1) { t = msg || "O vô Joaquim ganhou essa! Vamos de novo? 😄"; falar("voganhou"); }
       else { t = "Empatou! 🤝"; falar("empate"); }
     } else {
