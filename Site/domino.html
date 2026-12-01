@@ -171,7 +171,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   $("n-aprender").onclick = () => poeNivel("aprender"); $("n-desafio").onclick = () => poeNivel("desafio"); pintaNivel();
 
   let modo = "vo", mesa = [], maos = [[], []], monte = [], bagunca = [], vez = 0, passes = 0, rodando = false, escolhida = null, fila = 0, novaIdx = -1, dica = false, dicaT = 0;
-  const NOMES = { vo: ["👦 Ravi e você", "👴 Vô Joaquim"], dois: ["💙 Time da Joy", "💗 Time da Jane"] };
+  const NOMES = { vo: ["Ravi e você", "Vô Joaquim"], dois: ["💙 Time da Joy", "💗 Time da Jane"] };
   const embaralhar = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const L = () => mesa[0][0], R = () => mesa[mesa.length - 1][1];
   const lados = (p) => { if (!mesa.length) return ["R"]; const s = []; if (p.includes(L())) s.push("L"); if (p.includes(R()) && !(L() === R() && s.length)) s.push("R"); return s; };
