@@ -301,7 +301,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     else if (lado === "R") { casou = R(); mesa.push(p[0] === casou ? [p[0], p[1]] : [p[1], p[0]]); novaIdx = mesa.length - 1; }
     else { casou = L(); mesa.unshift(p[1] === casou ? [p[0], p[1]] : [p[1], p[0]]); novaIdx = 0; }
     maos[j].splice(i, 1); escolhida = null; passes = 0; som("pop");
-    if (casou !== null) { numero(casou); const fc = fila; setTimeout(() => { if (fc === fila || fc + 1 === fila) cor(casou); }, 750); }
+    if (casou !== null) { numero(casou); const fc = fila; if (maos[j].length > 0) setTimeout(() => { if (fc === fila || fc + 1 === fila) cor(casou); }, 750); } // na última pedra só o número, para não encavalar com o Ravi
     render();
     if (!maos[j].length) return terminar(j);
     proxima();
@@ -339,11 +339,11 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     rodando = false; ++fila; clearTimeout(dicaT); render();
     let t;
     if (modo === "vo") {
-      if (j === 0) { t = (msg ? msg + " " : "") + "👑 Agora você é o Rei do Dominó, igual ao Ravi!"; sequencia([ // o Ravi de verdade (voz das Vozes, 30/11): "Bati!" / "Ganhei do vô!", o vô, e "Eu sou o Rei do Dominó!"
+      if (j === 0) { t = (msg ? msg + " " : "") + "👑 Agora você é o Rei do Dominó, igual ao Ravi!"; setTimeout(() => sequencia([ // o Ravi de verdade (voz das Vozes, 30/11): "Bati!" / "Ganhei do vô!", o vô, e "Eu sou o Rei do Dominó!"
         msg ? [RAVI + "Ganhei do vô!", "ravi-ganhei-do-vo"] : [RAVI + "Bati!", "ravi-bati"],
         [`<span class="quem">${QUEM.vo}:</span> Ganhou do vô! Agora você é o Rei do Dominó! 👑`, "domino-rei"],
         [RAVI + "Eu sou o Rei do Dominó! 👑", "ravi-rei-do-domino"],
-      ]); som("festa"); chuva(["👑", "⭐", "🎉", "💛"]); } // o Ravi dizia "Eu sou o Rei do Dominó!" (Joice 30/11)
+      ]), 900); som("festa"); chuva(["👑", "⭐", "🎉", "💛"]); } // o Ravi dizia "Eu sou o Rei do Dominó!" (Joice 30/11)
       else if (j === 1) { t = msg || "O vô Joaquim ganhou essa! Vamos de novo? 😄"; falar("voganhou"); }
       else { t = "Empatou! 🤝"; falar("empate"); }
     } else {
