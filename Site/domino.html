@@ -26,7 +26,8 @@
 .do-fala .quem{color:#b05a2a}
 .do-lado{display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0}
 .do-lado.virado{transform:rotate(180deg)}
-.do-rotulo{font:700 clamp(1rem,3vw,1.25rem) Fredoka,Arial,sans-serif;color:var(--marrom);background:#fff;border:3px solid var(--marrom);border-radius:16px;padding:3px 14px}
+.do-rotulo{font:700 clamp(1rem,3vw,1.25rem) Fredoka,Arial,sans-serif;color:var(--marrom);background:#fff;border:3px solid var(--marrom);border-radius:16px;padding:3px 14px;display:flex;align-items:center;gap:10px}
+.do-rotulo img{width:clamp(52px,10vw,76px);height:clamp(52px,10vw,76px);border-radius:50%;border:3px solid var(--marrom);background:#fff;margin:-10px 0 -10px -10px;box-shadow:0 2px 0 var(--marrom)}
 .do-rotulo.joy{background:#d6ecff}.do-rotulo.jane{background:#ffe0ee}
 .do-rotulo.vez{background:#fff3b0;animation:do-pulsa 1.4s ease-in-out infinite}
 @keyframes do-pulsa{50%{transform:scale(1.06)}}
@@ -81,7 +82,7 @@
    <button type="button" id="n-desafio" aria-pressed="false">💪 Desafio <small>(sem ajuda)</small></button>
   </div>
   <div class="do-modos">
-   <button type="button" id="b-vo"><span class="ic">👴 × 👦</span>Jogar contra o vô Joaquim<small>Você joga no time do Ravi!</small></button>
+   <button type="button" id="b-vo"><span class="ic"><img src="imagens/jogos/domino-vo.png" alt="" style="width:54px;height:54px;border-radius:50%;border:3px solid var(--marrom);vertical-align:middle"> × <img src="imagens/jogos/domino-ravi.png" alt="" style="width:54px;height:54px;border-radius:50%;border:3px solid var(--marrom);vertical-align:middle"></span>Jogar contra o vô Joaquim<small>Você joga no time do Ravi!</small></button>
    <button type="button" id="b-dois"><span class="ic">🐶🐶</span>Time da Joy × Time da Jane<small>Para 2: um de frente para o outro, com o tablet na mesa</small></button>
   </div>
   <p style="text-align:center;font:600 1.05rem Fredoka,Arial,sans-serif;color:var(--marrom);margin:4px 0">Encoste a pedra que tem o MESMO número da ponta.<br>Conte as bolinhas! Cada número tem a sua cor:</p>
@@ -123,7 +124,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
 (() => {
   const $ = (id) => document.getElementById(id);
   const LIBERA = Date.parse("2026-12-13T15:00:00Z"); // dom 13/12, 9h Texas / 12h Brasília (sugestão do Site; antes disso só a Joice)
-  const VOZ_VO = false; // ← true quando existirem sons/voz/domino-*.mp3 (voz do vô Joaquim clonada)
+  const VOZ_VO = true; // voz do vô Joaquim clonada (Vozes, 30/11: Vo Joaquim v2, Eleven v4)
   const DICA_MS = 12000;
   const COR = ["#fff", "#e53935", "#fb8c00", "#c9a400", "#43a047", "#1e88e5", "#8e24aa"];
   const POS = { 0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
@@ -146,6 +147,9 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   const texto = (t) => { $("fala").innerHTML = t; };
   const som = (f) => { try { if (typeof PugsSom !== "undefined" && PugsSom[f]) PugsSom[f](); } catch (e) {} };
   const numero = (n) => { try { if (typeof PugsSom !== "undefined") PugsSom.numero(n); } catch (e) {} };
+  const NOME_COR = ["", "vermelho", "laranja", "amarelo", "verde", "azul", "roxo"];
+  let audioCor = null;
+  const cor = (n) => { if (!n || (typeof PugsSom !== "undefined" && PugsSom.ligado === false)) return; try { audioCor = new Audio("sons/voz/cor-" + NOME_COR[n] + ".mp3"); audioCor.play().catch(() => {}); } catch (e) {} }; // a Joy fala a cor da bolinha (Joice 30/11)
 
   function metade(n) {
     const d = document.createElement("span"); d.className = "do-metade";
@@ -158,7 +162,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     p.setAttribute("aria-label", `pedra ${a} e ${b}`); return p;
   }
   const costas = (tag) => { const c = document.createElement(tag || "i"); c.className = "do-costas"; if (tag === "button") { c.type = "button"; c.setAttribute("aria-label", "pedra virada do monte"); } return c; };
-  for (let n = 0; n <= 6; n++) { const s = document.createElement("span"); const m = metade(n); m.style.border = "3px solid #4a2c17"; m.style.borderRadius = "8px"; m.style.background = "#fffdf6"; s.append(m, String(n)); $("cores").appendChild(s); }
+  for (let n = 0; n <= 6; n++) { const s = document.createElement("span"); const m = metade(n); m.style.border = "3px solid #4a2c17"; m.style.borderRadius = "8px"; m.style.background = "#fffdf6"; s.append(m, String(n)); s.style.cursor = "pointer"; s.onclick = () => { numero(n); setTimeout(() => cor(n), 750); }; $("cores").appendChild(s); }
 
   // nível
   let nivel = "aprender"; try { nivel = localStorage.getItem("pugs-domino-nivel") || "aprender"; } catch (e) {}
@@ -202,7 +206,8 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     [0, 1].forEach((j) => {
       const r = $("rot" + j), minha = rodando && vez === j;
       r.className = "do-rotulo" + (modo === "dois" ? (j === 0 ? " joy" : " jane") : "") + (minha ? " vez" : "");
-      r.textContent = `${nm[j]} · ${maos[j].length} pedras` + (minha && humano(j) ? " · Sua vez!" : minha ? " · jogando..." : "");
+      const foto = modo === "vo" ? `<img src="imagens/jogos/domino-${j === 0 ? "ravi" : "vo"}.png" alt="">` : "";
+      r.innerHTML = foto + `<span>${nm[j]} · ${maos[j].length} pedras` + (minha && humano(j) ? " · Sua vez!" : minha ? " · jogando..." : "") + "</span>";
       $("passar" + j).hidden = true;
       renderMao(j);
     });
@@ -234,7 +239,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     else if (lado === "R") { casou = R(); mesa.push(p[0] === casou ? [p[0], p[1]] : [p[1], p[0]]); novaIdx = mesa.length - 1; }
     else { casou = L(); mesa.unshift(p[1] === casou ? [p[0], p[1]] : [p[1], p[0]]); novaIdx = 0; }
     maos[j].splice(i, 1); escolhida = null; passes = 0; som("pop");
-    if (casou !== null) numero(casou);
+    if (casou !== null) { numero(casou); const fc = fila; setTimeout(() => { if (fc === fila || fc + 1 === fila) cor(casou); }, 750); }
     render();
     if (!maos[j].length) return terminar(j);
     proxima();
@@ -254,9 +259,9 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   function proxima() {
     vez = 1 - vez; const f = ++fila; dica = false; clearTimeout(dicaT);
     if (modo === "dois") { render(); armaDica(); texto(vez === 0 ? "Vez do Time da Joy! 💙" : "Vez do Time da Jane! 💗"); return; }
-    if (vez === 0) { render(); armaDica(); setTimeout(() => { if (f === fila) falar(Math.random() < 0.5 ? "suavez" : "conta"); }, 900); return; }
-    render(); falar("minha");
-    setTimeout(() => turnoVo(f), 1700);
+    if (vez === 0) { render(); armaDica(); setTimeout(() => { if (f === fila) falar(!jogaveis(0).length && monte.length ? "compra" : Math.random() < 0.5 ? "suavez" : "conta"); }, 1700); return; }
+    render(); setTimeout(() => { if (f === fila) falar("minha"); }, 1600);
+    setTimeout(() => turnoVo(f), 3300);
   }
   function turnoVo(f) {
     if (f !== fila || !rodando) return;
