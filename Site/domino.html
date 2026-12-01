@@ -328,7 +328,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     rodando = false; ++fila; clearTimeout(dicaT); render();
     let t;
     if (modo === "vo") {
-      if (j === 0) { t = (msg ? msg + " " : "") + "👑 Agora você é o Rei do Dominó, igual ao Ravi!"; falar("ganhou"); som("festa"); chuva(["👑", "⭐", "🎉", "💛"]); } // o Ravi dizia "Eu sou o Rei do Dominó!" (Joice 30/11)
+      if (j === 0) { t = (msg ? msg + " " : "") + "👑 Agora você é o Rei do Dominó, igual ao Ravi!"; falaVo("Ganhou do vô! Agora você é o Rei do Dominó! 👑", "domino-rei", "domino-ganhou"); som("festa"); chuva(["👑", "⭐", "🎉", "💛"]); } // o Ravi dizia "Eu sou o Rei do Dominó!" (Joice 30/11)
       else if (j === 1) { t = msg || "O vô Joaquim ganhou essa! Vamos de novo? 😄"; falar("voganhou"); }
       else { t = "Empatou! 🤝"; falar("empate"); }
     } else {
