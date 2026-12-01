@@ -83,7 +83,7 @@
  <div id="escolha">
   <div class="do-nivel">Nível:
    <button type="button" id="n-aprender" aria-pressed="true">🌱 Aprender <small>(as pedras piscam)</small></button>
-   <button type="button" id="n-desafio" aria-pressed="false">💪 Desafio <small>(sem ajuda)</small></button>
+   <button type="button" id="n-desafio" aria-pressed="false">💪 Desafio <small>(nada pisca)</small></button>
   </div>
   <div class="do-modos">
    <button type="button" id="b-vo"><span class="ic"><img src="imagens/jogos/domino-vo.png" alt="" style="width:54px;height:54px;border-radius:50%;border:3px solid var(--marrom);vertical-align:middle"> × <img src="imagens/jogos/domino-ravi.png" alt="" style="width:54px;height:54px;border-radius:50%;border:3px solid var(--marrom);vertical-align:middle"></span>Jogar contra o vô Joaquim<small>Você joga no time do Ravi!</small></button>
@@ -139,7 +139,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     voganhou: ["vo", "Essa o vô ganhou! Vamos de novo?", "domino-vo-ganhou"], empate: ["vo", "Empatou! Vamos de novo?", "domino-empate"],
     tjoy: ["", "O time da Joy ganhou! 🐶💙", "cp-time-joy"], tjane: ["", "O time da Jane ganhou! 🐶💗", "cp-time-jane"], tempate: ["", "Empate! Os dois times foram muito bem!", "cp-empate"],
   };
-  const QUEM = { vo: "👴 Vô Joaquim" };
+  const QUEM = { vo: '<img src="imagens/jogos/domino-vo.png" alt="" style="width:1.7em;height:1.7em;border-radius:50%;border:2px solid var(--marrom);vertical-align:middle;margin:-4px 4px 0 0">Vô Joaquim' }; // sem emoji de velhinho: o vô é jovem (Joice 30/11)
   let audioAtual = null;
   function falar(k, extra) {
     const [q, txt, arq] = FALAS[k];
@@ -161,8 +161,9 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   function pedir(quem) { // o vô ensina: diz o número que a criança tem que procurar (Joice 30/11)
     const a = Math.min(L(), R()), b = Math.max(L(), R());
     const html = a === b ? `Sua vez! Você tem ${etiqueta(a)}?` : `Sua vez! Procura ${etiqueta(a)} ou ${etiqueta(b)}!`;
-    if (modo === "vo") falaVo(html, a === b ? `domino-pede-${a}` : `domino-pede-${a}-${b}`, "domino-sua-vez");
-    else texto((quem === 0 ? "💙 Time da Joy: " : "💗 Time da Jane: ") + html.replace("Sua vez! ", ""));
+    const arq = a === b ? `domino-pede-${a}` : `domino-pede-${a}-${b}`;
+    if (modo === "vo") falaVo(html, arq, "domino-sua-vez");
+    else falaVo((quem === 0 ? "💙 Time da Joy, " : "💗 Time da Jane, ") + html.replace("Sua vez! ", "s").replace(/^(💙 Time da Joy, |💗 Time da Jane, )s/, "$1").replace(/, (V|P)/, (m, l) => ", " + l.toLowerCase()), arq, "domino-sua-vez"); // o vô ajuda os 2 times (Joice 30/11)
   }
   let audioCor = null;
   const cor = (n) => { if (!n || (typeof PugsSom !== "undefined" && PugsSom.ligado === false)) return; try { audioCor = new Audio("sons/voz/cor-" + NOME_COR[n] + ".mp3"); audioCor.play().catch(() => {}); } catch (e) {} }; // a Joy fala a cor da bolinha (Joice 30/11)
@@ -198,7 +199,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
 
   function armaDica() {
     clearTimeout(dicaT); dica = false;
-    if (nivel === "desafio" && rodando && humano(vez)) { const f = fila; dicaT = setTimeout(() => { if (f === fila && rodando) { dica = true; render(); texto("Precisa de ajuda? Olha a pedra piscando! ✨"); } }, DICA_MS); }
+    // Desafio: nada pisca, nem com demora (Joice 30/11: "se quiser subir de nível tem que deixar sem piscar"); a ajuda é o vô dizendo o número
   }
 
   function renderMao(j) {
@@ -363,7 +364,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
         if (vez === 1) { falaVo(`Eu tenho ${nomeP}! O vô começa.`, dobra ? `domino-comeca-vo-${inicio[0]}` : "domino-comeca-vo", "domino-minha-vez"); setTimeout(() => turnoVo(f), 2600); }
         else falaVo(`Você tem ${nomeP}! Você começa: coloque ela na mesa.`, dobra ? `domino-comeca-voce-${inicio[0]}` : "domino-comeca-voce", "domino-sua-vez");
       }, 2600);
-    } else texto(`${vez === 0 ? "💙 O Time da Joy" : "💗 O Time da Jane"} tem ${nomeP} e começa!`);
+    } else falaVo(`${vez === 0 ? "O Time da Joy 💙" : "O Time da Jane 💗"} tem ${nomeP} e começa!`, "domino-vamos-jogar", null);
   }
   $("b-vo").onclick = () => comecar("vo");
   $("b-dois").onclick = () => comecar("dois");
