@@ -163,7 +163,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     const html = a === b ? `Sua vez! Você tem ${etiqueta(a)}?` : `Sua vez! Procura ${etiqueta(a)} ou ${etiqueta(b)}!`;
     const arq = a === b ? `domino-pede-${a}` : `domino-pede-${a}-${b}`;
     if (modo === "vo") falaVo(html, arq, "domino-sua-vez");
-    else falaVo((quem === 0 ? "💙 Time da Joy, " : "💗 Time da Jane, ") + html.replace("Sua vez! ", "s").replace(/^(💙 Time da Joy, |💗 Time da Jane, )s/, "$1").replace(/, (V|P)/, (m, l) => ", " + l.toLowerCase()), arq, "domino-sua-vez"); // o vô ajuda os 2 times (Joice 30/11)
+    else { const corpo = html.replace("Sua vez! ", ""); falaVo((quem === 0 ? "💙 Time da Joy, " : "💗 Time da Jane, ") + corpo.charAt(0).toLowerCase() + corpo.slice(1), arq, "domino-sua-vez"); } // o vô ajuda os 2 times (Joice 30/11)
   }
   let audioCor = null;
   const cor = (n) => { if (!n || (typeof PugsSom !== "undefined" && PugsSom.ligado === false)) return; try { audioCor = new Audio("sons/voz/cor-" + NOME_COR[n] + ".mp3"); audioCor.play().catch(() => {}); } catch (e) {} }; // a Joy fala a cor da bolinha (Joice 30/11)
