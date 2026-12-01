@@ -38,7 +38,7 @@
 .do-mesa .do-pedra .do-metade{width:auto;height:auto;flex:1 1 0;min-width:0;min-height:0}
 .do-mesa .do-pedra.alvo{cursor:pointer;animation:do-pisca 1s ease-in-out infinite;z-index:2}
 .do-mesa .vazia{font:700 clamp(1rem,3vw,1.3rem) Fredoka,Arial,sans-serif;color:#fff;-webkit-text-stroke:.6px var(--marrom)}
-.do-monte{flex:0 1 230px;min-height:120px;background:#b77a45;border:4px solid var(--marrom);border-radius:24px;box-shadow:0 5px 0 var(--marrom);padding:10px 12px 22px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;position:relative}
+.do-monte{flex:0 1 190px;min-height:120px;background:#b77a45;border:4px solid var(--marrom);border-radius:24px;box-shadow:0 5px 0 var(--marrom);padding:10px 12px 22px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;position:relative}
 .do-monte::after{content:"monte";position:absolute;bottom:2px;left:0;right:0;text-align:center;font:700 .85rem Fredoka,Arial,sans-serif;color:#fff3dc}
 .do-monte .do-costas{margin:-4px -3px}
 @media (max-width:640px){.do-monte{flex-basis:100%;min-height:70px}}
@@ -127,7 +127,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
 // A voz conta o número que encostou (numero-0..6, voz da Joice). Falas do vô entram quando a Vozes fizer o clone (VOZ_VO).
 (() => {
   const $ = (id) => document.getElementById(id);
-  const LIBERA = Date.parse("2026-12-13T15:00:00Z"); // dom 13/12, 9h Texas / 12h Brasília (sugestão do Site; antes disso só a Joice)
+  const LIBERA = Date.parse("2026-12-02T22:00:00Z"); // qua 02/12, 16h Texas / 19h Brasília, junto com o Ep. 9 do vô Joaquim (Joice 30/11; antes disso só a Joice)
   const VOZ_VO = true; // voz do vô Joaquim clonada (Vozes, 30/11: Vo Joaquim v2, Eleven v4)
   const DICA_MS = 12000;
   const COR = ["#fff", "#e53935", "#fb8c00", "#c9a400", "#43a047", "#1e88e5", "#8e24aa"];
@@ -241,7 +241,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     const m = $("mesa"); m.innerHTML = "";
     if (!mesa.length) { m.style.height = ""; m.innerHTML = '<span class="vazia">Coloque a primeira pedra!</span>'; return; }
     const W = m.clientWidth || 600, M = 10, g = 3;
-    const u = Math.max(14, Math.min(28, Math.floor((W - 2 * M) / 17)));
+    const u = Math.max(20, Math.min(44, Math.floor((W - 2 * M) / 12))); // pedras grandes na mesa (Joice 30/11: "não enxergo as bolinhas")
     const escolhendo = escolhida !== null && lados(maos[vez][escolhida]).length > 1;
     let x = M, y = M + u, dir = 1, col = 0, colLeft = 0, colTop = 0, fundo = 0;
     const poe = (i, p, left, top, w, h, deitada, inverte) => {
