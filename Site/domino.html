@@ -149,6 +149,17 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     try { if (audioAtual) audioAtual.pause(); audioAtual = new Audio("sons/voz/" + arq + ".mp3"); audioAtual.play().catch(() => {}); } catch (e) {}
   }
   const texto = (t) => { $("fala").innerHTML = t; };
+  const RAVI = '<span class="quem"><img src="imagens/jogos/domino-ravi.png" alt="" style="width:1.7em;height:1.7em;border-radius:50%;border:2px solid var(--marrom);vertical-align:middle;margin:-4px 4px 0 0">Ravi:</span> ';
+  function sequencia(itens) { // várias falas uma depois da outra: [[html do balão, arquivo], ...]
+    let k = 0;
+    const prox = () => {
+      if (k >= itens.length) return;
+      const [html, arq] = itens[k++]; if (html) $("fala").innerHTML = html;
+      if (typeof PugsSom !== "undefined" && PugsSom.ligado === false) { if (k < itens.length) setTimeout(prox, 1400); return; }
+      try { if (audioAtual) audioAtual.pause(); const a = new Audio("sons/voz/" + arq + ".mp3"); audioAtual = a; let foi = false; const seg = () => { if (!foi) { foi = true; setTimeout(prox, 250); } }; a.onended = seg; a.onerror = seg; a.play().catch(seg); } catch (e) { setTimeout(prox, 1400); }
+    };
+    prox();
+  }
   function falaVo(html, arq, reserva) { // fala do vô com arquivo montado na hora (ex.: domino-pede-1-3); se não existir ainda, toca a reserva
     $("fala").innerHTML = `<span class="quem">${QUEM.vo}:</span> ` + html;
     if (!VOZ_VO || (typeof PugsSom !== "undefined" && PugsSom.ligado === false)) return;
@@ -328,7 +339,11 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     rodando = false; ++fila; clearTimeout(dicaT); render();
     let t;
     if (modo === "vo") {
-      if (j === 0) { t = (msg ? msg + " " : "") + "👑 Agora você é o Rei do Dominó, igual ao Ravi!"; falaVo("Ganhou do vô! Agora você é o Rei do Dominó! 👑", "domino-rei", "domino-ganhou"); som("festa"); chuva(["👑", "⭐", "🎉", "💛"]); } // o Ravi dizia "Eu sou o Rei do Dominó!" (Joice 30/11)
+      if (j === 0) { t = (msg ? msg + " " : "") + "👑 Agora você é o Rei do Dominó, igual ao Ravi!"; sequencia([ // o Ravi de verdade (voz das Vozes, 30/11): "Bati!" / "Ganhei do vô!", o vô, e "Eu sou o Rei do Dominó!"
+        msg ? [RAVI + "Ganhei do vô!", "ravi-ganhei-do-vo"] : [RAVI + "Bati!", "ravi-bati"],
+        [`<span class="quem">${QUEM.vo}:</span> Ganhou do vô! Agora você é o Rei do Dominó! 👑`, "domino-rei"],
+        [RAVI + "Eu sou o Rei do Dominó! 👑", "ravi-rei-do-domino"],
+      ]); som("festa"); chuva(["👑", "⭐", "🎉", "💛"]); } // o Ravi dizia "Eu sou o Rei do Dominó!" (Joice 30/11)
       else if (j === 1) { t = msg || "O vô Joaquim ganhou essa! Vamos de novo? 😄"; falar("voganhou"); }
       else { t = "Empatou! 🤝"; falar("empate"); }
     } else {
