@@ -32,7 +32,11 @@
 .do-rotulo.vez{background:#fff3b0;animation:do-pulsa 1.4s ease-in-out infinite}
 @keyframes do-pulsa{50%{transform:scale(1.06)}}
 .do-centro{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
-.do-mesa{flex:1 1 420px;position:relative;background:#c98f56 repeating-linear-gradient(176deg,transparent 0 34px,rgba(120,70,30,.18) 34px 37px);border:4px solid var(--marrom);border-radius:24px;box-shadow:0 5px 0 var(--marrom);padding:14px 10px;min-height:120px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;--t:clamp(17px,3.6vw,28px)}
+.do-mesa{flex:1 1 420px;position:relative;background:#c98f56 repeating-linear-gradient(176deg,transparent 0 34px,rgba(120,70,30,.18) 34px 37px);border:4px solid var(--marrom);border-radius:24px;box-shadow:0 5px 0 var(--marrom);padding:0;min-height:120px;box-sizing:border-box}
+.do-mesa .vazia{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.do-mesa .do-pedra{position:absolute;box-sizing:border-box;padding:0}
+.do-mesa .do-pedra .do-metade{width:auto;height:auto;flex:1 1 0;min-width:0;min-height:0}
+.do-mesa .do-pedra.alvo{cursor:pointer;animation:do-pisca 1s ease-in-out infinite;z-index:2}
 .do-mesa .vazia{font:700 clamp(1rem,3vw,1.3rem) Fredoka,Arial,sans-serif;color:#fff;-webkit-text-stroke:.6px var(--marrom)}
 .do-monte{flex:0 1 230px;min-height:120px;background:#b77a45;border:4px solid var(--marrom);border-radius:24px;box-shadow:0 5px 0 var(--marrom);padding:10px 12px 22px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;position:relative}
 .do-monte::after{content:"monte";position:absolute;bottom:2px;left:0;right:0;text-align:center;font:700 .85rem Fredoka,Arial,sans-serif;color:#fff3dc}
@@ -211,13 +215,8 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       $("passar" + j).hidden = true;
       renderMao(j);
     });
-    // mesa
-    const m = $("mesa"); m.innerHTML = "";
-    if (!mesa.length) m.innerHTML = '<span class="vazia">Coloque a primeira pedra!</span>';
-    const escolhendo = escolhida !== null && lados(maos[vez][escolhida]).length > 1;
-    if (escolhendo) { const b = document.createElement("button"); b.type = "button"; b.className = "do-ponta"; b.textContent = "⬅ aqui"; b.onclick = () => jogar(vez, escolhida, "L"); m.appendChild(b); }
-    mesa.forEach((p, i) => { const e = pedraEl(p[0], p[1], p[0] !== p[1]); if (i === novaIdx) e.classList.add("nova"); m.appendChild(e); });
-    if (escolhendo) { const b = document.createElement("button"); b.type = "button"; b.className = "do-ponta"; b.textContent = "aqui ➡"; b.onclick = () => jogar(vez, escolhida, "R"); m.appendChild(b); }
+    // mesa: a corrente anda em "U" (vai até a borda, desce virando e volta), sempre com só 2 pontas (Joice 30/11)
+    desenharMesa();
     // monte: pedras viradas e bagunçadas
     const mt = $("monte"); mt.innerHTML = "";
     const minha = rodando && humano(vez), precisa = minha && !jogaveis(vez).length;
@@ -225,12 +224,50 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     monte.forEach((_, i) => { const c = costas("button"); const g = bagunca[i] || [0, 0, 0]; c.style.transform = `rotate(${g[0]}deg) translate(${g[1]}px,${g[2]}px)`; c.onclick = () => comprar(); mt.appendChild(c); });
   }
 
+
+  function desenharMesa() {
+    const m = $("mesa"); m.innerHTML = "";
+    if (!mesa.length) { m.style.height = ""; m.innerHTML = '<span class="vazia">Coloque a primeira pedra!</span>'; return; }
+    const W = m.clientWidth || 600, M = 10, g = 3;
+    const u = Math.max(14, Math.min(28, Math.floor((W - 2 * M) / 17)));
+    const escolhendo = escolhida !== null && lados(maos[vez][escolhida]).length > 1;
+    let x = M, y = M + u, dir = 1, col = 0, colLeft = 0, colTop = 0, fundo = 0;
+    const poe = (i, p, left, top, w, h, deitada, inverte) => {
+      const a = inverte ? p[1] : p[0], b = inverte ? p[0] : p[1];
+      const e = pedraEl(a, b, deitada); e.style.left = left + "px"; e.style.top = top + "px"; e.style.width = w + "px"; e.style.height = h + "px";
+      if (i === novaIdx) e.classList.add("nova");
+      if (escolhendo && (i === 0 || i === mesa.length - 1)) { e.classList.add("alvo"); const lado = i === 0 ? "L" : "R"; e.onclick = () => jogar(vez, escolhida, lado); }
+      m.appendChild(e); fundo = Math.max(fundo, top + h);
+    };
+    mesa.forEach((p, i) => {
+      const dobre = p[0] === p[1];
+      if (col === 0) {
+        const L = dobre ? u : 2 * u;
+        const cabe = dir > 0 ? x + L <= W - M - u - g : x - L >= M + u + g;
+        if (cabe || i === 0) {
+          if (dobre) poe(i, p, dir > 0 ? x : x - u, y - u, u, 2 * u, false, false); // dobre atravessado
+          else poe(i, p, dir > 0 ? x : x - 2 * u, y - u / 2, 2 * u, u, true, dir < 0);
+          x += dir * (L + g); return;
+        }
+        col = 1; colLeft = dir > 0 ? x : x - u; colTop = y - u / 2; // vira para baixo
+      }
+      poe(i, p, colLeft, colTop, u, 2 * u, false, false); // na curva: em pé, a ponta que encosta em cima
+      if (col === 1) { col = 2; colTop += 2 * u + g; return; }
+      // 2ª pedra da curva: a corrente volta no outro sentido
+      y = colTop + 1.5 * u; col = 0;
+      x = dir > 0 ? colLeft - g : colLeft + u + g; dir = -dir;
+    });
+    m.style.height = Math.max(120, fundo + M + u / 2) + "px";
+  }
+  window.addEventListener("resize", () => { if (!$("partida").hidden) desenharMesa(); });
+
   function tocarPedra(j, i) {
     if (!rodando || vez !== j || !humano(j)) return;
     const s = lados(maos[j][i]);
     if (!s.length) { som("erro"); const pts = L() === R() ? `${L()}` : `${L()} ou ${R()}`; texto(`Essa não encosta. Procure uma pedra com ${pts} bolinhas! 🔎`); return; }
     if (s.length === 1) return jogar(j, i, s[0]);
-    escolhida = i; texto("Essa serve nas duas pontas! Toque onde quer colocar 👆"); render();
+    if (mesa.length === 1) return jogar(j, i, "R");
+    escolhida = i; texto("Essa serve nas duas pontas! Toque na ponta da mesa onde quer colocar 👆"); render();
   }
 
   function jogar(j, i, lado) {
