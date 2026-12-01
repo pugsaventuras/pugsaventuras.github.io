@@ -314,7 +314,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     rodando = false; ++fila; clearTimeout(dicaT); render();
     let t;
     if (modo === "vo") {
-      if (j === 0) { t = msg || "Você ganhou do vô Joaquim! Igual ao Ravi! 🎉"; falar("ganhou"); som("festa"); chuva(["⭐", "🎉", "🐾", "💛"]); }
+      if (j === 0) { t = (msg ? msg + " " : "") + "👑 Agora você é o Rei do Dominó, igual ao Ravi!"; falar("ganhou"); som("festa"); chuva(["👑", "⭐", "🎉", "💛"]); } // o Ravi dizia "Eu sou o Rei do Dominó!" (Joice 30/11)
       else if (j === 1) { t = msg || "O vô Joaquim ganhou essa! Vamos de novo? 😄"; falar("voganhou"); }
       else { t = "Empatou! 🤝"; falar("empate"); }
     } else {
@@ -328,7 +328,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     const a = pontos(0), b = pontos(1);
     if (a === b) return terminar(-1);
     const g = a < b ? 0 : 1;
-    terminar(g, (modo === "vo" ? (g === 0 ? "Ninguém tinha pedra... e você ganhou com menos bolinhas! 🎉" : "Ninguém tinha pedra... o vô ganhou com menos bolinhas! 😄") : (g === 0 ? "O Time da Joy ganhou com menos bolinhas! 💙" : "O Time da Jane ganhou com menos bolinhas! 💗")) + ` (${a} × ${b})`);
+    terminar(g, (modo === "vo" ? (g === 0 ? "Ninguém tinha pedra... e você ganhou com menos bolinhas!" : "Ninguém tinha pedra... o vô ganhou com menos bolinhas! 😄") : (g === 0 ? "O Time da Joy ganhou com menos bolinhas! 💙" : "O Time da Jane ganhou com menos bolinhas! 💗")) + ` (${a} × ${b})`);
   }
 
   function comecar(m) {
