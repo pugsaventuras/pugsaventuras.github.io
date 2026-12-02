@@ -232,6 +232,24 @@ if (EP8_NO_AR) LIVROS.unshift({ titulo: "A primeira viagem da Joy", ep: 8, audio
     ["16", "Essa sou eu de verdade! E essa é a minha família. Ela é muito grande e unida! Essa é a Clarinha e o Vitor, meus priminhos! E no sítio tem muita brincadeira legal!"],
     ["17", "Biso: “Foi bom demais te conhecer, Joy! Volta logo pro sítio do biso!” Bisa: “Vai com Deus!” “Tchau, Joy! Até a próxima!” “Volta logo!”"],
   ].map(([n, t]) => ({ n, t })) });
+const EP9_NO_AR = Date.now() >= Date.parse("2026-12-02T22:00:00Z"); // Episódio 9 estreia quarta 02/12, 19h de Brasília (falas como foram ao ar)
+if (EP9_NO_AR) LIVROS.unshift({ titulo: "A Joy no Sítio dos Macacos", ep: 9, audio: true, capa: "imagens/capa-ep9.jpg", paginas: [
+    ["01", "Oi, amiguinhos! Eu sou a Joy! Hoje vocês vão conhecer o meu vô Joaquim e o sítio novo dele... cheio de macaquinhos!"],
+    ["02", "No caminho de São Roque, fomos comer no McDonald's! Papai: “Olha o que ganhamos com o lanche...” Vovó Lucy: “Hum, que delícia! Prova, meu amor!”"],
+    ["03", "Papai: “Toma, Joy! Esse é o Mu!” E o papai me deu o Mu! Uma vaquinha só minha!"],
+    ["04", "Vô Joaquim: “Olha só que sítio bonito! Acabei de comprar!” Mas tava tudo sujinho! Teia de aranha, poeira... Vô Joaquim: “Tá sujo, sem lâmpada... mas a casa é boa, viu?”"],
+    ["05", "Papai: “Com essas lâmpadas aqui eu resolvo o problema!” Vô Joaquim: “Se vocês ajeitarem, dá pra vocês ficarem aqui!” Papai: “Se faltar alguma coisa, eu te mando a lista!”"],
+    ["06", "Mamãe: “Uau... olha os macaquinhos! Que lindos!” E foi por isso que a mamãe deu o nome de Sítio dos Macacos! Mamãe: “Toma, Joy, uma bananinha pra você também!”"],
+    ["07", "Papai: “Pronto! Agora tem luz!” Mamãe: “E eu vou deixar tudo brilhando!” O papai trocou as lâmpadas e a mamãe limpou tudo. Ficou lindo!"],
+    ["08", "De noite... enquanto eu? Dormia na minha caminha! Mamãe: “Ge... você ouviu isso?” Papai: “Calma... é só a casa de madeira fazendo barulho!”"],
+    ["09", "A mamãe fez um vestidinho preto pra mim! Mamãe: “Olha, Joy! Igualzinho ao da mamãe!”"],
+    ["10", "Antes da festa, eles falaram que eu precisava de um banho no pet shop! Mas cortar a unha... ah, não! Moço do pet: “Fica tranquila, não dói nada...”"],
+    ["11", "O papai foi me buscar... olha esse meu lacinho! Papai: “Uau, Joy, tá linda e cheirosa...”"],
+    ["12", "Aí quando encontramos a mamãe e a vovó Lucy... Papai: “Agora sim, todas vocês preparadas...” Vovó Lucy: “Ficamos lindas, hein, meu amor!” E eu também, né?"],
+    ["13", "Mamãe: “Todo mundo de cinto? Então vamos!” Vovó Lucy: “Vamos, Joyzinha! Pé na estrada!” E aí... todo mundo arrumado, vamos lá! E o casamento? Isso eu conto no próximo episódio!"],
+    ["14", "E essa sou eu de verdade! E esse é o Mu! E hoje eu aprendi que, quando todo mundo ajuda, arrumar fica mais fácil... e a casa fica linda!"],
+    ["15", "Vô Joaquim: “Nossa, ficou muito bom! Agora pode vir sempre!” “Tchau, crianças! Um beijo do vô Joaquim!”"],
+  ].map(([n, t]) => ({ n, t })) });
 let livro = null, pag = 0, lerSozinho = true, toque = null;
 const img = (l, p) => `imagens/livrinho/ep${l.ep}-pag${p.n}.jpg`;
 function estante() {

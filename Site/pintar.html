@@ -90,6 +90,13 @@ if (Date.now() >= Date.parse("2026-11-25T22:00:00Z")) DESENHOS.unshift(
 // 🍂 Ação de Graças (Joice 25/11): presente, aparece qui 26/11 6h Texas (também no grátis)
 const ACAO = Date.now() >= Date.parse("2026-11-26T12:00:00Z");
 if (ACAO) DESENHOS.unshift({ img: "imagens/colorir-acao-de-gracas.png", nome: "🍂 Dia de Ação de Graças" });
+// Episódio 9 (02/12): 4 desenhos
+if (Date.now() >= Date.parse("2026-12-02T22:00:00Z")) DESENHOS.unshift(
+  { img: "imagens/colorir-ep9-4-salao-super-poderosas.png", nome: "Ep. 9 · No salão com a vovó Lucy" },
+  { img: "imagens/colorir-ep9-2-pet-shop-joy-emburrada.png", nome: "Ep. 9 · No pet shop" },
+  { img: "imagens/colorir-ep9-1-vestidinho.png", nome: "Ep. 9 · O vestidinho preto" },
+  { img: "imagens/colorir-ep9-3-miquinho-e-a-banana.png", nome: "Ep. 9 · O miquinho e a banana" },
+);
 // GRÁTIS (Joice, 09/11): pintar.html?gratis=1 abre sem login, só com os 3 desenhos de presente, e mostra o recado para os pais
 const GRATIS = new URLSearchParams(location.search).has("gratis");
 if (GRATIS) DESENHOS.splice(0, DESENHOS.length,
