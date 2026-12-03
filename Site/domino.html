@@ -140,13 +140,22 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     tjoy: ["", "O time da Joy ganhou! 🐶💙", "cp-time-joy"], tjane: ["", "O time da Jane ganhou! 🐶💗", "cp-time-jane"], tempate: ["", "Empate! Os dois times foram muito bem!", "cp-empate"],
   };
   const QUEM = { vo: '<img src="imagens/jogos/domino-vo.png" alt="" style="width:1.7em;height:1.7em;border-radius:50%;border:2px solid var(--marrom);vertical-align:middle;margin:-4px 4px 0 0">Vô Joaquim' }; // sem emoji de velhinho: o vô é jovem (Joice 30/11)
-  let audioAtual = null;
+  // Vozes pelo Web Audio (Joice 03/12: no iPhone o fim ficou mudo; o <audio> tocado depois de uma espera é bloqueado pelo Safari)
+  let ctx = null, fonteVoz = null; const buf = {};
+  const audio = () => { if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) ctx = new C(); } if (ctx && ctx.state === "suspended") ctx.resume(); return ctx; };
+  ["pointerdown", "touchend", "click"].forEach((ev) => document.addEventListener(ev, audio, { passive: true }));
+  const carregar = (arq) => { const c = audio(); if (!c) return Promise.reject(); if (!buf[arq]) buf[arq] = fetch("sons/voz/" + arq + ".mp3").then((r) => { if (!r.ok) throw new Error("sem"); return r.arrayBuffer(); }).then((b) => new Promise((ok, e) => c.decodeAudioData(b, ok, e))); buf[arq].catch(() => { delete buf[arq]; }); return buf[arq]; };
+  const somOk = () => !(typeof PugsSom !== "undefined" && PugsSom.ligado === false);
+  function tocarVoz(arq, canal) { // promessa que termina quando a fala acaba; falha se o arquivo não existe
+    if (!somOk()) return Promise.resolve();
+    return carregar(arq).then((b) => new Promise((ok) => { const c = audio(); if (canal !== "cor" && fonteVoz) { try { fonteVoz.stop(); } catch (e) {} } const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.onended = ok; s.start(); if (canal !== "cor") fonteVoz = s; }));
+  }
   function falar(k, extra) {
     const [q, txt, arq] = FALAS[k];
     $("fala").innerHTML = (q ? `<span class="quem">${QUEM[q]}:</span> ` : "") + txt + (extra ? " " + extra : "");
     const temVoz = q !== "vo" || VOZ_VO;
     if (!temVoz || (typeof PugsSom !== "undefined" && PugsSom.ligado === false)) return;
-    try { if (audioAtual) audioAtual.pause(); audioAtual = new Audio("sons/voz/" + arq + ".mp3"); audioAtual.play().catch(() => {}); } catch (e) {}
+    tocarVoz(arq).catch(() => {});
   }
   const texto = (t) => { $("fala").innerHTML = t; };
   const RAVI = '<span class="quem"><img src="imagens/jogos/domino-ravi.png" alt="" style="width:1.7em;height:1.7em;border-radius:50%;border:2px solid var(--marrom);vertical-align:middle;margin:-4px 4px 0 0">Ravi:</span> ';
@@ -156,14 +165,14 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       if (k >= itens.length) return;
       const [html, arq] = itens[k++]; if (html) $("fala").innerHTML = html;
       if (typeof PugsSom !== "undefined" && PugsSom.ligado === false) { if (k < itens.length) setTimeout(prox, 1400); return; }
-      try { if (audioAtual) audioAtual.pause(); const a = new Audio("sons/voz/" + arq + ".mp3"); audioAtual = a; let foi = false; const seg = () => { if (!foi) { foi = true; setTimeout(prox, 250); } }; a.onended = seg; a.onerror = seg; a.play().catch(seg); } catch (e) { setTimeout(prox, 1400); }
+      tocarVoz(arq).then(() => setTimeout(prox, 250), () => setTimeout(prox, 250));
     };
     prox();
   }
   function falaVo(html, arq, reserva) { // fala do vô com arquivo montado na hora (ex.: domino-pede-1-3); se não existir ainda, toca a reserva
     $("fala").innerHTML = `<span class="quem">${QUEM.vo}:</span> ` + html;
     if (!VOZ_VO || (typeof PugsSom !== "undefined" && PugsSom.ligado === false)) return;
-    try { if (audioAtual) audioAtual.pause(); const a = new Audio("sons/voz/" + arq + ".mp3"); audioAtual = a; a.onerror = () => { if (reserva && audioAtual === a) { audioAtual = new Audio("sons/voz/" + reserva + ".mp3"); audioAtual.play().catch(() => {}); } }; a.play().catch(() => {}); } catch (e) {}
+    tocarVoz(arq).catch(() => { if (reserva) tocarVoz(reserva).catch(() => {}); });
   }
   const som = (f) => { try { if (typeof PugsSom !== "undefined" && PugsSom[f]) PugsSom[f](); } catch (e) {} };
   const numero = (n) => { try { if (typeof PugsSom !== "undefined") PugsSom.numero(n); } catch (e) {} };
@@ -176,8 +185,8 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     if (modo === "vo") falaVo(html, arq, "domino-sua-vez");
     else { const corpo = html.replace("Sua vez! ", ""); falaVo((quem === 0 ? "💙 Time da Joy, " : "💗 Time da Jane, ") + corpo.charAt(0).toLowerCase() + corpo.slice(1), arq, "domino-sua-vez"); } // o vô ajuda os 2 times (Joice 30/11)
   }
-  let audioCor = null;
-  const cor = (n) => { if (!n || (typeof PugsSom !== "undefined" && PugsSom.ligado === false)) return; try { audioCor = new Audio("sons/voz/cor-" + NOME_COR[n] + ".mp3"); audioCor.play().catch(() => {}); } catch (e) {} }; // a Joy fala a cor da bolinha (Joice 30/11)
+
+  const cor = (n) => { if (!n) return; tocarVoz("cor-" + NOME_COR[n], "cor").catch(() => {}); }; // a Joy fala a cor da bolinha (Joice 30/11)
 
   function metade(n) {
     const d = document.createElement("span"); d.className = "do-metade";
@@ -198,7 +207,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   const poeNivel = (n) => { nivel = n; try { localStorage.setItem("pugs-domino-nivel", n); } catch (e) {} pintaNivel(); };
   $("n-aprender").onclick = () => poeNivel("aprender"); $("n-desafio").onclick = () => poeNivel("desafio"); pintaNivel();
 
-  let inicio = null, modo = "vo", mesa = [], maos = [[], []], monte = [], bagunca = [], vez = 0, passes = 0, rodando = false, escolhida = null, fila = 0, novaIdx = -1, dica = false, dicaT = 0;
+  let serie = [0, 0], inicio = null, modo = "vo", mesa = [], maos = [[], []], monte = [], bagunca = [], vez = 0, passes = 0, rodando = false, escolhida = null, fila = 0, novaIdx = -1, dica = false, dicaT = 0;
   const NOMES = { vo: ["Ravi e você", "Vô Joaquim"], dois: ["💙 Time da Joy", "💗 Time da Jane"] };
   const embaralhar = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const L = () => mesa[0][0], R = () => mesa[mesa.length - 1][1];
@@ -216,7 +225,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   function renderMao(j) {
     const box = $("mao" + j); box.innerHTML = "";
     const minha = rodando && vez === j && humano(j);
-    const aberta = modo === "vo" ? j === 0 : (vez === j || !rodando);
+    const aberta = !rodando || (modo === "vo" ? j === 0 : vez === j); // no fim, todas as pedras ficam abertas para contar
     if (!aberta) { maos[j].forEach(() => box.appendChild(costas())); return; }
     const ok = minha ? jogaveis(j) : [];
     maos[j].forEach((p, i) => {
@@ -235,7 +244,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       const r = $("rot" + j), minha = rodando && vez === j;
       r.className = "do-rotulo" + (modo === "dois" ? (j === 0 ? " joy" : " jane") : "") + (minha ? " vez" : "");
       const foto = modo === "vo" ? `<img src="imagens/jogos/domino-${j === 0 ? "ravi" : "vo"}.png" alt="">` : "";
-      r.innerHTML = foto + `<span>${nm[j]} · ${maos[j].length} pedras` + (minha && humano(j) ? " · Sua vez!" : minha ? " · jogando..." : "") + "</span>";
+      r.innerHTML = foto + `<span>${nm[j]} · ${maos[j].length} pedras · 🏆 ${serie[j]}` + (minha && humano(j) ? " · Sua vez!" : minha ? " · jogando..." : "") + "</span>";
       $("passar" + j).hidden = true;
       renderMao(j);
     });
@@ -312,13 +321,16 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     if (!rodando || !humano(vez) || !monte.length) return;
     if (jogaveis(vez).length) { som("erro"); texto("Você ainda tem uma pedra que serve! Procure na sua mão 🔎"); return; }
     tirarDoMonte(vez); armaDica(); render();
+    if (travou()) { ++fila; texto("Travou! Ninguém tem pedra que serve... vamos contar as pedras na mão! ✋"); setTimeout(bloqueado, 2200); return; }
     if (jogaveis(vez).length) texto(nivel === "aprender" ? "Achou uma que serve? Ela está piscando! ✨" : "Será que essa serve? 🤔");
     else if (monte.length) texto("Ainda não serve... pegue mais uma do monte!");
     else texto("Acabou o monte. Passe a vez! ➡️");
   }
   function passar() { passes++; if (passes >= 2) return bloqueado(); proxima(); }
 
+  const travou = () => mesa.length && !monte.length && !jogaveis(0).length && !jogaveis(1).length;
   function proxima() {
+    if (travou()) { ++fila; clearTimeout(dicaT); texto("Travou! Ninguém tem pedra que serve... vamos contar as pedras na mão! ✋"); render(); setTimeout(bloqueado, 2200); return; } // Joice 03/12
     vez = 1 - vez; const f = ++fila; dica = false; clearTimeout(dicaT);
     if (modo === "dois") { render(); armaDica(); pedir(vez); return; }
     if (vez === 0) { render(); armaDica(); setTimeout(() => { if (f !== fila) return; if (!jogaveis(0).length && monte.length) falar("compra"); else pedir(0); }, 1700); return; }
@@ -351,16 +363,28 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       else if (j === 1) { t = msg || "O Time da Jane ganhou! 💗"; falar("tjane"); som("festa"); chuva(["💗", "⭐", "🐾"]); }
       else { t = "Empate! 🤝"; falar("tempate"); }
     }
+    if (j === 0 || j === 1) serie[j]++;
+    if (j === -1 && msg) t = msg + " " + t;
+    const nm = NOMES[modo], campeao = serie[0] >= 2 ? 0 : serie[1] >= 2 ? 1 : -1;
+    t += `\n🏆 Melhor de 3: ${nm[0]} ${serie[0]} × ${serie[1]} ${nm[1]}`;
+    if (campeao === 0) { t += modo === "vo" ? "\n🏆 Você ganhou a melhor de 3! Campeão do dominó do vô!" : "\n🏆 O Time da Joy é o campeão!"; chuva(["🏆", "👑", "🎉"]); }
+    else if (campeao === 1) t += modo === "vo" ? "\nO vô ganhou a melhor de 3... Revanche? 😄" : "\n🏆 O Time da Jane é o campeão!";
+    $("denovo").textContent = campeao >= 0 ? "🔁 Revanche: nova melhor de 3" : "▶️ Próxima partida";
+    $("denovo").dataset.nova = campeao >= 0 ? "1" : "";
+    render(); $("fim-txt").style.whiteSpace = "pre-line";
     $("fim-txt").textContent = t; $("fim").hidden = false; setTimeout(() => $("fim").scrollIntoView({ behavior: "smooth", block: "center" }), 300);
   }
-  function bloqueado() { // ninguém consegue jogar: ganha quem tem menos bolinhas na mão
-    const a = pontos(0), b = pontos(1);
-    if (a === b) return terminar(-1);
+  function bloqueado() { // travou: ganha quem tem MENOS PEDRAS na mão (Joice 03/12; contar pontos fica difícil para os pequenos)
+    const a = maos[0].length, b = maos[1].length, nm = NOMES[modo];
+    const conta = `Travou! Vamos contar as pedras: ${nm[0]} ${a} × ${b} ${nm[1]}.`;
+    if (a === b) return terminar(-1, conta);
     const g = a < b ? 0 : 1;
-    terminar(g, (modo === "vo" ? (g === 0 ? "Ninguém tinha pedra... e você ganhou com menos bolinhas!" : "Ninguém tinha pedra... o vô ganhou com menos bolinhas! 😄") : (g === 0 ? "O Time da Joy ganhou com menos bolinhas! 💙" : "O Time da Jane ganhou com menos bolinhas! 💗")) + ` (${a} × ${b})`);
+    terminar(g, conta + (modo === "vo" ? (g === 0 ? " Você tem menos pedras!" : " O vô tem menos pedras! 😄") : (g === 0 ? " O Time da Joy tem menos pedras! 💙" : " O Time da Jane tem menos pedras! 💗")));
   }
 
+
   function comecar(m) {
+    ["ravi-bati", "ravi-ganhei-do-vo", "ravi-rei-do-domino", "domino-rei", "domino-vo-ganhou", "domino-empate", "domino-vamos-jogar", "domino-minha-vez", "domino-essa-eu-tenho", "domino-passo", "domino-compra", "domino-sua-vez"].forEach((x) => carregar(x).catch(() => {})); // já deixa as falas prontas (o toque no botão libera o som)
     modo = m; ++fila; const todas = []; for (let a = 0; a <= 6; a++) for (let b = a; b <= 6; b++) todas.push([a, b]);
     embaralhar(todas); maos = [todas.slice(0, 7), todas.slice(7, 14)]; monte = todas.slice(14);
     bagunca = monte.map(() => [Math.round(Math.random() * 70 - 35), Math.round(Math.random() * 8 - 4), Math.round(Math.random() * 8 - 4)]);
@@ -381,9 +405,10 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       }, 2600);
     } else falaVo(`${vez === 0 ? "O Time da Joy 💙" : "O Time da Jane 💗"} tem ${nomeP} e começa!`, "domino-vamos-jogar", null);
   }
-  $("b-vo").onclick = () => comecar("vo");
-  $("b-dois").onclick = () => comecar("dois");
-  $("denovo").onclick = () => comecar(modo);
+  const novaSerie = () => { serie = [0, 0]; };
+  $("b-vo").onclick = () => { novaSerie(); comecar("vo"); };
+  $("b-dois").onclick = () => { novaSerie(); comecar("dois"); };
+  $("denovo").onclick = () => { if ($("denovo").dataset.nova) novaSerie(); comecar(modo); };
   $("passar0").onclick = passar; $("passar1").onclick = passar;
   const menu = () => { ++fila; rodando = false; clearTimeout(dicaT); $("fim").hidden = true; $("partida").hidden = true; $("escolha").hidden = false; texto("Escolha uma brincadeira!"); };
   $("voltar").onclick = menu; $("outra").onclick = menu;
