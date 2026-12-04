@@ -5,6 +5,8 @@
     const TEMAS = [
       { nome: "halloween", de: "2026-10-24T03:00:00Z", ate: "2026-11-02T03:00:00Z", banner: "imagens/banner-halloween.jpg", alt: "Festinha de Halloween: a Joy de abobrinha e a Jane de bruxinha.",
         musica: "halloween", musicaDesde: "2026-10-29T14:00:00Z" },  // música de fundo do site = a música da data (depois que ela for lançada)
+      { nome: "natal", de: "2026-12-01T03:00:00Z", ate: "2027-01-07T03:00:00Z", banner: "imagens/banner-natal.jpg", alt: "Feliz Natal! A Joy e a Jane de gorrinho de Papai Noel na neve, do lado da árvore de Natal.",
+        musica: "natal", musicaDesde: "2026-12-12T15:00:00Z", contagem: true },  // música de Natal: começa quando a musiquinha for lançada (sáb 12/12, 9h Texas; mudar aqui se mudar)
     ];
     const q = new URLSearchParams(location.search).get("tema"), t = Date.now();
     const tema = q ? (q === "normal" ? "" : q) : ((TEMAS.find((x) => t >= Date.parse(x.de) && t < Date.parse(x.ate)) || {}).nome || "");
@@ -15,6 +17,15 @@
     if (info && info.banner) document.addEventListener("DOMContentLoaded", () => {
       const im = document.querySelector('.banner img[src*="banner-pugs-aventuras"]');
       if (im) { im.src = info.banner; if (info.alt) im.alt = info.alt; }
+      // contagem para o Natal, embaixo do banner da página inicial
+      if (im && info.contagem) {
+        const agora = new Date(t), ano = agora.getMonth() === 0 ? agora.getFullYear() - 1 : agora.getFullYear();
+        const hoje = Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate()), natal = Date.UTC(ano, 11, 25);
+        const falta = Math.round((natal - hoje) / 864e5);
+        const txt = falta > 1 ? "🎄 Faltam <b>" + falta + "</b> dias para o Natal! 🎁" : falta === 1 ? "🎄 Amanhã é Natal! 🎁" : falta === 0 ? "🎅 Feliz Natal! Um lambeijo bem grande da Joy e da Jane! 🎄" : "🎆 Feliz Ano Novo! Um lambeijo bem grande da Joy e da Jane! ✨";
+        const d = document.createElement("div"); d.className = "contagem-natal"; d.innerHTML = txt;
+        im.closest(".banner").insertAdjacentElement("afterend", d);
+      }
     });
   } catch (e) {}
 })();
