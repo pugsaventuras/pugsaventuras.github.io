@@ -147,12 +147,19 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     const d1 = s(a, b, [x, y]), d2 = s(b, c, [x, y]), d3 = s(c, a, [x, y]);
     return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
   }
-  const naArvore = (x, y) => TRI.some((t) => dentroTri(x, y - 12, t) && dentroTri(x, y + 14, t) && dentroTri(x - 16, y, t) && dentroTri(x + 16, y, t));
+  // coloca exatamente onde a criança tocou; só se tocar fora da árvore puxa para o ponto mais perto (Joice, 03/12: "tá indo onde ele quer")
+  const naArvore = (x, y) => TRI.some((t) => dentroTri(x, y, t));
   function puxarParaArvore(x, y) {
     if (naArvore(x, y)) return [x, y];
-    const cy = Math.min(490, Math.max(140, y)), cx = 742;
-    for (let t = 0.05; t <= 1; t += 0.05) { const nx = x + (cx - x) * t, ny = y + (cy - y) * t; if (naArvore(nx, ny)) return [nx, ny]; }
-    return [cx, cy];
+    let melhor = null, md = Infinity;
+    for (const t of TRI) {
+      const cx = (t[0][0] + t[1][0] + t[2][0]) / 3, cy = (t[0][1] + t[1][1] + t[2][1]) / 3;
+      for (let k = 0.02; k <= 1; k += 0.02) {
+        const nx = x + (cx - x) * k, ny = y + (cy - y) * k;
+        if (dentroTri(nx, ny, t)) { const d = Math.hypot(nx - x, ny - y); if (d < md) { md = d; melhor = [nx + (cx - nx) * 0.12, ny + (cy - ny) * 0.12]; } break; }
+      }
+    }
+    return melhor || [742, 400];
   }
   function ponto(ev) { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; const m = svg.getScreenCTM(); if (!m) return null; const r = p.matrixTransform(m.inverse()); return [r.x, r.y]; }
   function dentroDoSvg(ev) { const r = svg.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom; }
