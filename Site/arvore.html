@@ -21,8 +21,9 @@
 </header>
 <main>
 <style>
-.av-cena{position:relative;max-width:min(760px,100%,calc((100dvh - 230px) * 1.1));margin:0 auto;border:4px solid var(--marrom);border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#bfe3ff 0%,#e8f5ff 62%,#ffffff 100%);touch-action:none;user-select:none;-webkit-user-select:none}
-.av-cena svg{display:block;width:100%;height:auto}
+.av-cena{position:relative;aspect-ratio:3/2;max-width:min(900px,100%,calc((100dvh - 250px) * 1.5));margin:0 auto;border:4px solid var(--marrom);border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#bfe3ff 0%,#e8f5ff 62%,#ffffff 100%);touch-action:none;user-select:none;-webkit-user-select:none}
+.av-cena video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% 50%;pointer-events:none}
+.av-cena svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 .av-bandeja{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:10px auto 6px}
 .av-item{width:62px;height:62px;display:flex;align-items:center;justify-content:center;background:#fff;border:3px solid var(--marrom);border-radius:18px;box-shadow:0 4px 0 var(--marrom);cursor:pointer;font-size:2.1rem;line-height:1;padding:0;touch-action:none}
 .av-item.sel{background:#fff3c4;box-shadow:0 0 0 5px var(--sol),0 4px 0 var(--marrom);transform:translateY(-3px)}
@@ -46,13 +47,12 @@
 #luzes circle{opacity:.25;transition:opacity .3s}
 .acesa #luzes circle{animation:av-pisca 1s ease-in-out infinite}
 .acesa #estrela-topo{animation:av-brilha 1.2s ease-in-out infinite}
-.acesa .pula{animation:av-pula .7s ease-in-out 3}
 .enfeite{animation:av-entra .25s ease-out;transform-box:fill-box;transform-origin:center}
-@media (prefers-reduced-motion:reduce){.acesa #luzes circle,.acesa #estrela-topo,.acesa .pula{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.acesa #luzes circle,.acesa #estrela-topo{animation:none;opacity:1}}
 </style>
 <div class="jogo-topo"><a class="botao" href="index.html">← Início</a><h1 class="jogo-titulo">A árvore de Natal da Joy e da Jane 🎄</h1></div>
 <div id="escolha">
-  <p class="jogo-dica">A Joy e a Jane ganharam uma árvore de Natal! Vamos enfeitar juntos? A Joy conta as bolinhas e fala as cores.</p>
+  <p class="jogo-dica">A Joy e a Jane estão dançando na neve, e a árvore de Natal está esperando os enfeites! Vamos enfeitar juntos? A Joy conta as bolinhas e fala as cores.</p>
   <div class="av-modo"><button type="button" id="b-livre">🎨 Enfeitar do meu jeito</button><button type="button" id="b-pede">🐶 A Joy pede</button></div>
   <p class="av-dica" id="tem-salva" hidden>A sua árvore ficou guardada! Pode continuar de onde parou. 💛</p>
 </div>
@@ -60,26 +60,20 @@
   <div class="av-pede" id="pede" hidden></div>
   <p class="av-dica" id="dica">Escolha um enfeite e toque na árvore! (Ou arraste.)</p>
   <div class="av-cena" id="cena">
-    <svg id="svg" viewBox="0 0 700 640" aria-label="Árvore de Natal com a Joy e a Jane">
-      <defs>
-        <radialGradient id="g-neve" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3f1fb"/></radialGradient>
-      </defs>
-      <ellipse cx="350" cy="640" rx="420" ry="90" fill="url(#g-neve)"/>
-      <g id="flocos" fill="#ffffff" opacity=".9"><circle cx="60" cy="60" r="5"/><circle cx="140" cy="140" r="4"/><circle cx="620" cy="80" r="5"/><circle cx="560" cy="180" r="4"/><circle cx="90" cy="260" r="4"/><circle cx="650" cy="300" r="5"/><circle cx="210" cy="40" r="3"/><circle cx="480" cy="40" r="3"/></g>
-      <rect x="320" y="540" width="60" height="62" rx="8" fill="#8a5a33" stroke="#5a3a22" stroke-width="5"/>
+    <video id="danca" src="imagens/jogos/arvore-danca.mp4" poster="imagens/jogos/arvore-danca.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <svg id="svg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-label="Árvore de Natal ao lado da Joy e da Jane dançando">
+      <defs><radialGradient id="g-neve" cx="50%" cy="20%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eaf4fb"/></radialGradient></defs>
+      <ellipse cx="742" cy="560" rx="190" ry="62" fill="url(#g-neve)" stroke="#d6e8f5" stroke-width="3"/>
+      <rect x="715" y="500" width="54" height="48" rx="8" fill="#8a5a33" stroke="#5a3a22" stroke-width="5"/>
       <g id="galhos" stroke="#1f6b3a" stroke-width="6" stroke-linejoin="round">
-        <polygon points="350,330 150,560 550,560" fill="#2e9b4e"/>
-        <polygon points="350,200 180,420 520,420" fill="#38aa58"/>
-        <polygon points="350,80 220,290 480,290" fill="#43b862"/>
+        <polygon points="742,270 590,515 894,515" fill="#2e9b4e"/>
+        <polygon points="742,160 604,365 880,365" fill="#38aa58"/>
+        <polygon points="742,62 632,238 852,238" fill="#43b862"/>
       </g>
       <g id="luzes"></g>
       <g id="enfeites"></g>
       <g id="presentes"></g>
-      <text id="estrela-topo" x="350" y="92" text-anchor="middle" font-size="76" opacity=".22">⭐</text>
-      <g class="pula" id="joy-g"><image href="imagens/jogos/pet-joy-feliz.png" x="18" y="420" width="148" height="200"/>
-        <g transform="translate(46,404) rotate(-14)"><path d="M0,34 Q40,-30 84,30 Z" fill="#d62f2f" stroke="#5a3a22" stroke-width="3"/><rect x="-4" y="26" width="94" height="16" rx="8" fill="#fff" stroke="#5a3a22" stroke-width="3"/><circle cx="40" cy="-14" r="10" fill="#fff" stroke="#5a3a22" stroke-width="3"/></g></g>
-      <g class="pula" id="jane-g" style="animation-delay:.2s"><image href="imagens/jogos/pet-jane.png" x="528" y="420" width="154" height="200"/>
-        <g transform="translate(560,402) rotate(12)"><path d="M0,34 Q40,-30 84,30 Z" fill="#d62f2f" stroke="#5a3a22" stroke-width="3"/><rect x="-4" y="26" width="94" height="16" rx="8" fill="#fff" stroke="#5a3a22" stroke-width="3"/><circle cx="46" cy="-14" r="10" fill="#fff" stroke="#5a3a22" stroke-width="3"/></g></g>
+      <text id="estrela-topo" x="742" y="84" text-anchor="middle" font-size="74" opacity=".25">⭐</text>
     </svg>
   </div>
   <div class="av-bandeja" id="bandeja"></div>
@@ -129,13 +123,13 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   // ---- luzinhas (pisca-pisca) em zigue-zague nos galhos
   (() => {
     const g = $("luzes"), cores = ["#ff5a5a", "#ffd23f", "#5ab0ff", "#7ed957", "#ff8ad0"];
-    const fios = [[[260, 255], [440, 225]], [[215, 380], [490, 340]], [[180, 520], [525, 480]]];
+    const fios = [[[680, 205], [820, 180]], [[640, 330], [858, 300]], [[618, 485], [872, 452]]];
     let i = 0;
     fios.forEach(([[x1, y1], [x2, y2]]) => {
       const p = document.createElementNS(NS, "path");
       p.setAttribute("d", `M${x1},${y1} Q${(x1 + x2) / 2},${Math.max(y1, y2) + 30} ${x2},${y2}`);
       p.setAttribute("fill", "none"); p.setAttribute("stroke", "#1f5130"); p.setAttribute("stroke-width", "3"); g.appendChild(p);
-      const L = p.getTotalLength(), n = Math.round(L / 34);
+      const L = p.getTotalLength(), n = Math.round(L / 30);
       for (let k = 1; k < n; k++) {
         const pt = p.getPointAtLength((L * k) / n), c = document.createElementNS(NS, "circle");
         c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y + 6); c.setAttribute("r", 7);
@@ -145,16 +139,16 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   })();
 
   // ---- a árvore: 3 triângulos
-  const TRI = [[[350, 80], [220, 290], [480, 290]], [[350, 200], [180, 420], [520, 420]], [[350, 330], [150, 560], [550, 560]]];
+  const TRI = [[[742, 62], [632, 238], [852, 238]], [[742, 160], [604, 365], [880, 365]], [[742, 270], [590, 515], [894, 515]]];
   function dentroTri(x, y, [a, b, c]) {
     const s = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
     const d1 = s(a, b, [x, y]), d2 = s(b, c, [x, y]), d3 = s(c, a, [x, y]);
     return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
   }
-  const naArvore = (x, y) => TRI.some((t) => dentroTri(x, y - 12, t) && dentroTri(x, y + 12, t) && dentroTri(x - 14, y, t) && dentroTri(x + 14, y, t));
+  const naArvore = (x, y) => TRI.some((t) => dentroTri(x, y - 12, t) && dentroTri(x, y + 14, t) && dentroTri(x - 16, y, t) && dentroTri(x + 16, y, t));
   function puxarParaArvore(x, y) {
     if (naArvore(x, y)) return [x, y];
-    const cy = Math.min(520, Math.max(150, y)), cx = 350;
+    const cy = Math.min(490, Math.max(140, y)), cx = 742;
     for (let t = 0.05; t <= 1; t += 0.05) { const nx = x + (cx - x) * t, ny = y + (cy - y) * t; if (naArvore(nx, ny)) return [nx, ny]; }
     return [cx, cy];
   }
@@ -168,13 +162,13 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       const cor = CORES.find((c) => c.k === it.c) || CORES[0];
       el = document.createElementNS(NS, "g");
       el.innerHTML = `<rect x="-5" y="-22" width="10" height="8" rx="2" fill="#c9a400" stroke="#5a3a22" stroke-width="2"/>` +
-        `<circle r="17" fill="${cor.hex}" stroke="#5a3a22" stroke-width="3"/><circle cx="-6" cy="-6" r="5" fill="#fff" opacity=".7"/>`;
+        `<circle r="19" fill="${cor.hex}" stroke="#5a3a22" stroke-width="3"/><circle cx="-7" cy="-7" r="5" fill="#fff" opacity=".7"/>`;
       el.setAttribute("transform", `translate(${it.x},${it.y})`);
     } else {
       const o = OUTROS.find((x) => x.t === it.t);
       el = document.createElementNS(NS, "text"); el.textContent = o.e;
       el.setAttribute("x", it.x); el.setAttribute("y", it.y + 14); el.setAttribute("text-anchor", "middle");
-      el.setAttribute("font-size", it.t === "presente" ? 58 : 40);
+      el.setAttribute("font-size", it.t === "presente" ? 54 : 42);
     }
     el.classList.add("enfeite");
     (it.t === "presente" ? gPres : gEnf).appendChild(el); it.el = el;
@@ -202,7 +196,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       guardar(); if (modo === "pede" && mi >= missoes.length) setTimeout(acender, 900);
       return;
     }
-    if (tipo === "presente") { x = Math.min(500, Math.max(200, x)); y = 588 + Math.random() * 12; }
+    if (tipo === "presente") { x = Math.min(860, Math.max(625, x)); y = 548 + Math.random() * 14; }
     else [x, y] = puxarParaArvore(x, y);
     const it = { t: tipo, c: cor, x, y }; itens.push(it); desenharItem(it); guardar();
     if (tipo === "bola") {
