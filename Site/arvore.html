@@ -115,7 +115,9 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     { k: "roxo", hex: "#9b5de5", pl: "roxas" }, { k: "laranja", hex: "#ff9a1f", pl: "laranja" },
     { k: "branco", hex: "#ffffff", pl: "brancas" },
   ];
-  const OUTROS = [{ t: "laco", e: "🎀" }, { t: "sino", e: "🔔" }, { t: "doce", e: "🍬" }, { t: "estrela", e: "⭐" }, { t: "presente", e: "🎁" }];
+  const OUTROS = [{ t: "laco", e: "🎀", nome: "Laço!", voz: "palavra-laco" }, { t: "sino", e: "🔔", nome: "Sino!", voz: "palavra-sino" }, { t: "doce", e: "🍬", nome: "Bala!", voz: "palavra-bala" }, { t: "estrela", e: "⭐", nome: "Estrela!", voz: "palavra-estrela" }, { t: "presente", e: "🎁", nome: "Presente!", voz: "palavra-presente" }];
+  // fala o nome do enfeite quando a criança PEGA (bolinha = a cor); quando COLOCA, fala só o número (Joice, 03/12)
+  function falarNome(t, c) { if (t === "bola") { PugsSom.falar(c, "cor-" + c); return; } const o = OUTROS.find((x) => x.t === t); if (o) PugsSom.falar(o.nome, o.voz); }
   const CHAVE = "pugs-arvore-natal-2";  // -2: a árvore mudou de lugar (03/12), as antigas não servem mais
   let modo = "livre", sel = null, itens = [], estrela = false, missoes = [], mi = 0, feitos = 0, acesa = false;
   const svg = $("svg"), gEnf = $("enfeites"), gPres = $("presentes");
@@ -179,12 +181,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
 
   // ---- falar: o número e depois a cor (como no dominó)
   let falando = 0;
-  async function contarECor(n, cor) {
-    const meu = ++falando;
-    if (n >= 1 && n <= 10) await PugsSom.falarE("numero-" + n);
-    if (meu !== falando) return;
-    PugsSom.falar(cor, "cor-" + cor);
-  }
+  function contar(n) { ++falando; if (n >= 1 && n <= 10) PugsSom.numero(n); }
 
   // ---- colocar um enfeite
   function colocar(tipo, cor, xy) {
@@ -192,20 +189,18 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     let [x, y] = xy;
     if (tipo === "estrela") {
       if (estrela) { PugsSom.pop(); return; }
-      estrela = true; desenharEstrela(); PugsSom.acerto(); PugsSom.falar("Estrela!", "palavra-estrela");
+      estrela = true; desenharEstrela(); PugsSom.acerto();
       guardar(); if (modo === "pede" && mi >= missoes.length) setTimeout(acender, 900);
       return;
     }
     if (tipo === "presente") { x = Math.min(860, Math.max(625, x)); y = 548 + Math.random() * 14; }
     else [x, y] = puxarParaArvore(x, y);
     const it = { t: tipo, c: cor, x, y }; itens.push(it); desenharItem(it); guardar();
-    if (tipo === "bola") {
-      const n = itens.filter((i) => i.t === "bola" && i.c === cor).length;
-      if (modo === "pede" && mi < missoes.length && missoes[mi].c === cor) {
-        feitos++; mostrarPedido(); contarECor(feitos, cor);
-        if (feitos >= missoes[mi].n) { PugsSom.acerto(); setTimeout(proximaMissao, 1500); }
-      } else contarECor(n, cor);
-    } else PugsSom.pop();
+    PugsSom.pop();
+    if (tipo === "bola" && modo === "pede" && mi < missoes.length && missoes[mi].c === cor) {
+      feitos++; mostrarPedido(); contar(feitos);
+      if (feitos >= missoes[mi].n) { setTimeout(() => PugsSom.acerto(), 500); setTimeout(proximaMissao, 1600); }
+    } else contar(itens.filter((i) => i.t === tipo && (tipo !== "bola" || i.c === cor)).length);
   }
 
   // ---- bandeja: escolher (tocar) ou arrastar
@@ -223,11 +218,10 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   function escolher(bt) {
     document.querySelectorAll(".av-item.sel").forEach((x) => x.classList.remove("sel"));
     bt.classList.add("sel"); sel = { t: bt.dataset.t, c: bt.dataset.c };
-    if (sel.t === "bola") PugsSom.falar(sel.c, "cor-" + sel.c); else PugsSom.pop();
     $("dica").textContent = sel.t === "estrela" ? "Agora toque lá no alto da árvore! ⭐" : sel.t === "presente" ? "Toque embaixo da árvore para pôr o presente! 🎁" : "Agora toque na árvore! 🎄";
   }
   function arrastar(ev, bt) {
-    ev.preventDefault(); PugsSom.preparar(["numero-1"]);
+    ev.preventDefault(); falarNome(bt.dataset.t, bt.dataset.c);
     const x0 = ev.clientX, y0 = ev.clientY; let fantasma = null;
     const mexe = (e) => {
       if (!fantasma && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) { fantasma = document.createElement("div"); fantasma.className = "av-voando"; fantasma.innerHTML = bt.innerHTML; document.body.appendChild(fantasma); }
@@ -298,7 +292,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   $("limpar").onclick = () => { if (!itens.length && !estrela) return; if (!confirm("Tirar todos os enfeites e começar de novo?")) return; try { localStorage.removeItem(CHAVE); } catch (e) {} comecar(modo, true); };
   $("acender").onclick = acender;
   $("tem-salva").hidden = !carregarSalva();
-  PugsSom.preparar(["numero-1", "numero-2", "numero-3", "numero-4", "numero-5", "palavra-estrela"].concat(CORES.map((c) => "cor-" + c.k)));
+  PugsSom.preparar(["numero-1", "numero-2", "numero-3", "numero-4", "numero-5", "numero-6"].concat(CORES.map((c) => "cor-" + c.k), OUTROS.map((o) => o.voz)));
 })();
 </script>
 </body></html>
