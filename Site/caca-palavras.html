@@ -27,6 +27,8 @@
 .cp-listas{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:860px;margin:6px auto}
 .cp-lista{font:700 1.1rem Fredoka,Arial,sans-serif;color:var(--marrom);background:#fff;border:3px solid var(--marrom);border-radius:20px;padding:12px 10px;cursor:pointer;box-shadow:0 4px 0 var(--marrom);display:flex;flex-direction:column;align-items:center;gap:4px}
 .cp-lista .ic{font-size:2.2rem;line-height:1}
+.cp-lista .letra{display:inline-flex;align-items:center;justify-content:center;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--sol);color:var(--marrom);border:3px solid var(--marrom);font:700 1.7rem Fredoka,Arial,sans-serif}
+.cp-palavras li .ini{font-size:1.45em;color:#e0457b;margin-right:1px}
 .cp-lista small{font:500 .9rem Fredoka,Arial,sans-serif}
 .cp-lista.nova{border-color:#e8578f;box-shadow:0 4px 0 #e8578f}
 .cp-jogo{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:flex-start}
@@ -65,8 +67,8 @@
 <div id="jogo" hidden>
   <div id="escolha">
     <p class="jogo-dica">Ache as palavras escondidas! Arraste o dedo da primeira até a última letra. A Joy fala cada palavra que você achar.</p>
-    <div class="cp-modo" id="tamanho"><button type="button" class="ativo" data-t="peq">🐣 Pequenininho</button><button type="button" data-t="med">🐶 Médio</button><button type="button" data-t="gde">🦒 Grandão</button></div>
-    <div class="cp-modo" id="quem"><button type="button" class="ativo" data-q="1">🙋 Sozinho</button><button type="button" data-q="2">👫 2 jogadores</button></div>
+    <div class="cp-modo" id="tamanho"><button type="button" class="ativo" data-t="peq">Pequenininho</button><button type="button" data-t="med">Médio</button><button type="button" data-t="gde">Grandão</button></div>
+    <div class="cp-modo" id="quem"><button type="button" class="ativo" data-q="1">Sozinho</button><button type="button" data-q="2">2 jogadores</button></div>
     <div class="cp-listas" id="listas"></div>
   </div>
   <div id="partida" hidden>
@@ -136,7 +138,7 @@ const CORES_PALAVRA = ["#3aa0e8", "#f06ea8", "#8cc63f", "#ff9a1f", "#8e5bd0", "#
   function disponiveis() { return LISTAS.filter((l) => (GRATIS ? l.gratis : true) && (!l.desde || Date.now() >= Date.parse(l.desde))); }
   function escolha() {
     $("escolha").hidden = false; $("partida").hidden = true;
-    $("listas").innerHTML = disponiveis().map((l, i) => `<button type="button" class="cp-lista${i === 0 && l.desde ? " nova" : ""}" data-id="${l.id}"><span class="ic">${l.ic}</span>${l.nome}<small>${l.sub}${i === 0 && l.desde ? " · novinha! ✨" : ""}</small></button>`).join("");
+    $("listas").innerHTML = disponiveis().map((l, i) => `<button type="button" class="cp-lista${i === 0 && l.desde ? " nova" : ""}" data-id="${l.id}"><span class="ic letra">${(l.sub.match(/\d+/) || [l.nome.charAt(0)])[0]}</span>${l.nome}<small>${l.sub}${i === 0 && l.desde ? " · novinha! ✨" : ""}</small></button>`).join("");
   }
   $("tamanho").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; tam = b.dataset.t; [...$("tamanho").children].forEach((x) => x.classList.toggle("ativo", x === b)); };
   $("quem").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; jogadores = +b.dataset.q; [...$("quem").children].forEach((x) => x.classList.toggle("ativo", x === b)); };
@@ -171,10 +173,10 @@ const CORES_PALAVRA = ["#3aa0e8", "#f06ea8", "#8cc63f", "#ff9a1f", "#8e5bd0", "#
   function comecar() {
     montar(); vez = 0; pontos = [0, 0];
     $("escolha").hidden = true; $("partida").hidden = false; $("fim").hidden = true;
-    $("titulo-lista").textContent = lista.ic + " " + lista.nome;
+    $("titulo-lista").textContent = lista.nome;
     const g = $("grade"); g.className = "cp-grade" + (tam === "peq" ? " peq" : tam === "med" ? " med" : ""); g.style.gridTemplateColumns = `repeat(${N},1fr)`;
     g.innerHTML = grade.flat().map((L, i) => `<span data-i="${i}">${L}</span>`).join("");
-    $("palavras").innerHTML = pos.map((w, i) => `<li data-i="${i}"><span class="ic">${w.ic}</span>${w.g}</li>`).join("");
+    $("palavras").innerHTML = pos.map((w, i) => `<li data-i="${i}"><span><b class="ini">${w.g.charAt(0)}</b>${w.g.slice(1)}</span></li>`).join("");
     $("vez").hidden = $("placar").hidden = $("passar").hidden = jogadores === 1; mostrarVez(); placar();
     (jogadores === 2 ? PugsSom.falar("Vez do time Joy!", "cp-vez-joy") : PugsSom.falar("Vamos achar as palavras!", "cp-vamos"));
     setTimeout(() => $("grade").scrollIntoView({ behavior: "smooth", block: "center" }), 100);

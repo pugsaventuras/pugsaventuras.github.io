@@ -29,7 +29,7 @@
         const agora = new Date(t), ano = agora.getMonth() === 0 ? agora.getFullYear() - 1 : agora.getFullYear();
         const hoje = Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate()), natal = Date.UTC(ano, 11, 25);
         const falta = Math.round((natal - hoje) / 864e5);
-        const txt = falta > 1 ? "🎄 Faltam <b>" + falta + "</b> dias para o Natal! 🎁" : falta === 1 ? "🎄 Amanhã é Natal! 🎁" : falta === 0 ? "🎅 Feliz Natal! Um lambeijo bem grande da Joy e da Jane! 🎄" : "🎆 Feliz Ano Novo! Um lambeijo bem grande da Joy e da Jane! ✨";
+        const txt = falta > 1 ? "🎄 Faltam <b>" + falta + "</b> dias para o Natal! 🎁" : falta === 1 ? "🎄 Amanhã é Natal! 🎁" : falta === 0 ? "🎄 Feliz Natal! Um lambeijo bem grande da Joy e da Jane! 🎁" : "🎆 Feliz Ano Novo! Um lambeijo bem grande da Joy e da Jane! ✨";
         const d = document.createElement("div"); d.className = "contagem-natal"; d.innerHTML = txt + '<br><a href="arvore.html">🎄 Enfeitar a árvore</a> <a href="moldura-natal.html">📸 Foto de Natal</a>';
         im.closest(".banner").insertAdjacentElement("afterend", d);
       }
