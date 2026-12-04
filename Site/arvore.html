@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A árvore de Natal da Joy e da Jane | Pugs Aventuras</title>
+<meta name="description" content="Enfeite a árvore de Natal com a Joy e a Jane: bolinhas coloridas, contar e aprender as cores. Grátis!">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="Pugs Aventuras">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#d7f0fc">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header class="topo">
+<a class="marca" href="index.html" aria-label="Pugs Aventuras, página inicial"><img src="imagens/marca-pugs-aventuras.png" alt=""><span class="marca-nome">Pugs <span class="av">Aven</span><span class="tu">turas</span></span></a>
+<nav aria-label="Abas do site"><ul><li><a href="index.html">Episódios</a></li><li><a href="musiquinhas.html">Musiquinhas</a></li><li><a href="colorir.html">Para colorir</a></li><li><a href="datas-especiais.html">Datas especiais</a></li><li><a href="sobre-a-joy.html">Joy e Jane</a></li><li><a href="assinatura.html" class="clube">Clube</a></li><li><a href="entrar.html" class="entrar">Entrar</a></li></ul></nav>
+</header>
+<main>
+<style>
+.av-cena{position:relative;max-width:min(760px,100%,calc((100dvh - 230px) * 1.1));margin:0 auto;border:4px solid var(--marrom);border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#bfe3ff 0%,#e8f5ff 62%,#ffffff 100%);touch-action:none;user-select:none;-webkit-user-select:none}
+.av-cena svg{display:block;width:100%;height:auto}
+.av-bandeja{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:10px auto 6px}
+.av-item{width:62px;height:62px;display:flex;align-items:center;justify-content:center;background:#fff;border:3px solid var(--marrom);border-radius:18px;box-shadow:0 4px 0 var(--marrom);cursor:pointer;font-size:2.1rem;line-height:1;padding:0;touch-action:none}
+.av-item.sel{background:#fff3c4;box-shadow:0 0 0 5px var(--sol),0 4px 0 var(--marrom);transform:translateY(-3px)}
+.av-item .bola{width:36px;height:36px;border-radius:50%;box-shadow:inset -5px -6px 0 rgba(0,0,0,.18),inset 6px 6px 0 rgba(255,255,255,.45);border:2px solid rgba(0,0,0,.25)}
+.av-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px auto}
+.av-pede{max-width:760px;margin:0 auto 8px;text-align:center;font:700 clamp(1.15rem,3.6vw,1.6rem) Fredoka,Arial,sans-serif;color:var(--marrom);background:#fff;border:3px solid var(--marrom);border-radius:20px;padding:8px 12px}
+.av-pede .n{display:inline-block;min-width:1.4em;color:#fff;background:var(--marrom);border-radius:12px;padding:0 6px}
+.av-pede .pontos{display:block;font-size:1.4rem;letter-spacing:4px;margin-top:2px}
+.av-dica{max-width:760px;margin:0 auto 8px;text-align:center;font:600 1.1rem Fredoka,Arial,sans-serif;color:var(--marrom)}
+.av-modo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 12px}
+.av-modo button{font:700 1.15rem Fredoka,Arial,sans-serif;color:var(--marrom);background:#fff;border:3px solid var(--marrom);border-radius:999px;padding:8px 18px;cursor:pointer}
+.av-modo button.ativo{background:var(--sol);box-shadow:0 3px 0 var(--marrom)}
+.av-voando{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);font-size:2.4rem}
+.av-voando .bola{width:40px;height:40px;border-radius:50%;box-shadow:inset -5px -6px 0 rgba(0,0,0,.18),inset 6px 6px 0 rgba(255,255,255,.45);border:2px solid rgba(0,0,0,.25)}
+.av-fim{text-align:center;margin:10px auto}
+.av-pais{max-width:560px;margin:14px auto 0;text-align:center;background:#fff8e6;border:2px dashed var(--marrom);border-radius:16px;padding:10px 14px}
+@keyframes av-pisca{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes av-brilha{0%,100%{filter:drop-shadow(0 0 2px #ffd23f)}50%{filter:drop-shadow(0 0 14px #ffd23f)}}
+@keyframes av-pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes av-entra{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+#luzes circle{opacity:.25;transition:opacity .3s}
+.acesa #luzes circle{animation:av-pisca 1s ease-in-out infinite}
+.acesa #estrela-topo{animation:av-brilha 1.2s ease-in-out infinite}
+.acesa .pula{animation:av-pula .7s ease-in-out 3}
+.enfeite{animation:av-entra .25s ease-out;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.acesa #luzes circle,.acesa #estrela-topo,.acesa .pula{animation:none;opacity:1}}
+</style>
+<div class="jogo-topo"><a class="botao" href="index.html">← Início</a><h1 class="jogo-titulo">A árvore de Natal da Joy e da Jane 🎄</h1></div>
+<div id="escolha">
+  <p class="jogo-dica">A Joy e a Jane ganharam uma árvore de Natal! Vamos enfeitar juntos? A Joy conta as bolinhas e fala as cores.</p>
+  <div class="av-modo"><button type="button" id="b-livre">🎨 Enfeitar do meu jeito</button><button type="button" id="b-pede">🐶 A Joy pede</button></div>
+  <p class="av-dica" id="tem-salva" hidden>A sua árvore ficou guardada! Pode continuar de onde parou. 💛</p>
+</div>
+<div id="jogo" hidden>
+  <div class="av-pede" id="pede" hidden></div>
+  <p class="av-dica" id="dica">Escolha um enfeite e toque na árvore! (Ou arraste.)</p>
+  <div class="av-cena" id="cena">
+    <svg id="svg" viewBox="0 0 700 640" aria-label="Árvore de Natal com a Joy e a Jane">
+      <defs>
+        <radialGradient id="g-neve" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3f1fb"/></radialGradient>
+      </defs>
+      <ellipse cx="350" cy="640" rx="420" ry="90" fill="url(#g-neve)"/>
+      <g id="flocos" fill="#ffffff" opacity=".9"><circle cx="60" cy="60" r="5"/><circle cx="140" cy="140" r="4"/><circle cx="620" cy="80" r="5"/><circle cx="560" cy="180" r="4"/><circle cx="90" cy="260" r="4"/><circle cx="650" cy="300" r="5"/><circle cx="210" cy="40" r="3"/><circle cx="480" cy="40" r="3"/></g>
+      <rect x="320" y="540" width="60" height="62" rx="8" fill="#8a5a33" stroke="#5a3a22" stroke-width="5"/>
+      <g id="galhos" stroke="#1f6b3a" stroke-width="6" stroke-linejoin="round">
+        <polygon points="350,330 150,560 550,560" fill="#2e9b4e"/>
+        <polygon points="350,200 180,420 520,420" fill="#38aa58"/>
+        <polygon points="350,80 220,290 480,290" fill="#43b862"/>
+      </g>
+      <g id="luzes"></g>
+      <g id="enfeites"></g>
+      <g id="presentes"></g>
+      <text id="estrela-topo" x="350" y="92" text-anchor="middle" font-size="76" opacity=".22">⭐</text>
+      <g class="pula" id="joy-g"><image href="imagens/jogos/pet-joy-feliz.png" x="18" y="420" width="148" height="200"/>
+        <g transform="translate(46,404) rotate(-14)"><path d="M0,34 Q40,-30 84,30 Z" fill="#d62f2f" stroke="#5a3a22" stroke-width="3"/><rect x="-4" y="26" width="94" height="16" rx="8" fill="#fff" stroke="#5a3a22" stroke-width="3"/><circle cx="40" cy="-14" r="10" fill="#fff" stroke="#5a3a22" stroke-width="3"/></g></g>
+      <g class="pula" id="jane-g" style="animation-delay:.2s"><image href="imagens/jogos/pet-jane.png" x="528" y="420" width="154" height="200"/>
+        <g transform="translate(560,402) rotate(12)"><path d="M0,34 Q40,-30 84,30 Z" fill="#d62f2f" stroke="#5a3a22" stroke-width="3"/><rect x="-4" y="26" width="94" height="16" rx="8" fill="#fff" stroke="#5a3a22" stroke-width="3"/><circle cx="46" cy="-14" r="10" fill="#fff" stroke="#5a3a22" stroke-width="3"/></g></g>
+    </svg>
+  </div>
+  <div class="av-bandeja" id="bandeja"></div>
+  <div class="av-acoes">
+    <button type="button" class="botao" id="desfazer">↩️ Tirar o último</button>
+    <button type="button" class="botao rosa" id="acender">💡 Acender as luzinhas</button>
+    <button type="button" class="botao" id="limpar">🧹 Começar de novo</button>
+    <button type="button" class="botao" id="mudar">Mudar</button>
+  </div>
+  <div class="av-fim" id="fim" hidden>
+    <p class="festa-titulo" id="fim-txt" style="margin:0 0 8px">Feliz Natal! 🎄</p>
+    <p class="av-pais"><b>Para os pais 💛</b><br>A árvore fica guardada neste aparelho, e dá para tirar um print e mandar para a família! No Clube Pugs Aventuras tem muitos outros joguinhos, livrinhos e desenhos da Joy e da Jane. <a href="assinatura.html">Conhecer o Clube</a></p>
+  </div>
+</div>
+</main>
+</main>
+<div class="colinas" aria-hidden="true"></div>
+<footer><div class="dentro">
+<div><img class="rodape-logo" src="imagens/marca-pugs-aventuras.png" alt=""><b>Pugs Aventuras</b><br><small>Uma história real cheia de amor.</small><br><small>As aventuras da Joy e da Jane, feitas com amor pela Joice e pelo Geraldo.</small></div>
+<div>YouTube: <a href="https://www.youtube.com/@PugsAventuras">@PugsAventuras</a><br>
+Instagram: <a href="https://www.instagram.com/pugsaventuras/">@pugsaventuras</a><br>
+<a class="botao zap" style="font-size:1rem;padding:6px 16px;margin:6px 0" href="https://wa.me/16505825298?text=Oi!%20Vim%20pelo%20site%20Pugs%20Aventuras%20%F0%9F%90%BE">💬 Fale com a gente no WhatsApp</a><br>
+Contato: <a href="mailto:pugsaventuras@gmail.com">pugsaventuras@gmail.com</a></div>
+<div><small>Episódio novo toda quarta-feira, 19h (Brasília).<br>Este site fala com os pais. 🐾<br>
+Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></div>
+</div></footer>
+<script src="supabase.js"></script>
+<script src="clube.js"></script>
+<script src="sons.js"></script>
+<script>
+// A árvore de Natal da Joy e da Jane (Joice, 03/12/2026): "fazer um joguinho pra todos para decorar a árvore de Natal".
+// Grátis para todos (sem login). A árvore fica guardada no aparelho (localStorage "pugs-arvore-natal").
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  const CORES = [
+    { k: "vermelho", hex: "#e63b3b", pl: "vermelhas" }, { k: "azul", hex: "#3a8fd0", pl: "azuis" },
+    { k: "amarelo", hex: "#ffd23f", pl: "amarelas" }, { k: "rosa", hex: "#f06ea8", pl: "cor-de-rosa" },
+    { k: "roxo", hex: "#9b5de5", pl: "roxas" }, { k: "laranja", hex: "#ff9a1f", pl: "laranja" },
+    { k: "branco", hex: "#ffffff", pl: "brancas" },
+  ];
+  const OUTROS = [{ t: "laco", e: "🎀" }, { t: "sino", e: "🔔" }, { t: "doce", e: "🍬" }, { t: "estrela", e: "⭐" }, { t: "presente", e: "🎁" }];
+  const CHAVE = "pugs-arvore-natal";
+  let modo = "livre", sel = null, itens = [], estrela = false, missoes = [], mi = 0, feitos = 0, acesa = false;
+  const svg = $("svg"), gEnf = $("enfeites"), gPres = $("presentes");
+
+  // ---- luzinhas (pisca-pisca) em zigue-zague nos galhos
+  (() => {
+    const g = $("luzes"), cores = ["#ff5a5a", "#ffd23f", "#5ab0ff", "#7ed957", "#ff8ad0"];
+    const fios = [[[260, 255], [440, 225]], [[215, 380], [490, 340]], [[180, 520], [525, 480]]];
+    let i = 0;
+    fios.forEach(([[x1, y1], [x2, y2]]) => {
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", `M${x1},${y1} Q${(x1 + x2) / 2},${Math.max(y1, y2) + 30} ${x2},${y2}`);
+      p.setAttribute("fill", "none"); p.setAttribute("stroke", "#1f5130"); p.setAttribute("stroke-width", "3"); g.appendChild(p);
+      const L = p.getTotalLength(), n = Math.round(L / 34);
+      for (let k = 1; k < n; k++) {
+        const pt = p.getPointAtLength((L * k) / n), c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y + 6); c.setAttribute("r", 7);
+        c.setAttribute("fill", cores[i % cores.length]); c.style.animationDelay = (i % 3) * 0.33 + "s"; g.appendChild(c); i++;
+      }
+    });
+  })();
+
+  // ---- a árvore: 3 triângulos
+  const TRI = [[[350, 80], [220, 290], [480, 290]], [[350, 200], [180, 420], [520, 420]], [[350, 330], [150, 560], [550, 560]]];
+  function dentroTri(x, y, [a, b, c]) {
+    const s = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    const d1 = s(a, b, [x, y]), d2 = s(b, c, [x, y]), d3 = s(c, a, [x, y]);
+    return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
+  }
+  const naArvore = (x, y) => TRI.some((t) => dentroTri(x, y - 12, t) && dentroTri(x, y + 12, t) && dentroTri(x - 14, y, t) && dentroTri(x + 14, y, t));
+  function puxarParaArvore(x, y) {
+    if (naArvore(x, y)) return [x, y];
+    const cy = Math.min(520, Math.max(150, y)), cx = 350;
+    for (let t = 0.05; t <= 1; t += 0.05) { const nx = x + (cx - x) * t, ny = y + (cy - y) * t; if (naArvore(nx, ny)) return [nx, ny]; }
+    return [cx, cy];
+  }
+  function ponto(ev) { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; const m = svg.getScreenCTM(); if (!m) return null; const r = p.matrixTransform(m.inverse()); return [r.x, r.y]; }
+  function dentroDoSvg(ev) { const r = svg.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom; }
+
+  // ---- desenhar
+  function desenharItem(it) {
+    let el;
+    if (it.t === "bola") {
+      const cor = CORES.find((c) => c.k === it.c) || CORES[0];
+      el = document.createElementNS(NS, "g");
+      el.innerHTML = `<rect x="-5" y="-22" width="10" height="8" rx="2" fill="#c9a400" stroke="#5a3a22" stroke-width="2"/>` +
+        `<circle r="17" fill="${cor.hex}" stroke="#5a3a22" stroke-width="3"/><circle cx="-6" cy="-6" r="5" fill="#fff" opacity=".7"/>`;
+      el.setAttribute("transform", `translate(${it.x},${it.y})`);
+    } else {
+      const o = OUTROS.find((x) => x.t === it.t);
+      el = document.createElementNS(NS, "text"); el.textContent = o.e;
+      el.setAttribute("x", it.x); el.setAttribute("y", it.y + 14); el.setAttribute("text-anchor", "middle");
+      el.setAttribute("font-size", it.t === "presente" ? 58 : 40);
+    }
+    el.classList.add("enfeite");
+    (it.t === "presente" ? gPres : gEnf).appendChild(el); it.el = el;
+  }
+  function desenharEstrela() { $("estrela-topo").setAttribute("opacity", estrela ? 1 : 0.22); }
+  function guardar() { try { localStorage.setItem(CHAVE, JSON.stringify({ itens: itens.map(({ t, c, x, y }) => ({ t, c, x: Math.round(x), y: Math.round(y) })), estrela })); } catch (e) {} }
+  function carregarSalva() { try { const s = JSON.parse(localStorage.getItem(CHAVE) || "null"); if (s && Array.isArray(s.itens)) return s; } catch (e) {} return null; }
+
+  // ---- falar: o número e depois a cor (como no dominó)
+  let falando = 0;
+  async function contarECor(n, cor) {
+    const meu = ++falando;
+    if (n >= 1 && n <= 10) await PugsSom.falarE("numero-" + n);
+    if (meu !== falando) return;
+    PugsSom.falar(cor, "cor-" + cor);
+  }
+
+  // ---- colocar um enfeite
+  function colocar(tipo, cor, xy) {
+    if (!xy) return;
+    let [x, y] = xy;
+    if (tipo === "estrela") {
+      if (estrela) { PugsSom.pop(); return; }
+      estrela = true; desenharEstrela(); PugsSom.acerto(); PugsSom.falar("Estrela!", "palavra-estrela");
+      guardar(); if (modo === "pede" && mi >= missoes.length) setTimeout(acender, 900);
+      return;
+    }
+    if (tipo === "presente") { x = Math.min(500, Math.max(200, x)); y = 588 + Math.random() * 12; }
+    else [x, y] = puxarParaArvore(x, y);
+    const it = { t: tipo, c: cor, x, y }; itens.push(it); desenharItem(it); guardar();
+    if (tipo === "bola") {
+      const n = itens.filter((i) => i.t === "bola" && i.c === cor).length;
+      if (modo === "pede" && mi < missoes.length && missoes[mi].c === cor) {
+        feitos++; mostrarPedido(); contarECor(feitos, cor);
+        if (feitos >= missoes[mi].n) { PugsSom.acerto(); setTimeout(proximaMissao, 1500); }
+      } else contarECor(n, cor);
+    } else PugsSom.pop();
+  }
+
+  // ---- bandeja: escolher (tocar) ou arrastar
+  function montarBandeja() {
+    const b = $("bandeja"); b.innerHTML = "";
+    const add = (html, tipo, cor, titulo) => {
+      const bt = document.createElement("button"); bt.type = "button"; bt.className = "av-item"; bt.innerHTML = html; bt.title = titulo; bt.setAttribute("aria-label", titulo);
+      bt.dataset.t = tipo; if (cor) bt.dataset.c = cor;
+      bt.addEventListener("pointerdown", (ev) => arrastar(ev, bt));
+      b.appendChild(bt);
+    };
+    CORES.forEach((c) => add(`<span class="bola" style="background:${c.hex}"></span>`, "bola", c.k, "Bolinha " + c.k));
+    OUTROS.forEach((o) => add(o.e, o.t, null, o.t));
+  }
+  function escolher(bt) {
+    document.querySelectorAll(".av-item.sel").forEach((x) => x.classList.remove("sel"));
+    bt.classList.add("sel"); sel = { t: bt.dataset.t, c: bt.dataset.c };
+    if (sel.t === "bola") PugsSom.falar(sel.c, "cor-" + sel.c); else PugsSom.pop();
+    $("dica").textContent = sel.t === "estrela" ? "Agora toque lá no alto da árvore! ⭐" : sel.t === "presente" ? "Toque embaixo da árvore para pôr o presente! 🎁" : "Agora toque na árvore! 🎄";
+  }
+  function arrastar(ev, bt) {
+    ev.preventDefault(); PugsSom.preparar(["numero-1"]);
+    const x0 = ev.clientX, y0 = ev.clientY; let fantasma = null;
+    const mexe = (e) => {
+      if (!fantasma && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) { fantasma = document.createElement("div"); fantasma.className = "av-voando"; fantasma.innerHTML = bt.innerHTML; document.body.appendChild(fantasma); }
+      if (fantasma) { fantasma.style.left = e.clientX + "px"; fantasma.style.top = e.clientY + "px"; }
+    };
+    const solta = (e) => {
+      window.removeEventListener("pointermove", mexe); window.removeEventListener("pointerup", solta); window.removeEventListener("pointercancel", solta);
+      if (fantasma) { fantasma.remove(); if (dentroDoSvg(e)) { escolherSilencioso(bt); colocar(bt.dataset.t, bt.dataset.c, ponto(e)); } }
+      else escolher(bt);
+    };
+    window.addEventListener("pointermove", mexe); window.addEventListener("pointerup", solta); window.addEventListener("pointercancel", solta);
+  }
+  function escolherSilencioso(bt) { document.querySelectorAll(".av-item.sel").forEach((x) => x.classList.remove("sel")); bt.classList.add("sel"); sel = { t: bt.dataset.t, c: bt.dataset.c }; }
+  $("cena").addEventListener("pointerdown", (ev) => {
+    if (!sel) { $("dica").textContent = "Primeiro escolha um enfeite aqui embaixo! 👇"; PugsSom.boing(); return; }
+    colocar(sel.t, sel.c, ponto(ev));
+  });
+
+  // ---- "A Joy pede": coloca N bolinhas da cor
+  function sortearMissoes() {
+    const cs = CORES.filter((c) => c.k !== "branco").sort(() => Math.random() - 0.5).slice(0, 4);
+    return cs.map((c, i) => ({ c: c.k, n: [2, 3, 4, 5][i] }));
+  }
+  function mostrarPedido() {
+    const p = $("pede");
+    if (modo !== "pede") { p.hidden = true; return; }
+    p.hidden = false;
+    if (mi >= missoes.length) { p.innerHTML = estrela ? "A árvore ficou linda! 🎄" : "Agora coloque a <b>estrela</b> lá no alto! ⭐"; return; }
+    const m = missoes[mi], cor = CORES.find((c) => c.k === m.c);
+    const bolas = Array.from({ length: m.n }, (_, i) => `<span style="color:${i < feitos ? cor.hex : "#ccc"}">●</span>`).join("");
+    p.innerHTML = `A Joy pede: coloque <span class="n">${m.n}</span> ${m.n > 1 ? "bolinhas" : "bolinha"} <span style="color:${cor.hex === "#ffffff" ? "#999" : cor.hex};-webkit-text-stroke:1px #5a3a22">${m.n > 1 ? cor.pl : m.c}</span>!<span class="pontos">${bolas}</span>`;
+  }
+  async function pedirAgora() {
+    if (mi >= missoes.length) return;
+    const m = missoes[mi], meu = ++falando;
+    await PugsSom.falarE("numero-" + m.n); if (meu !== falando) return;
+    PugsSom.falar(m.c, "cor-" + m.c);
+  }
+  function proximaMissao() {
+    mi++; feitos = 0; mostrarPedido();
+    if (mi < missoes.length) { pedirAgora(); return; }
+    if (estrela) acender(); else { PugsSom.festa(); $("dica").textContent = "Escolha a estrela ⭐ e toque no alto da árvore!"; }
+  }
+
+  // ---- acender as luzinhas = festa de Natal
+  function acender() {
+    acesa = true; $("cena").classList.remove("acesa"); void $("cena").offsetWidth; $("cena").classList.add("acesa");
+    PugsSom.festa(); setTimeout(() => PugsSom.latido("joy"), 700); setTimeout(() => PugsSom.latido("jane"), 1200);
+    const nb = itens.filter((i) => i.t === "bola").length;
+    $("fim-txt").textContent = "Feliz Natal! 🎄 Você colocou " + nb + (nb === 1 ? " bolinha" : " bolinhas") + " na árvore da Joy e da Jane!";
+    $("fim").hidden = false; setTimeout(() => $("fim").scrollIntoView({ behavior: "smooth", block: "nearest" }), 400);
+  }
+
+  // ---- telas
+  function comecar(m, limpar) {
+    modo = m; $("escolha").hidden = true; $("jogo").hidden = false; $("fim").hidden = true; $("cena").classList.remove("acesa");
+    gEnf.innerHTML = ""; gPres.innerHTML = ""; itens = []; estrela = false;
+    const s = !limpar && carregarSalva();
+    if (s) { itens = s.itens; estrela = !!s.estrela; itens.forEach(desenharItem); }
+    desenharEstrela(); sel = null; montarBandeja();
+    $("dica").textContent = "Escolha um enfeite e toque na árvore! (Ou arraste.)";
+    if (modo === "pede") { missoes = sortearMissoes(); mi = 0; feitos = 0; mostrarPedido(); setTimeout(pedirAgora, 600); } else mostrarPedido();
+  }
+  $("b-livre").onclick = () => comecar("livre");
+  $("b-pede").onclick = () => comecar("pede");
+  $("mudar").onclick = () => { $("jogo").hidden = true; $("escolha").hidden = false; $("tem-salva").hidden = !carregarSalva(); };
+  $("desfazer").onclick = () => { const it = itens.pop(); if (it) { it.el.remove(); guardar(); PugsSom.pop(); } else if (estrela) { estrela = false; desenharEstrela(); guardar(); } };
+  $("limpar").onclick = () => { if (!itens.length && !estrela) return; if (!confirm("Tirar todos os enfeites e começar de novo?")) return; try { localStorage.removeItem(CHAVE); } catch (e) {} comecar(modo, true); };
+  $("acender").onclick = acender;
+  $("tem-salva").hidden = !carregarSalva();
+  PugsSom.preparar(["numero-1", "numero-2", "numero-3", "numero-4", "numero-5", "palavra-estrela"].concat(CORES.map((c) => "cor-" + c.k)));
+})();
+</script>
+</body></html>
