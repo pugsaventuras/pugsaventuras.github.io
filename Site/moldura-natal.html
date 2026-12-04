@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foto de Natal com a Joy e a Jane | Pugs Aventuras</title>
+<meta name="description" content="Enfeite a árvore de Natal com a Joy e a Jane: bolinhas coloridas, contar e aprender as cores. Grátis!">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="Pugs Aventuras">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#d7f0fc">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header class="topo">
+<a class="marca" href="index.html" aria-label="Pugs Aventuras, página inicial"><img src="imagens/marca-pugs-aventuras.png" alt=""><span class="marca-nome">Pugs <span class="av">Aven</span><span class="tu">turas</span></span></a>
+<nav aria-label="Abas do site"><ul><li><a href="index.html">Episódios</a></li><li><a href="musiquinhas.html">Musiquinhas</a></li><li><a href="colorir.html">Para colorir</a></li><li><a href="datas-especiais.html">Datas especiais</a></li><li><a href="sobre-a-joy.html">Joy e Jane</a></li><li><a href="assinatura.html" class="clube">Clube</a></li><li><a href="entrar.html" class="entrar">Entrar</a></li></ul></nav>
+</header>
+<main>
+<style>
+.md-caixa{max-width:900px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:18px;align-items:start}
+@media (max-width:760px){.md-caixa{grid-template-columns:1fr}}
+.md-tela{position:relative;max-width:min(100%,calc((100dvh - 180px) * .5625));margin:0 auto;border:4px solid var(--marrom);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--marrom);touch-action:none;background:#d7f0fc}
+.md-tela canvas{display:block;width:100%;height:auto;cursor:grab}
+.md-lado{display:flex;flex-direction:column;gap:12px}
+.md-lado label{font:700 1.05rem Fredoka,Arial,sans-serif;color:var(--marrom)}
+.md-lado input[type=text]{width:100%;box-sizing:border-box;font:500 1.1rem Fredoka,Arial,sans-serif;padding:8px 12px;border:3px solid var(--marrom);border-radius:14px}
+.md-lado input[type=range]{width:100%}
+.md-foto{display:flex;align-items:center;justify-content:center;gap:8px;font:700 1.2rem Fredoka,Arial,sans-serif;color:var(--marrom);background:var(--sol);border:3px solid var(--marrom);border-radius:999px;padding:10px 16px;box-shadow:0 4px 0 var(--marrom);cursor:pointer;text-align:center}
+.md-foto input{display:none}
+.md-seguro{font:500 .95rem Fredoka,Arial,sans-serif;background:#eaf6ff;border:2px dashed var(--marrom);border-radius:14px;padding:8px 10px;margin:0}
+.md-botoes{display:flex;flex-wrap:wrap;gap:10px}
+.md-botoes .botao{flex:1 1 140px;text-align:center}
+.md-botoes .botao[disabled]{opacity:.45;pointer-events:none}
+</style>
+<div class="jogo-topo"><a class="botao" href="index.html">← Início</a><h1 class="jogo-titulo">Foto de Natal com a Joy e a Jane 📸🎄</h1></div>
+<p class="jogo-dica">Escolha uma foto da família e ela entra na moldura de Natal da Joy e da Jane. Depois é só baixar e mandar para quem você ama!</p>
+<div class="md-caixa">
+  <div class="md-tela"><canvas id="tela" width="1080" height="1920" aria-label="Sua foto na moldura de Natal"></canvas></div>
+  <div class="md-lado">
+    <label class="md-foto">📷 Escolher a foto<input type="file" id="arquivo" accept="image/*"></label>
+    <p class="md-seguro">🔒 A foto <b>não sai do seu aparelho</b>: a moldura é feita aqui mesmo, e nada é enviado para a internet.</p>
+    <div><label for="nome">Nome na moldura (se quiser)</label><input type="text" id="nome" maxlength="28" placeholder="Ex.: Família Silva"></div>
+    <div><label for="zoom">Aproximar a foto 🔍</label><input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></div>
+    <p class="md-seguro" style="background:#fff8e6">👆 Arraste a foto com o dedo para arrumar o lugar.</p>
+    <div class="md-botoes">
+      <button type="button" class="botao rosa" id="baixar" disabled>⬇️ Baixar a foto</button>
+      <button type="button" class="botao" id="mandar" hidden disabled>💬 Mandar</button>
+    </div>
+    <p class="md-seguro" style="background:#fff8e6">Postou? Marque <b>@pugsaventuras</b> que a Joy e a Jane vão adorar ver! 🐾</p>
+  </div>
+</div>
+</main>
+</main>
+<div class="colinas" aria-hidden="true"></div>
+<footer><div class="dentro">
+<div><img class="rodape-logo" src="imagens/marca-pugs-aventuras.png" alt=""><b>Pugs Aventuras</b><br><small>Uma história real cheia de amor.</small><br><small>As aventuras da Joy e da Jane, feitas com amor pela Joice e pelo Geraldo.</small></div>
+<div>YouTube: <a href="https://www.youtube.com/@PugsAventuras">@PugsAventuras</a><br>
+Instagram: <a href="https://www.instagram.com/pugsaventuras/">@pugsaventuras</a><br>
+<a class="botao zap" style="font-size:1rem;padding:6px 16px;margin:6px 0" href="https://wa.me/16505825298?text=Oi!%20Vim%20pelo%20site%20Pugs%20Aventuras%20%F0%9F%90%BE">💬 Fale com a gente no WhatsApp</a><br>
+Contato: <a href="mailto:pugsaventuras@gmail.com">pugsaventuras@gmail.com</a></div>
+<div><small>Episódio novo toda quarta-feira, 19h (Brasília).<br>Este site fala com os pais. 🐾<br>
+Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></div>
+</div></footer>
+<script src="supabase.js"></script>
+<script src="clube.js"></script>
+<script src="sons.js"></script>
+<script>
+// Moldura de Natal (Joice, 03/12/2026): "uma borda para as pessoas colocarem a foto de Natal".
+// Tudo acontece no aparelho (canvas): a foto nunca é enviada para lugar nenhum. Grátis para todos.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const tela = $("tela"), g = tela.getContext("2d");
+  const W = 1080, H = 1920, PX = 470, PY = 560, PW = 680, PH = 800, FOTO = 600, GIRO = -3 * Math.PI / 180;
+  const fundo = new Image(); fundo.src = "imagens/moldura-natal-fundo.jpg";
+  let foto = null, zoom = 1, ox = 0, oy = 0;
+
+  function cobrir() {
+    if (!foto) return null;
+    const s = Math.max(FOTO / foto.width, FOTO / foto.height) * zoom;
+    const w = foto.width * s, h = foto.height * s;
+    const mx = (w - FOTO) / 2, my = (h - FOTO) / 2;
+    ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy));
+    return { w, h };
+  }
+  function luzinhas() {
+    const cores = ["#ff5a5a", "#ffd23f", "#5ab0ff", "#7ed957", "#ff8ad0"];
+    g.strokeStyle = "#1f5130"; g.lineWidth = 5; g.beginPath(); g.moveTo(0, 30);
+    for (let x = 0; x <= W; x += 180) g.quadraticCurveTo(x + 90, 90, x + 180, 30);
+    g.stroke();
+    let i = 0;
+    for (let x = 0; x <= W; x += 180) for (const t of [0.25, 0.5, 0.75]) {
+      const px = x + 180 * t, py = 30 + 120 * t * (1 - t) * 2 * 0.5 + 6;
+      g.fillStyle = cores[i++ % cores.length]; g.beginPath(); g.ellipse(px, py + 14, 11, 16, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#1f5130"; g.fillRect(px - 6, py - 4, 12, 9);
+    }
+  }
+  function texto(t, x, y, tam, cor, contorno) {
+    g.font = `700 ${tam}px Fredoka, Arial, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+    if (contorno) { g.lineJoin = "round"; g.lineWidth = tam / 6; g.strokeStyle = contorno; g.strokeText(t, x, y); }
+    g.fillStyle = cor; g.fillText(t, x, y);
+  }
+  function desenhar() {
+    g.clearRect(0, 0, W, H);
+    if (fundo.complete && fundo.naturalWidth) g.drawImage(fundo, 0, 0, W, H); else { g.fillStyle = "#d7f0fc"; g.fillRect(0, 0, W, H); }
+    luzinhas();
+    // a "polaroide" com a foto
+    g.save(); g.translate(PX, PY); g.rotate(GIRO);
+    g.shadowColor = "rgba(40,60,90,.35)"; g.shadowBlur = 30; g.shadowOffsetY = 12;
+    g.fillStyle = "#fff"; g.beginPath(); g.roundRect(-PW / 2, -PH / 2, PW, PH, 18); g.fill();
+    g.shadowColor = "transparent";
+    const fx = -FOTO / 2, fy = -PH / 2 + 40;
+    g.save(); g.beginPath(); g.roundRect(fx, fy, FOTO, FOTO, 10); g.clip();
+    const c = cobrir();
+    if (c) g.drawImage(foto, fx + (FOTO - c.w) / 2 + ox, fy + (FOTO - c.h) / 2 + oy, c.w, c.h);
+    else { g.fillStyle = "#eef6fc"; g.fillRect(fx, fy, FOTO, FOTO); texto("📷", 0, fy + 250, 120, "#9fc3df"); texto("Sua foto aqui", 0, fy + 380, 52, "#7aa7c9"); }
+    g.restore();
+    g.strokeStyle = "#5a3a22"; g.lineWidth = 4; g.beginPath(); g.roundRect(fx, fy, FOTO, FOTO, 10); g.stroke();
+    const nome = $("nome").value.trim();
+    const baseY = fy + FOTO + (nome ? 62 : 82);
+    texto("Feliz Natal! 🎄", 0, baseY, 66, "#d62f2f");
+    if (nome) texto(nome, 0, baseY + 64, 44, "#5a3a22");
+    g.restore();
+    // laço vermelho no canto da polaroide
+    texto("🎀", PX + PW / 2 - 40, PY - PH / 2 + 10, 90, "#d62f2f");
+    // rodapé
+    g.fillStyle = "rgba(255,255,255,.88)"; g.beginPath(); g.roundRect(W / 2 - 300, H - 92, 600, 66, 33); g.fill();
+    texto("🐾 Pugs Aventuras • pugsaventuras.com", W / 2, H - 58, 34, "#5a3a22");
+  }
+
+  // escolher a foto
+  $("arquivo").onchange = (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const url = URL.createObjectURL(f), im = new Image();
+    im.onload = () => { foto = im; zoom = 1; ox = oy = 0; $("zoom").value = 1; desenhar(); $("baixar").disabled = false; $("mandar").disabled = false; PugsSom.festa && PugsSom.festa(); };
+    im.onerror = () => alert("Não consegui abrir essa foto. Tente outra, por favor.");
+    im.src = url;
+  };
+  $("zoom").oninput = () => { zoom = +$("zoom").value; desenhar(); };
+  $("nome").oninput = desenhar;
+
+  // arrastar a foto
+  let arr = null;
+  tela.addEventListener("pointerdown", (e) => { if (!foto) { $("arquivo").click(); return; } arr = { x: e.clientX, y: e.clientY, ox, oy }; tela.setPointerCapture(e.pointerId); });
+  tela.addEventListener("pointermove", (e) => {
+    if (!arr) return; const k = W / tela.clientWidth;
+    const dx = (e.clientX - arr.x) * k, dy = (e.clientY - arr.y) * k;
+    // desfaz o girinho da polaroide para o arrasto seguir o dedo
+    ox = arr.ox + dx * Math.cos(-GIRO) - dy * Math.sin(-GIRO); oy = arr.oy + dx * Math.sin(-GIRO) + dy * Math.cos(-GIRO);
+    desenhar();
+  });
+  const solta = () => { arr = null; };
+  tela.addEventListener("pointerup", solta); tela.addEventListener("pointercancel", solta);
+  tela.addEventListener("wheel", (e) => { if (!foto) return; e.preventDefault(); zoom = Math.max(1, Math.min(3, zoom * (e.deltaY < 0 ? 1.06 : 0.94))); $("zoom").value = zoom; desenhar(); }, { passive: false });
+
+  // baixar / mandar
+  const arquivo = () => new Promise((ok) => tela.toBlob(ok, "image/jpeg", 0.92));
+  $("baixar").onclick = async () => {
+    const b = await arquivo(); if (!b) return;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "foto-de-natal-pugs-aventuras.jpg";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+  if (navigator.canShare) {
+    try { if (navigator.canShare({ files: [new File([new Blob(["x"])], "t.jpg", { type: "image/jpeg" })] })) $("mandar").hidden = false; } catch (e) {}
+  }
+  $("mandar").onclick = async () => {
+    const b = await arquivo(); if (!b) return;
+    const f = new File([b], "foto-de-natal-pugs-aventuras.jpg", { type: "image/jpeg" });
+    try { await navigator.share({ files: [f], text: "Feliz Natal! 🎄 Com a Joy e a Jane, do Pugs Aventuras 🐾 pugsaventuras.com" }); } catch (e) {}
+  };
+
+  fundo.onload = desenhar;
+  (document.fonts && document.fonts.load ? document.fonts.load("700 66px Fredoka").catch(() => {}) : Promise.resolve()).then(desenhar);
+  desenhar();
+})();
+</script>
+</body></html>

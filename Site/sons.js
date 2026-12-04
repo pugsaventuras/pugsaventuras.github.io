@@ -30,7 +30,7 @@
         const hoje = Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate()), natal = Date.UTC(ano, 11, 25);
         const falta = Math.round((natal - hoje) / 864e5);
         const txt = falta > 1 ? "🎄 Faltam <b>" + falta + "</b> dias para o Natal! 🎁" : falta === 1 ? "🎄 Amanhã é Natal! 🎁" : falta === 0 ? "🎅 Feliz Natal! Um lambeijo bem grande da Joy e da Jane! 🎄" : "🎆 Feliz Ano Novo! Um lambeijo bem grande da Joy e da Jane! ✨";
-        const d = document.createElement("div"); d.className = "contagem-natal"; d.innerHTML = txt + '<br><a href="arvore.html">🎄 Venha enfeitar a árvore da Joy e da Jane!</a>';
+        const d = document.createElement("div"); d.className = "contagem-natal"; d.innerHTML = txt + '<br><a href="arvore.html">🎄 Enfeitar a árvore</a> <a href="moldura-natal.html">📸 Foto de Natal</a>';
         im.closest(".banner").insertAdjacentElement("afterend", d);
       }
     });
@@ -259,7 +259,7 @@ const PugsSom = (() => {
     const b = document.createElement("button"); b.type = "button"; b.className = "botao som";
     const pinta = () => { b.textContent = ligado ? "🔊" : "🔇"; b.setAttribute("aria-label", ligado ? "Desligar o som" : "Ligar o som"); };
     pinta(); b.onclick = () => { api.alternar(); pinta(); }; topo.appendChild(b);
-    const nome = { pintar: "pintar", "quebra-cabeca": "quebra", "jogo-da-memoria": "memoria", album: "site", "escrever-nome": "nome", "onde-esta-a-joy": "joy", cuidar: "site", "estoura-baloes": "joy", frutas: "frutas", sitio: "sitio", pescaria: "pescaria", domino: "domino", arvore: "natal-jogo", bolhas: "bolhas", brincar: "bolinha", "labirinto-dupla": "labirinto-dupla", banho: (Date.now() >= Date.parse("2026-11-07T15:00:00Z") ? "banho" : "joy") }[pagina];
+    const nome = { pintar: "pintar", "quebra-cabeca": "quebra", "jogo-da-memoria": "memoria", album: "site", "escrever-nome": "nome", "onde-esta-a-joy": "joy", cuidar: "site", "estoura-baloes": "joy", frutas: "frutas", sitio: "sitio", pescaria: "pescaria", domino: "domino", arvore: "natal-jogo", "moldura-natal": "natal-jogo", bolhas: "bolhas", brincar: "bolinha", "labirinto-dupla": "labirinto-dupla", banho: (Date.now() >= Date.parse("2026-11-07T15:00:00Z") ? "banho" : "joy") }[pagina];
     if (nome) {
       qual = nome;
       const bm = document.createElement("button"); bm.type = "button"; bm.className = "botao som";

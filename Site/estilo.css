@@ -397,7 +397,7 @@ html.tema-natal .marca::before{content:"";position:absolute;left:12px;top:-13px;
 .neve-natal{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .neve-natal span{position:absolute;top:-40px;color:#fff;text-shadow:0 0 3px #9fd0f5;animation:floco linear infinite}
 @keyframes floco{to{transform:translate(var(--vai,30px),110vh) rotate(240deg)}}
-.contagem-natal a{display:inline-block;margin-top:6px;font:700 1.05rem Fredoka,Arial,sans-serif;color:var(--marrom);background:#ffd23f;border:3px solid var(--marrom);border-radius:999px;padding:4px 14px;text-decoration:none;box-shadow:0 3px 0 var(--marrom)}
+.contagem-natal a{display:inline-block;margin:6px 4px 0;font:700 1.05rem Fredoka,Arial,sans-serif;color:var(--marrom);background:#ffd23f;border:3px solid var(--marrom);border-radius:999px;padding:4px 14px;text-decoration:none;box-shadow:0 3px 0 var(--marrom)}
 @media (prefers-reduced-motion:reduce){.neve-natal{display:none}html.tema-natal .topo::after{animation:none}}
 html.tema-natal .colinas{position:relative;background:radial-gradient(120% 140px at 25% 100%,#ffffff 60%,transparent 61%),radial-gradient(120% 120px at 85% 100%,#e6f2fb 60%,transparent 61%)}
 html.tema-natal .colinas::before,html.tema-natal .colinas::after{content:"🎄";position:absolute;bottom:14px;font-size:2.2rem;line-height:1}
