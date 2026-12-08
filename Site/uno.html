@@ -56,7 +56,13 @@
 .un-mao.dica .carta.pode{animation:pula .9s infinite}
 .un-mao .carta.nao{animation:treme .35s}
 .un-mao.trava .carta{cursor:default;filter:saturate(.75)}
-.un-btn-uno{font:700 clamp(1.6rem,6vw,2.4rem) Fredoka;background:#e53935;color:#fff;border:5px solid #fff;border-radius:50%;width:clamp(96px,22vw,130px);aspect-ratio:1;box-shadow:0 5px 0 #a42020;position:absolute;left:10px;bottom:10px;animation:pula .7s infinite;cursor:pointer}
+.un-btn-uno{font:700 clamp(2rem,8vw,3rem) Fredoka;background:#e53935;color:#fff;border:6px solid #fff;border-radius:50%;width:clamp(130px,34vw,180px);aspect-ratio:1;box-shadow:0 6px 0 #a42020,0 0 0 9999px rgba(60,30,0,.35);position:absolute;left:50%;top:50%;translate:-50% -50%;animation:pula .7s infinite;cursor:pointer;z-index:5;line-height:1}
+.un-btn-uno small{display:block;font-size:.38em;font-weight:600}
+.un-vez{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;width:fit-content;background:#fff;border:3px solid var(--marrom);border-radius:30px;padding:4px 18px 4px 6px;font:700 clamp(1.1rem,4vw,1.5rem) Fredoka;color:var(--marrom);box-shadow:0 3px 0 var(--marrom)}
+.un-vez img{width:clamp(40px,9vw,54px);height:clamp(40px,9vw,54px);border-radius:50%;border:2px solid var(--marrom)}
+.un-vez.sua{background:#ffb300;color:#fff;border-color:#fff;box-shadow:0 3px 0 #c77f00;animation:pula 1s infinite;padding:8px 22px}
+.un-vez.compra{background:#1e88e5;color:#fff;border-color:#fff;box-shadow:0 3px 0 #11589b;animation:pula 1s infinite;padding:8px 22px}
+.un-eu.vez .un-mao{background:rgba(255,179,0,.22);border-radius:20px;box-shadow:0 0 0 4px #ffb300}
 @keyframes pula{50%{transform:translateY(-8px)}}
 @keyframes treme{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .un-inicio{max-width:620px;margin:0 auto;text-align:center}
@@ -88,6 +94,7 @@
   <div class="un-fala" id="fala"></div>
   <div class="un-mesa">
    <div class="un-rivais" id="rivais"></div>
+   <div class="un-vez" id="vezde"></div>
    <div class="un-centro">
     <button type="button" class="carta costas monte" id="monte" aria-label="Comprar uma carta do monte"><span class="meio">🐾</span></button>
     <div id="pilha"></div>
@@ -95,7 +102,7 @@
    </div>
    <div class="un-eu" id="eu"><span class="nome">Você</span><div class="un-mao" id="mao"></div></div>
    <img class="un-joy" id="joy" src="imagens/jogos/uno-joy.png" alt="A Joy torcendo">
-   <button type="button" class="un-btn-uno" id="btn-uno" hidden>UNO!</button>
+   <button type="button" class="un-btn-uno" id="btn-uno" hidden>UNO!<small>aperta aqui!</small></button>
   </div>
  </div>
  <div class="un-fim cartao" id="fim" hidden>
@@ -181,7 +188,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   const combina = (c, topo) => c.cor === topo.cor || (c.n != null && c.n === topo.n) || (c.t && c.t === topo.t);
 
   // ===== estado
-  let monte = [], descarte = [], jog = [], vez = 0, dir = 1, rodada = 0, travado = true, comprouNaVez = false, unoTimer = null, vezesSua = 0, primeiraPartida = true;
+  let devendo = 0, monte = [], descarte = [], jog = [], vez = 0, dir = 1, rodada = 0, travado = true, comprouNaVez = false, unoTimer = null, vezesSua = 0, primeiraPartida = true;
   const topo = () => descarte[descarte.length - 1];
   const N = () => jog.length;
   const seguinte = (i, passos = 1) => ((i + dir * passos) % N() + N()) % N();
@@ -201,12 +208,16 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     $("mao").innerHTML = minha.map((c, i) => htmlCarta(c, vez === 0 && !travado && combina(c, t) ? "pode" : "").replace('<span class="carta', `<button type="button" data-i="${i}" class="carta`).replace(/<\/span>$/, "</button>")).join("");
     $("mao").classList.toggle("trava", vez !== 0 || travado);
     const temJogada = minha.some((c) => combina(c, t));
-    $("monte").classList.toggle("chama", vez === 0 && !travado && !temJogada && !comprouNaVez);
+    $("monte").classList.toggle("chama", vez === 0 && (devendo > 0 || (!travado && !temJogada && !comprouNaVez)));
+    const vz = $("vezde");
+    if (vez === 0 && devendo > 0) { vz.className = "un-vez compra"; vz.innerHTML = `Compre ${devendo} ${devendo > 1 ? "cartas" : "carta"} do monte! 👆`; }
+    else if (vez === 0) { vz.className = "un-vez sua"; vz.innerHTML = temJogada || comprouNaVez ? "SUA VEZ! Escolha uma carta 👇" : "SUA VEZ! Compre do monte 👆"; }
+    else { const g = GENTE[jog[vez].id]; vz.className = "un-vez"; vz.innerHTML = `<img src="${g.img}" alt="">Vez ${g.nome.startsWith("Tia") ? "da" : "do"} ${g.nome}...`; }
   }
 
   function novoJogo() {
     calar(); clearTimeout(unoTimer); $("btn-uno").hidden = true;
-    monte = baralho(); descarte = []; dir = 1; rodada++; vezesSua = 0;
+    monte = baralho(); descarte = []; dir = 1; rodada++; vezesSua = 0; devendo = 0;
     jog = [{ id: "eu", mao: [] }, { id: "papai", mao: [] }, { id: "vitor", mao: [] }];
     if ($("q-jaki").checked) jog.push({ id: "jaki", mao: [] });
     if ($("q-wel").checked) jog.push({ id: "wel", mao: [] });
@@ -224,6 +235,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   }
 
   function suaVez() {
+    if (devendo) return desenhar();
     vez = 0; travado = false; comprouNaVez = false; desenhar();
     const tem = jog[0].mao.some((c) => combina(c, topo()));
     if (vezesSua++ < 3) falar("uno-papai-03");
@@ -232,7 +244,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     const r = rodada, v = vezesSua; setTimeout(() => { if (r === rodada && v === vezesSua && vez === 0 && !travado) $("mao").classList.add("dica"); }, 7000);
   }
 
-  let cdNao = 0;
+  let cdNao = 0, ultimaCompra = 0, contadas = 0;
   $("mao").addEventListener("click", (e) => {
     const b = e.target.closest(".carta"); if (!b || vez !== 0 || travado) return;
     const c = jog[0].mao[+b.dataset.i];
@@ -246,6 +258,12 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     jogou(0, c);
   });
   $("monte").addEventListener("click", () => {
+    if (vez === 0 && devendo > 0) { // compra as cartas do +2 uma por uma, contando
+      if (Date.now() - ultimaCompra < 500) return; ultimaCompra = Date.now();
+      comprar(jog[0]); contadas++; devendo--; if (typeof PugsSom !== "undefined") PugsSom.virar(); calar(); falar("numero-" + contadas); desenhar();
+      if (!devendo) { travado = true; const r = rodada; fala(() => setTimeout(() => { if (r === rodada) passarPara(seguinte(0)); }, 700)); }
+      return;
+    }
     if (vez !== 0 || travado || comprouNaVez) return;
     comprouNaVez = true; comprar(jog[0]); if (typeof PugsSom !== "undefined") PugsSom.virar(); desenhar();
     const nova = jog[0].mao[jog[0].mao.length - 1];
@@ -270,14 +288,22 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     let prox = seguinte(i);
     if (c.t === "volta" && N() === 2) prox = seguinte(prox);
     if (c.t === "pula") prox = seguinte(prox);
-    if (c.t === "mais2") { comprar(jog[prox], 2); desenhar(); prox = seguinte(prox); }
+    if (c.t === "mais2") {
+      if (prox === 0) { vez = 0; devendo = 2; contadas = 0; travado = true; desenhar(); return; } // a criança compra as 2 tocando no monte
+      return comprarDevagar(prox, 2, () => passarPara(seguinte(prox)));
+    }
     passarPara(prox);
   }
   function passar() { passarPara(seguinte(vez)); }
+  function comprarDevagar(j, k, depois) { // o outro jogador compra uma carta de cada vez, para a criança ver
+    vez = j; desenhar(); const r = rodada; let n = 0;
+    const um = () => { if (r !== rodada) return; if (n++ >= k) return setTimeout(depois, 500); comprar(jog[j]); if (typeof PugsSom !== "undefined") PugsSom.virar(); desenhar(); setTimeout(um, 650); };
+    setTimeout(um, 600);
+  }
   function passarPara(j) {
     vez = j; travado = true; desenhar();
     if (j === 0) return suaVez();
-    const r = rodada; setTimeout(() => { if (r === rodada) turnoRival(j); }, 900);
+    const r = rodada; setTimeout(() => { if (r === rodada) turnoRival(j); }, 1700);
   }
   function turnoRival(j) {
     const p = jog[j], g = GENTE[p.id], t = topo(), r = rodada;
@@ -291,24 +317,21 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     }
     opcoes.sort((a, b) => (b[0].cor === t.cor) - (a[0].cor === t.cor));
     const [c, k] = opcoes[Math.floor(Math.random() * Math.min(2, opcoes.length))];
-    fala(() => { if (r !== rodada) return; p.mao.splice(k, 1); jogou(j, c); });
+    fala(() => setTimeout(() => { if (r !== rodada) return; p.mao.splice(k, 1); jogou(j, c); }, 600));
   }
 
   function pedirUno(c) {
     const r = rodada; let apertou = false;
     $("btn-uno").hidden = false;
     fala(() => { if (r === rodada && !apertou) falar("uno-papai-08"); });
+    const lembrar = () => { if (apertou || r !== rodada) return; falar("uno-papai-08"); unoTimer = setTimeout(lembrar, 9000); };
     $("btn-uno").onclick = () => {
       if (apertou) return; apertou = true; clearTimeout(unoTimer); $("btn-uno").hidden = true; calar();
       if (typeof PugsSom !== "undefined") PugsSom.acerto();
       $("fala").innerHTML = "<b>UNO!</b> 🎉"; falar("uno-papai-10");
       fala(() => { if (r === rodada) depoisDaJogada(0, c); });
     };
-    unoTimer = setTimeout(() => {
-      if (apertou || r !== rodada) return; apertou = true; $("btn-uno").hidden = true;
-      comprar(jog[0], 2); desenhar(); falar("uno-papai-14");
-      fala(() => { if (r === rodada) depoisDaJogada(0, c); });
-    }, 9000);
+    unoTimer = setTimeout(lembrar, 10000); // sem castigo: o papai lembra de novo até a criança apertar
   }
 
   function fim(i) {
