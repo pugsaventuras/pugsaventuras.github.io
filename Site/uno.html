@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UNO com o Papai | Pugs Aventuras</title>
+<meta name="description" content="Área da família no Clube Pugs Aventuras.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="Pugs Aventuras">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#d7f0fc">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header class="topo">
+<a class="marca" href="index.html" aria-label="Pugs Aventuras, página inicial"><img src="imagens/marca-pugs-aventuras.png" alt=""><span class="marca-nome">Pugs <span class="av">Aven</span><span class="tu">turas</span></span></a>
+<nav aria-label="Abas do site"><ul><li><a href="index.html">Episódios</a></li><li><a href="musiquinhas.html">Musiquinhas</a></li><li><a href="colorir.html">Para colorir</a></li><li><a href="datas-especiais.html">Datas especiais</a></li><li><a href="sobre-a-joy.html">Joy e Jane</a></li><li><a href="assinatura.html" class="clube">Clube</a></li><li><a href="entrar.html" class="entrar">Entrar</a></li></ul></nav>
+</header>
+<main>
+<style>
+.un-wrap{max-width:1000px;margin:0 auto}
+.un-fala{margin:0 auto 10px;background:#fffdf3;border:3px solid var(--marrom);border-radius:18px;box-shadow:0 3px 0 var(--marrom);padding:6px 12px;font:700 clamp(1rem,3.4vw,1.3rem) Fredoka,Arial,sans-serif;color:var(--marrom);text-align:center;min-height:2.2em;display:flex;align-items:center;justify-content:center;gap:8px}
+.un-fala img{width:1.9em;height:1.9em;border-radius:50%;border:2px solid var(--marrom)}
+.un-mesa{position:relative;border:5px solid #8a5a2b;border-radius:28px;box-shadow:0 6px 0 #6b4320,inset 0 0 40px rgba(120,70,20,.25);padding:12px 10px 16px;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 3px,transparent 3px 120px),repeating-linear-gradient(0deg,#f3d6a6 0 64px,#eccb95 64px 66px,#f0d09c 66px 130px,#e9c58c 130px 132px)}
+.un-rivais{display:flex;justify-content:center;gap:clamp(2px,2vw,28px);flex-wrap:nowrap}
+.un-rival{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border-radius:18px;transition:background .2s,transform .2s;min-width:0}
+.un-rival.vez{background:rgba(255,255,255,.7);transform:scale(1.06);box-shadow:0 0 0 3px #ffb300}
+.un-rival img{width:clamp(48px,11vw,84px);height:clamp(48px,11vw,84px);border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 var(--marrom)}
+.un-rival b{font:700 clamp(.8rem,2.8vw,1rem) Fredoka,Arial,sans-serif;white-space:nowrap;color:var(--marrom)}
+.un-costas{display:flex}.un-costas i{width:clamp(11px,3vw,16px);height:clamp(17px,4.5vw,24px);border-radius:4px;background:#2e3f8f;border:2px solid #fff;margin-left:-7px;box-shadow:0 1px 1px rgba(0,0,0,.3)}.un-costas i:first-child{margin-left:0}
+.un-selo{font:700 .85rem Fredoka;background:#e53935;color:#fff;border-radius:10px;padding:0 8px;visibility:hidden}.un-selo.on{visibility:visible;animation:pula .5s 3}
+.un-centro{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,40px);margin:clamp(10px,3vw,26px) 0}
+.un-sentido{font-size:clamp(1.8rem,6vw,2.8rem);color:#8a5a2b;transition:transform .5s;line-height:1}
+.un-sentido.anti{transform:scaleX(-1)}
+.carta{--c:#e53935;position:relative;width:clamp(58px,13vw,98px);aspect-ratio:2/3;border-radius:14px;border:4px solid #fff;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.25),0 0 0 2px rgba(0,0,0,.08);display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .15s;font-family:Fredoka,Arial,sans-serif;flex:none}
+.carta .meio{width:74%;aspect-ratio:1;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font-weight:700;font-size:clamp(1.6rem,6vw,2.8rem);transform:rotate(-12deg)}
+.carta .canto{position:absolute;top:3px;left:6px;color:#fff;font-weight:700;font-size:clamp(.8rem,2.6vw,1.1rem);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.carta .canto.b{top:auto;left:auto;bottom:3px;right:6px;transform:rotate(180deg)}
+.carta.amarelo .meio{text-shadow:0 0 1px #6b4a00,0 0 1px #6b4a00}
+.carta.costas{background:radial-gradient(circle at 50% 50%,#4a5fc4,#2e3f8f);}
+.carta.costas .meio{background:none;color:#fff;font-size:clamp(1.3rem,5vw,2.2rem);transform:none}
+.carta.monte{box-shadow:4px 4px 0 #23306e,8px 8px 0 #1a2457,0 3px 6px rgba(0,0,0,.3)}
+.carta.monte.chama{animation:pula .8s infinite}
+.carta.pilha{cursor:default;transform:rotate(4deg) scale(1.12)}
+.un-joy{position:absolute;right:8px;bottom:8px;width:clamp(46px,9vw,70px);border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 var(--marrom)}
+.un-joy.pula{animation:pula .5s 2}
+.un-eu{display:flex;flex-direction:column;align-items:center;gap:6px}
+.un-eu .nome{font:700 1.05rem Fredoka;color:var(--marrom);background:#fff;border-radius:14px;padding:1px 12px}
+.un-eu.vez .nome{background:#ffb300;color:#fff}
+.un-mao{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;min-height:clamp(90px,20vw,150px);padding:4px}
+.un-mao .carta.pode{transform:translateY(-10px)}
+.un-mao.dica .carta.pode{animation:pula .9s infinite}
+.un-mao .carta.nao{animation:treme .35s}
+.un-mao.trava .carta{cursor:default;filter:saturate(.75)}
+.un-btn-uno{font:700 clamp(1.6rem,6vw,2.4rem) Fredoka;background:#e53935;color:#fff;border:5px solid #fff;border-radius:50%;width:clamp(96px,22vw,130px);aspect-ratio:1;box-shadow:0 5px 0 #a42020;position:absolute;left:10px;bottom:10px;animation:pula .7s infinite;cursor:pointer}
+@keyframes pula{50%{transform:translateY(-8px)}}
+@keyframes treme{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.un-inicio{max-width:620px;margin:0 auto;text-align:center}
+.un-quem{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0 18px}
+.un-quem label{display:flex;flex-direction:column;align-items:center;gap:4px;font:700 1rem Fredoka;color:var(--marrom);cursor:pointer;padding:8px;border-radius:18px;border:3px solid transparent}
+.un-quem label img{width:76px;height:76px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 var(--marrom);filter:grayscale(1);opacity:.55;transition:.2s}
+.un-quem input{display:none}
+.un-quem input:checked+img{filter:none;opacity:1}
+.un-quem label.fixo{cursor:default}
+.un-quem small{font-weight:500;opacity:.75}
+.un-fim{text-align:center}
+.un-fim video{width:min(260px,60vw);border-radius:20px;border:4px solid #fff;box-shadow:0 4px 0 var(--marrom);display:block;margin:0 auto 10px}
+</style>
+<div class="jogo-topo"><a class="botao" href="clube.html">← Clube</a><h1 class="jogo-titulo">UNO com o Papai 🃏</h1></div>
+<div id="esperando" class="cartao" style="text-align:center">Abrindo... 🐾</div>
+<div class="un-wrap" id="jogo" hidden>
+ <div class="un-inicio cartao" id="inicio">
+  <p class="jogo-dica" style="margin-top:0">O papai ensina! Quem vai jogar com você?</p>
+  <div class="un-quem">
+   <label class="fixo"><input type="checkbox" checked disabled><img src="imagens/jogos/uno-papai.png" alt="">Papai</label>
+   <label class="fixo"><input type="checkbox" checked disabled><img src="imagens/jogos/uno-vitor.png" alt="">Vitor</label>
+   <label><input type="checkbox" id="q-jaki"><img src="imagens/jogos/uno-jaki.png" alt="">Tia Jaki<small>toque para chamar</small></label>
+   <label><input type="checkbox" id="q-wel"><img src="imagens/jogos/uno-wel.png" alt="">Tio Wel<small>toque para chamar</small></label>
+  </div>
+  <p style="margin:0 0 14px">Jogue uma carta da <b>mesma cor</b> ou do <b>mesmo número</b>. Quem ficar sem cartas primeiro, ganha!</p>
+  <button type="button" class="botao rosa" id="comecar" style="font-size:1.4rem">Vamos jogar! 🃏</button>
+ </div>
+ <div id="jogar" hidden>
+  <div class="un-fala" id="fala"></div>
+  <div class="un-mesa">
+   <div class="un-rivais" id="rivais"></div>
+   <div class="un-centro">
+    <button type="button" class="carta costas monte" id="monte" aria-label="Comprar uma carta do monte"><span class="meio">🐾</span></button>
+    <div id="pilha"></div>
+    <span class="un-sentido" id="sentido" aria-label="Sentido do jogo">↻</span>
+   </div>
+   <div class="un-eu" id="eu"><span class="nome">Você</span><div class="un-mao" id="mao"></div></div>
+   <img class="un-joy" id="joy" src="imagens/jogos/uno-joy.png" alt="A Joy torcendo">
+   <button type="button" class="un-btn-uno" id="btn-uno" hidden>UNO!</button>
+  </div>
+ </div>
+ <div class="un-fim cartao" id="fim" hidden>
+  <video id="festa-video" src="imagens/jogos/uno-festa.mp4" muted playsinline loop></video>
+  <p class="festa-titulo" id="fim-txt" style="margin:0 0 10px">🎉</p>
+  <button type="button" class="botao rosa" id="denovo">Jogar de novo</button>
+  <a class="botao" href="clube.html">Outra brincadeira</a>
+ </div>
+</div>
+</main>
+
+
+<div class="colinas" aria-hidden="true"></div>
+<footer><div class="dentro">
+<div><img class="rodape-logo" src="imagens/marca-pugs-aventuras.png" alt=""><b>Pugs Aventuras</b><br><small>Uma história real cheia de amor.</small><br><small>As aventuras da Joy e da Jane, feitas com amor pela Joice e pelo Geraldo.</small></div>
+<div>YouTube: <a href="https://www.youtube.com/@PugsAventuras">@PugsAventuras</a><br>
+Instagram: <a href="https://www.instagram.com/pugsaventuras/">@pugsaventuras</a><br>
+<a class="botao zap" style="font-size:1rem;padding:6px 16px;margin:6px 0" href="https://wa.me/16505825298?text=Oi!%20Vim%20pelo%20site%20Pugs%20Aventuras%20%F0%9F%90%BE">💬 Fale com a gente no WhatsApp</a><br>
+Contato: <a href="mailto:pugsaventuras@gmail.com">pugsaventuras@gmail.com</a></div>
+<div><small>Episódio novo toda quarta-feira, 19h (Brasília).<br>Este site fala com os pais. 🐾<br>
+Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></div>
+</div></footer>
+<script src="supabase.js"></script>
+<script src="clube.js"></script>
+<script src="sons.js"></script>
+<script>
+// UNO com o Papai (Joice 07-08/12): UNO simples em família, ligado à noite do UNO do Ep. 10.
+// O papai ensina (clone do Ge, liberado pela Joice só para este jogo); jogam o Vitor e, se quiser, a tia Jaki e o tio Wel.
+// Cartas: 4 cores, números de 1 a 5 (2 de cada) + Volta, Pula e +2 em cada cor. A voz da Joice fala a cor e o número da carta tocada.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const LIBERA = Date.parse("2026-12-13T15:00:00Z"); // dom 13/12, 9h Texas (Joice 07/12: jogo da semana do casamento)
+  const CORES = { vermelho: "#e53935", amarelo: "#f5b800", verde: "#43a047", azul: "#1e88e5" };
+  const SIMB = { volta: "⇄", pula: "⊘", mais2: "+2" };
+  const GENTE = {
+    papai: { nome: "Papai", img: "imagens/jogos/uno-papai.png", minha: null, uno: "uno-papai-09", compra: null, ganhei: "uno-papai-13", parabens: "uno-papai-12" },
+    vitor: { nome: "Vitor", img: "imagens/jogos/uno-vitor.png", minha: "uno-vitor-01", uno: "uno-vitor-02", compra: "uno-vitor-03", ganhei: "uno-vitor-05", parabens: "uno-vitor-06", volta: "uno-vitor-04" },
+    jaki: { nome: "Tia Jaki", img: "imagens/jogos/uno-jaki.png", minha: "uno-jaki-01", uno: "uno-jaki-02", compra: "uno-jaki-03", ganhei: "uno-jaki-04", parabens: "uno-jaki-05" },
+    wel: { nome: "Tio Wel", img: "imagens/jogos/uno-wel.png", minha: "uno-wel-01", uno: "uno-wel-02", compra: "uno-wel-03", ganhei: "uno-wel-04", parabens: "uno-wel-05" },
+  };
+  const TXT = {
+    "uno-papai-01": "Vamos jogar UNO? Eu te ensino!", "uno-papai-02": "É assim: você joga uma carta da mesma cor... ou do mesmo número!", "uno-papai-03": "Sua vez!",
+    "uno-papai-04": "Não tem carta que combina? Compra uma do monte!", "uno-papai-05": "Essa carta faz o jogo voltar! Agora vai pro outro lado!", "uno-papai-06": "Essa carta pula o próximo!",
+    "uno-papai-07": "Mais dois! Compra duas cartas!", "uno-papai-08": "Ficou com uma carta só? Aperta o UNO!", "uno-papai-09": "UNO!", "uno-papai-10": "Muito bem!",
+    "uno-papai-11": "Essa não combina... procura a mesma cor ou o mesmo número!", "uno-papai-12": "Você ganhou! Parabéns!", "uno-papai-13": "Eu ganhei! Vamos jogar de novo?", "uno-papai-14": "Ih, esqueceu do UNO! Compra duas!",
+    "uno-vitor-01": "Minha vez!", "uno-vitor-02": "UNO!", "uno-vitor-03": "Ah, não! Vou ter que comprar...", "uno-vitor-04": "Volta! Agora é pro outro lado!", "uno-vitor-05": "Eu ganhei! Viva!", "uno-vitor-06": "Você ganhou! Que legal!",
+    "uno-jaki-01": "Minha vez!", "uno-jaki-02": "UNO!", "uno-jaki-03": "Vou ter que comprar...", "uno-jaki-04": "Ganhei!", "uno-jaki-05": "Parabéns!",
+    "uno-wel-01": "Minha vez!", "uno-wel-02": "UNO!", "uno-wel-03": "Vou ter que comprar...", "uno-wel-04": "Ganhei!", "uno-wel-05": "Parabéns!", "uno-wel-06": "Todo mundo junto, olha pra cá!",
+  };
+  const dono = (arq) => arq.split("-")[1];
+
+  // ===== vozes pelo Web Audio (igual ao dominó: o iPhone não corta o fim)
+  let ctx = null, fonte = null, fimFonte = null; const buf = {};
+  function pararFonte() { const f = fonte, ok = fimFonte; fonte = null; fimFonte = null; if (f) { try { f.onended = null; f.stop(); } catch (e) {} } if (ok) ok(); } // quem esperava a fala não fica travado
+  const audio = () => { if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) ctx = new C(); } if (ctx && ctx.state === "suspended") ctx.resume(); return ctx; };
+  ["pointerdown", "touchend", "click"].forEach((ev) => document.addEventListener(ev, audio, { passive: true }));
+  const carregar = (arq) => { const c = audio(); if (!c) return Promise.reject(); if (!buf[arq]) { buf[arq] = fetch("sons/voz/" + arq + ".mp3").then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then((b) => new Promise((ok, e) => c.decodeAudioData(b, ok, e))); buf[arq].catch(() => { delete buf[arq]; }); } return buf[arq]; };
+  const somOk = () => !(typeof PugsSom !== "undefined" && PugsSom.ligado === false);
+  function tocar(arq) {
+    if (!somOk()) return new Promise((ok) => setTimeout(ok, 900));
+    return carregar(arq).then((b) => new Promise((ok) => { const c = audio(); pararFonte(); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.onended = () => { if (fonte === s) { fonte = null; fimFonte = null; } ok(); }; s.start(); fonte = s; fimFonte = ok; }), () => new Promise((ok) => setTimeout(ok, 700)));
+  }
+  function balao(arq) {
+    const q = dono(arq), g = GENTE[q];
+    $("fala").innerHTML = g ? `<img src="${g.img}" alt=""><span><b>${g.nome}:</b> ${TXT[arq]}</span>` : TXT[arq] || "";
+  }
+  let fila = Promise.resolve();
+  const falar = (...arqs) => { arqs.filter(Boolean).forEach((a) => { fila = fila.then(() => { if (TXT[a]) balao(a); return tocar(a); }).then(() => new Promise((ok) => setTimeout(ok, 180))); }); return fila; };
+  const calar = () => { fila = Promise.resolve(); pararFonte(); };
+
+  // ===== cartas
+  function baralho() {
+    const b = [];
+    for (const cor of Object.keys(CORES)) {
+      for (let n = 1; n <= 5; n++) { b.push({ cor, n }); b.push({ cor, n }); }
+      for (const t of ["volta", "pula", "mais2"]) b.push({ cor, t });
+    }
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    return b;
+  }
+  const rotulo = (c) => c.t ? SIMB[c.t] : c.n;
+  const htmlCarta = (c, extra = "") => `<span class="carta ${c.cor} ${extra}" style="--c:${CORES[c.cor]}"><span class="canto">${rotulo(c)}</span><span class="meio">${rotulo(c)}</span><span class="canto b">${rotulo(c)}</span></span>`;
+  const combina = (c, topo) => c.cor === topo.cor || (c.n != null && c.n === topo.n) || (c.t && c.t === topo.t);
+
+  // ===== estado
+  let monte = [], descarte = [], jog = [], vez = 0, dir = 1, rodada = 0, travado = true, comprouNaVez = false, unoTimer = null, vezesSua = 0, primeiraPartida = true;
+  const topo = () => descarte[descarte.length - 1];
+  const N = () => jog.length;
+  const seguinte = (i, passos = 1) => ((i + dir * passos) % N() + N()) % N();
+  function comprar(p, k = 1) {
+    for (let i = 0; i < k; i++) {
+      if (!monte.length) { const t = descarte.pop(); monte = descarte.sort(() => Math.random() - 0.5); descarte = [t]; }
+      if (monte.length) p.mao.push(monte.pop());
+    }
+  }
+
+  function desenhar() {
+    $("rivais").innerHTML = jog.slice(1).map((p, k) => `<div class="un-rival ${vez === k + 1 ? "vez" : ""}" data-i="${k + 1}"><img src="${GENTE[p.id].img}" alt=""><b>${GENTE[p.id].nome}</b><span class="un-costas">${"<i></i>".repeat(Math.min(p.mao.length, 9))}</span><span class="un-selo ${p.mao.length === 1 ? "on" : ""}">UNO!</span></div>`).join("");
+    $("pilha").innerHTML = htmlCarta(topo(), "pilha");
+    $("sentido").className = "un-sentido" + (dir < 0 ? " anti" : "");
+    $("eu").classList.toggle("vez", vez === 0);
+    const minha = jog[0].mao, t = topo();
+    $("mao").innerHTML = minha.map((c, i) => htmlCarta(c, vez === 0 && !travado && combina(c, t) ? "pode" : "").replace('<span class="carta', `<button type="button" data-i="${i}" class="carta`).replace(/<\/span>$/, "</button>")).join("");
+    $("mao").classList.toggle("trava", vez !== 0 || travado);
+    const temJogada = minha.some((c) => combina(c, t));
+    $("monte").classList.toggle("chama", vez === 0 && !travado && !temJogada && !comprouNaVez);
+  }
+
+  function novoJogo() {
+    calar(); clearTimeout(unoTimer); $("btn-uno").hidden = true;
+    monte = baralho(); descarte = []; dir = 1; rodada++; vezesSua = 0;
+    jog = [{ id: "eu", mao: [] }, { id: "papai", mao: [] }, { id: "vitor", mao: [] }];
+    if ($("q-jaki").checked) jog.push({ id: "jaki", mao: [] });
+    if ($("q-wel").checked) jog.push({ id: "wel", mao: [] });
+    jog.forEach((p) => comprar(p, 5));
+    let i = monte.findIndex((c) => c.n != null); descarte.push(monte.splice(i, 1)[0]);
+    vez = 0; travado = true;
+    $("inicio").hidden = true; $("fim").hidden = true; $("jogar").hidden = false; $("festa-video").pause();
+    desenhar();
+    const chaves = Object.keys(TXT).filter((k) => jog.some((p) => p.id === dono(k)) || dono(k) === "papai"); chaves.forEach((k) => carregar(k).catch(() => {}));
+    ["cor-vermelho", "cor-amarelo", "cor-verde", "cor-azul", "numero-1", "numero-2", "numero-3", "numero-4", "numero-5"].forEach((k) => carregar(k).catch(() => {}));
+    const r = rodada;
+    (primeiraPartida ? falar("uno-papai-01", "uno-papai-02") : falar("uno-papai-01")).then(() => { if (r === rodada) suaVez(); });
+    if (jog.some((p) => p.id === "wel") && primeiraPartida) falar("uno-wel-06");
+    primeiraPartida = false;
+  }
+
+  function suaVez() {
+    vez = 0; travado = false; comprouNaVez = false; desenhar();
+    const tem = jog[0].mao.some((c) => combina(c, topo()));
+    if (vezesSua++ < 3) falar("uno-papai-03");
+    if (!tem) falar("uno-papai-04");
+    $("mao").classList.remove("dica");
+    const r = rodada, v = vezesSua; setTimeout(() => { if (r === rodada && v === vezesSua && vez === 0 && !travado) $("mao").classList.add("dica"); }, 7000);
+  }
+
+  let cdNao = 0;
+  $("mao").addEventListener("click", (e) => {
+    const b = e.target.closest(".carta"); if (!b || vez !== 0 || travado) return;
+    const c = jog[0].mao[+b.dataset.i];
+    if (!combina(c, topo())) {
+      b.classList.remove("nao"); void b.offsetWidth; b.classList.add("nao");
+      if (Date.now() - cdNao > 4000) { cdNao = Date.now(); calar(); falar("uno-papai-11"); }
+      return;
+    }
+    calar(); travado = true; jog[0].mao.splice(+b.dataset.i, 1);
+    falar("cor-" + c.cor, c.n != null ? "numero-" + c.n : null);
+    jogou(0, c);
+  });
+  $("monte").addEventListener("click", () => {
+    if (vez !== 0 || travado || comprouNaVez) return;
+    comprouNaVez = true; comprar(jog[0]); if (typeof PugsSom !== "undefined") PugsSom.virar(); desenhar();
+    const nova = jog[0].mao[jog[0].mao.length - 1];
+    if (!combina(nova, topo())) { travado = true; setTimeout(() => passar(), 1300); }
+  });
+
+  function jogou(i, c) {
+    descarte.push(c); desenhar();
+    $("joy").classList.remove("pula"); void $("joy").offsetWidth; $("joy").classList.add("pula");
+    if (typeof PugsSom !== "undefined") PugsSom.pop && PugsSom.pop();
+    const p = jog[i], r = rodada;
+    if (!p.mao.length) return fala(() => fim(i));
+    if (c.t === "volta") { dir *= -1; falar(p.id === "vitor" ? "uno-vitor-04" : "uno-papai-05"); }
+    if (c.t === "pula") falar("uno-papai-06");
+    if (c.t === "mais2") falar("uno-papai-07");
+    if (i === 0 && p.mao.length === 1) { pedirUno(c); return; }
+    if (i !== 0 && p.mao.length === 1) falar(GENTE[p.id].uno);
+    fala(() => { if (r === rodada) depoisDaJogada(i, c); });
+  }
+  const fala = (fn) => fila.then(() => setTimeout(fn, 250));
+  function depoisDaJogada(i, c) {
+    let prox = seguinte(i);
+    if (c.t === "volta" && N() === 2) prox = seguinte(prox);
+    if (c.t === "pula") prox = seguinte(prox);
+    if (c.t === "mais2") { comprar(jog[prox], 2); desenhar(); prox = seguinte(prox); }
+    passarPara(prox);
+  }
+  function passar() { passarPara(seguinte(vez)); }
+  function passarPara(j) {
+    vez = j; travado = true; desenhar();
+    if (j === 0) return suaVez();
+    const r = rodada; setTimeout(() => { if (r === rodada) turnoRival(j); }, 900);
+  }
+  function turnoRival(j) {
+    const p = jog[j], g = GENTE[p.id], t = topo(), r = rodada;
+    if (g.minha && Math.random() < 0.35) falar(g.minha);
+    let opcoes = p.mao.map((c, k) => [c, k]).filter(([c]) => combina(c, t));
+    if (!opcoes.length) {
+      comprar(p); desenhar(); if (g.compra && Math.random() < 0.6) falar(g.compra);
+      const nova = p.mao[p.mao.length - 1];
+      if (!combina(nova, t)) return fala(() => { if (r === rodada) passar(); });
+      opcoes = [[nova, p.mao.length - 1]];
+    }
+    opcoes.sort((a, b) => (b[0].cor === t.cor) - (a[0].cor === t.cor));
+    const [c, k] = opcoes[Math.floor(Math.random() * Math.min(2, opcoes.length))];
+    fala(() => { if (r !== rodada) return; p.mao.splice(k, 1); jogou(j, c); });
+  }
+
+  function pedirUno(c) {
+    const r = rodada; let apertou = false;
+    $("btn-uno").hidden = false;
+    fala(() => { if (r === rodada && !apertou) falar("uno-papai-08"); });
+    $("btn-uno").onclick = () => {
+      if (apertou) return; apertou = true; clearTimeout(unoTimer); $("btn-uno").hidden = true; calar();
+      if (typeof PugsSom !== "undefined") PugsSom.acerto();
+      $("fala").innerHTML = "<b>UNO!</b> 🎉"; falar("uno-papai-10");
+      fala(() => { if (r === rodada) depoisDaJogada(0, c); });
+    };
+    unoTimer = setTimeout(() => {
+      if (apertou || r !== rodada) return; apertou = true; $("btn-uno").hidden = true;
+      comprar(jog[0], 2); desenhar(); falar("uno-papai-14");
+      fala(() => { if (r === rodada) depoisDaJogada(0, c); });
+    }, 9000);
+  }
+
+  function fim(i) {
+    travado = true; clearTimeout(unoTimer); $("btn-uno").hidden = true; desenhar();
+    const p = jog[i];
+    setTimeout(() => {
+      $("jogar").hidden = true; $("fim").hidden = false;
+      if (i === 0) {
+        $("fim-txt").textContent = "Você ganhou! 🎉🃏"; const v = $("festa-video"); v.currentTime = 0; v.hidden = false; v.play().catch(() => {});
+        if (typeof PugsSom !== "undefined") PugsSom.festa();
+        const outro = jog.filter((q) => q.id !== "eu" && q.id !== "papai"); const o = outro[Math.floor(Math.random() * outro.length)];
+        falar("uno-papai-12", GENTE[o.id].parabens);
+      } else {
+        $("fim-txt").textContent = `${GENTE[p.id].nome} ganhou! Vamos de novo? 🃏`; $("festa-video").hidden = true;
+        falar(GENTE[p.id].ganhei);
+      }
+    }, 900);
+  }
+
+  $("comecar").onclick = () => { audio(); novoJogo(); };
+  $("denovo").onclick = () => { audio(); novoJogo(); };
+  addEventListener("pagehide", calar);
+
+  const souAdmin = () => (typeof pugsSouAdmin === "function" ? pugsSouAdmin() : Promise.resolve(false)).catch(() => false);
+  pugsSoNoClube().then(async (f) => {
+    if (!f) return;
+    if (Date.now() < LIBERA && !(await souAdmin())) { location.href = "clube.html"; return; } // antes de domingo, só a Joice
+    $("esperando").hidden = true; $("jogo").hidden = false;
+  });
+})();
+</script>
+
+</body></html>
