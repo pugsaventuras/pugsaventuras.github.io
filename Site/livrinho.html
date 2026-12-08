@@ -250,6 +250,24 @@ if (EP9_NO_AR) LIVROS.unshift({ titulo: "A Joy no Sítio dos Macacos", ep: 9, au
     ["14", "E essa sou eu de verdade! E esse é o Mu! E hoje eu aprendi que, quando todo mundo ajuda, arrumar fica mais fácil... e a casa fica linda!"],
     ["15", "Vô Joaquim: “Nossa, ficou muito bom! Agora pode vir sempre!” “Tchau, crianças! Um beijo do vô Joaquim!”"],
   ].map(([n, t]) => ({ n, t })) });
+const EP10_NO_AR = Date.now() >= Date.parse("2026-12-09T22:00:00Z"); // Episódio 10 estreia quarta 09/12, 19h de Brasília (falas do roteiro final da Joice, 07/12)
+if (EP10_NO_AR) LIVROS.unshift({ titulo: "A Joy vai ao casamento!", ep: 10, audio: true, capa: "imagens/capa-ep10.jpg", paginas: [
+    ["01", "Oi, amiguinhos! Eu sou a Joy! E hoje é dia de casamento! Vem comigo!"],
+    ["02", "E tava tudo arrumado para o casamento da tia Van e do tio Zé. Mamãe: “Tudo tão lindo!” Papai: “Que lugar bonito!”"],
+    ["03", "Olha meus amiguinhos Pedro e Gustavo, estavam igual o filme! Gustavo: “Homens de Preto em ação!” Pedro: “A gente cuida da festa!”"],
+    ["04", "O Vitor e a Clarinha entraram com os balões. Clarinha: “Tô com vergonha…” Vitor: “Segura a minha mão.”"],
+    ["05", "Vitor: “Vamos, Clarinha!” Clarinha: “Eu tô indo!” Amigo de verdade segura a mão da gente!"],
+    ["06", "Olha a noiva! A tia Van estava linda! Tia Rosana: “Nossa menina vai casar!”"],
+    ["07", "Vovó Lucy: “Fica quietinha, meu amor, que eles vão casar.” E eu… tava encantada olhando tudo…"],
+    ["08", "Tia Van: “Eu prometo cuidar de você pra sempre.” Tio Zé: “E eu prometo cuidar de você também.”"],
+    ["09", "Olha quanto papel colorido! Mamãe e papai: “Viva os noivos!”"],
+    ["10", "Tio Wel: “Todo mundo junto, olha pra cá!” Mamãe: “Joy, olha pro tio Wel!” Todo mundo queria tirar foto comigo!"],
+    ["11", "Vitor: “Vem brincar, Joy!” Clarinha: “Ela gosta de carinho!” Brinquei com os meus amiguinhos até o fim da festa!"],
+    ["12", "Vovó Lucy: “Ai, Joy, minha cabeça não é travesseiro!” Papai: “UNO!” Mamãe: “Joy, deixa a vovó descansar!” Mas daqui eu vejo o jogo!"],
+    ["13", "Hoje eu brinquei muito, e aprendi que casar é prometer cuidar um do outro pra sempre… E amigo de verdade segura a mão da gente quando dá medo."],
+    ["14", "Essa sou eu de verdade! E olha como todos no casamento estavam lindos! Teve muita coisa emocionante… E a foto do beijo… Olha! A mamãe e o papai de padrinhos, e terminou com festa! Depois da festa, fomos descansar lá no Sítio dos Macacos…"],
+    ["15", "Tia Van: “Tchau, gente. Muito obrigada, viu? Por terem vindo no meu casamento. Adorei vocês aqui.” Tio Zé: “Tchau, Joy!” Vitor: “Tchau! Viva os noivos!” Clarinha: “Tchau, Joy! Até a próxima!”"],
+  ].map(([n, t]) => ({ n, t })) });
 let livro = null, pag = 0, lerSozinho = true, toque = null;
 const img = (l, p) => `imagens/livrinho/ep${l.ep}-pag${p.n}.jpg`;
 function estante() {

@@ -90,6 +90,14 @@ if (Date.now() >= Date.parse("2026-11-25T22:00:00Z")) DESENHOS.unshift(
 // 🍂 Ação de Graças (Joice 25/11): presente, aparece qui 26/11 6h Texas (também no grátis)
 const ACAO = Date.now() >= Date.parse("2026-11-26T12:00:00Z");
 if (ACAO) DESENHOS.unshift({ img: "imagens/colorir-acao-de-gracas.png", nome: "🍂 Dia de Ação de Graças" });
+// Episódio 10 (09/12): 5 desenhos
+if (Date.now() >= Date.parse("2026-12-09T22:00:00Z")) DESENHOS.unshift(
+  { img: "imagens/colorir-ep10-4-chegada-mamae-papai-e-joy.png", nome: "Ep. 10 · Chegando no casamento" },
+  { img: "imagens/colorir-ep10-3-joy-dorme-com-o-vitor.png", nome: "Ep. 10 · A Joy dorme com o Vitor" },
+  { img: "imagens/colorir-ep10-2-joy-na-cabeca-da-vovo-lucy.png", nome: "Ep. 10 · Na cabeça da vovó Lucy" },
+  { img: "imagens/colorir-ep10-1-homens-de-preto.png", nome: "Ep. 10 · Os Homens de Preto" },
+  { img: "imagens/colorir-ep10-0-a-joy-vai-ao-casamento.png", nome: "Ep. 10 · A Joy vai ao casamento!" },
+);
 // Episódio 9 (02/12): 4 desenhos
 if (Date.now() >= Date.parse("2026-12-02T22:00:00Z")) DESENHOS.unshift(
   { img: "imagens/colorir-ep9-4-salao-super-poderosas.png", nome: "Ep. 9 · No salão com a vovó Lucy" },
