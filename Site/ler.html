@@ -27,7 +27,7 @@
   <div id="modos">
     <p class="jogo-dica">A Joy no Sítio dos Macacos — como vamos ler?</p>
     <div class="modos">
-      <button type="button" class="modo" data-m="ouvir"><span class="mi">🎧</span><b>Ouvir a história</b><small>As palavrinhas acendem enquanto a gente ouve</small></button>
+      <button type="button" class="modo" data-m="ouvir"><span class="mi">🎧</span><b>A mamãe lê</b><small>As palavrinhas acendem enquanto a mamãe conta</small></button>
       <button type="button" class="modo" data-m="vez"><span class="mi">🎤</span><b>Agora é sua vez!</b><small>Você lê o que a Joy fala e a família responde</small></button>
       <button type="button" class="modo" data-m="sozinho"><span class="mi">👆</span><b>Eu leio sozinho</b><small>Toque numa palavra para ouvir</small></button>
     </div>
@@ -81,14 +81,16 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
 // Piloto do livrinho interativo (Ep. 9). Só a Joice vê até ela aprovar.
 const $ = (id) => document.getElementById(id);
 const PAGS = ["01", "02", "04"];
+const MAMAE = {"02":{"segs":[{"quem":"joy","t":"No caminho de São Roque, fomos comer no McDonald's! E o papai disse: “Olha o que ganhamos com o lanche...” A vovó Lucy experimentou e falou: “Hum, que delícia! Prova, meu amor!”"}],"audio":"sons/livrinho/mamae-ep9-pag02.mp3","pal":[{"s":0,"w":"No","a":0.12,"b":0.3},{"s":0,"w":"caminho","a":0.26,"b":0.7},{"s":0,"w":"de","a":0.64,"b":0.8},{"s":0,"w":"São","a":0.78,"b":1.04},{"s":0,"w":"Roque,","a":1.04,"b":1.62},{"s":0,"w":"fomos","a":1.74,"b":2.08},{"s":0,"w":"comer","a":2.04,"b":2.4},{"s":0,"w":"no","a":2.36,"b":2.52},{"s":0,"w":"McDonald's!","a":2.48,"b":3.44},{"s":0,"w":"E","a":3.74,"b":3.84},{"s":0,"w":"o","a":3.8,"b":3.92},{"s":0,"w":"papai","a":3.88,"b":4.3},{"s":0,"w":"disse:","a":4.3,"b":4.82},{"s":0,"w":"“Olha","a":5.16,"b":5.48},{"s":0,"w":"o","a":5.42,"b":5.52},{"s":0,"w":"que","a":5.5,"b":5.68},{"s":0,"w":"ganhamos","a":5.66,"b":6.2},{"s":0,"w":"com","a":6.18,"b":6.36},{"s":0,"w":"o","a":6.32,"b":6.44},{"s":0,"w":"lanche...”","a":6.42,"b":6.98},{"s":0,"w":"A","a":7.48,"b":7.6},{"s":0,"w":"vovó","a":7.58,"b":7.92},{"s":0,"w":"Lucy","a":7.9,"b":8.26},{"s":0,"w":"experimentou","a":8.22,"b":9.1},{"s":0,"w":"e","a":9.04,"b":9.16},{"s":0,"w":"falou:","a":9.2,"b":9.66},{"s":0,"w":"“Hum,","a":9.98,"b":10.58},{"s":0,"w":"que","a":10.62,"b":10.8},{"s":0,"w":"delícia!","a":10.78,"b":11.7},{"s":0,"w":"Prova,","a":11.92,"b":12.32},{"s":0,"w":"meu","a":12.32,"b":12.52},{"s":0,"w":"amor!”","a":12.5,"b":13.0}]},"04":{"segs":[{"quem":"joy","t":"Quando a gente chegou, o vô Joaquim falou todo feliz: “Olha só que sítio bonito! Acabei de comprar!” Mas tava tudo sujinho! Teia de aranha, poeira... E o vô Joaquim disse: “Tá sujo, sem lâmpada... mas a casa é boa, viu?”"}],"audio":"sons/livrinho/mamae-ep9-pag04.mp3","pal":[{"s":0,"w":"Quando","a":0.1,"b":0.36},{"s":0,"w":"a","a":0.3,"b":0.42},{"s":0,"w":"gente","a":0.4,"b":0.72},{"s":0,"w":"chegou,","a":0.68,"b":1.24},{"s":0,"w":"o","a":1.6,"b":1.72},{"s":0,"w":"vô","a":1.72,"b":1.92},{"s":0,"w":"Joaquim","a":1.88,"b":2.44},{"s":0,"w":"falou","a":2.46,"b":2.8},{"s":0,"w":"todo","a":2.98,"b":3.32},{"s":0,"w":"feliz:","a":3.36,"b":4.04},{"s":0,"w":"“Olha","a":4.54,"b":4.92},{"s":0,"w":"só","a":5.14,"b":5.44},{"s":0,"w":"que","a":5.42,"b":5.64},{"s":0,"w":"sítio","a":5.64,"b":6.0},{"s":0,"w":"bonito!","a":5.98,"b":6.84},{"s":0,"w":"Acabei","a":7.18,"b":7.84},{"s":0,"w":"de","a":7.8,"b":7.98},{"s":0,"w":"comprar!”","a":7.94,"b":8.48},{"s":0,"w":"Mas","a":9.12,"b":9.34},{"s":0,"w":"tava","a":9.3,"b":9.62},{"s":0,"w":"tudo","a":9.84,"b":10.24},{"s":0,"w":"sujinho!","a":10.26,"b":11.14},{"s":0,"w":"Teia","a":11.6,"b":11.92},{"s":0,"w":"de","a":11.9,"b":12.04},{"s":0,"w":"aranha,","a":12.04,"b":12.84},{"s":0,"w":"poeira...","a":13.0,"b":13.84},{"s":0,"w":"E","a":14.32,"b":14.46},{"s":0,"w":"o","a":14.4,"b":14.54},{"s":0,"w":"vô","a":14.52,"b":14.74},{"s":0,"w":"Joaquim","a":14.7,"b":15.24},{"s":0,"w":"disse:","a":15.22,"b":15.76},{"s":0,"w":"“Tá","a":16.24,"b":16.46},{"s":0,"w":"sujo,","a":16.62,"b":17.36},{"s":0,"w":"sem","a":17.48,"b":17.78},{"s":0,"w":"lâmpada...","a":17.78,"b":18.54},{"s":0,"w":"mas","a":19.0,"b":19.22},{"s":0,"w":"a","a":19.16,"b":19.28},{"s":0,"w":"casa","a":19.28,"b":19.58},{"s":0,"w":"é","a":19.54,"b":19.68},{"s":0,"w":"boa,","a":19.68,"b":20.1},{"s":0,"w":"viu?”","a":20.12,"b":20.44}]}};
 const DADOS = {"01":{"segs":[{"quem":"joy","t":"Oi, amiguinhos! Eu sou a Joy! Hoje vocês vão conhecer o meu vô Joaquim e o sítio novo dele... cheio de macaquinhos!","a":0.05,"b":11.95}],"pal":[{"s":0,"w":"Oi,","a":0.05,"b":0.2},{"s":0,"w":"amiguinhos!","a":0.2,"b":0.8},{"s":0,"w":"Eu","a":0.8,"b":0.95},{"s":0,"w":"sou","a":0.95,"b":1.2},{"s":0,"w":"a","a":1.2,"b":1.35},{"s":0,"w":"Joy!","a":1.35,"b":1.55},{"s":0,"w":"Hoje","a":1.55,"b":1.85},{"s":0,"w":"vocês","a":1.85,"b":3.65},{"s":0,"w":"vão","a":3.65,"b":4.1},{"s":0,"w":"conhecer","a":4.1,"b":5.35},{"s":0,"w":"o","a":5.35,"b":5.55},{"s":0,"w":"meu","a":5.55,"b":5.8},{"s":0,"w":"vô","a":5.8,"b":6.75},{"s":0,"w":"Joaquim","a":6.75,"b":7.5},{"s":0,"w":"e","a":7.5,"b":7.75},{"s":0,"w":"o","a":7.75,"b":7.85},{"s":0,"w":"sítio","a":7.85,"b":8.35},{"s":0,"w":"novo","a":8.35,"b":8.85},{"s":0,"w":"dele...","a":8.85,"b":9.75},{"s":0,"w":"cheio","a":9.75,"b":10.15},{"s":0,"w":"de","a":10.15,"b":10.45},{"s":0,"w":"macaquinhos!","a":10.45,"b":11.95}]},"02":{"segs":[{"quem":"joy","t":"No caminho de São Roque, fomos comer no McDonald's!","a":0.05,"b":2.2},{"quem":"Papai","t":"Olha o que ganhamos com o lanche...","a":3.85,"b":5.6},{"quem":"Vovó Lucy","t":"Hum, que delícia! Prova, meu amor!","a":6.8,"b":9.65}],"pal":[{"s":0,"w":"No","a":0.05,"b":0.1},{"s":0,"w":"caminho","a":0.1,"b":0.85},{"s":0,"w":"de","a":0.85,"b":0.95},{"s":0,"w":"São","a":0.95,"b":1.25},{"s":0,"w":"Roque,","a":1.25,"b":1.4},{"s":0,"w":"fomos","a":1.4,"b":1.75},{"s":0,"w":"comer","a":1.75,"b":1.9},{"s":0,"w":"no","a":1.9,"b":2.0},{"s":0,"w":"McDonald's!","a":2.0,"b":2.2},{"s":1,"w":"Olha","a":3.85,"b":4.1},{"s":1,"w":"o","a":4.1,"b":4.2},{"s":1,"w":"que","a":4.2,"b":4.4},{"s":1,"w":"ganhamos","a":4.4,"b":4.9},{"s":1,"w":"com","a":4.9,"b":5.1},{"s":1,"w":"o","a":5.1,"b":5.2},{"s":1,"w":"lanche...","a":5.2,"b":5.6},{"s":2,"w":"Hum,","a":6.8,"b":7.45},{"s":2,"w":"que","a":7.45,"b":7.8},{"s":2,"w":"delícia!","a":7.8,"b":8.4},{"s":2,"w":"Prova,","a":8.4,"b":9.05},{"s":2,"w":"meu","a":9.05,"b":9.35},{"s":2,"w":"amor!","a":9.35,"b":9.65}]},"04":{"segs":[{"quem":"Vô Joaquim","t":"Olha só que sítio bonito! Acabei de comprar!","a":0.2,"b":5.45},{"quem":"joy","t":"Mas tava tudo sujinho! Teia de aranha, poeira...","a":5.8,"b":7.85},{"quem":"Vô Joaquim","t":"Tá sujo, sem lâmpada... mas a casa é boa, viu?","a":8.15,"b":11.1}],"pal":[{"s":0,"w":"Olha","a":0.2,"b":0.7},{"s":0,"w":"só","a":0.7,"b":1.1},{"s":0,"w":"que","a":1.1,"b":1.6},{"s":0,"w":"sítio","a":1.6,"b":2.25},{"s":0,"w":"bonito!","a":2.25,"b":3.25},{"s":0,"w":"Acabei","a":3.25,"b":4.25},{"s":0,"w":"de","a":4.25,"b":4.6},{"s":0,"w":"comprar!","a":4.6,"b":5.45},{"s":1,"w":"Mas","a":5.8,"b":6.1},{"s":1,"w":"tava","a":6.1,"b":6.35},{"s":1,"w":"tudo","a":6.35,"b":6.55},{"s":1,"w":"sujinho!","a":6.55,"b":6.9},{"s":1,"w":"Teia","a":6.9,"b":7.15},{"s":1,"w":"de","a":7.15,"b":7.3},{"s":1,"w":"aranha,","a":7.3,"b":7.6},{"s":1,"w":"poeira...","a":7.6,"b":7.85},{"s":2,"w":"Tá","a":8.15,"b":8.55},{"s":2,"w":"sujo,","a":8.55,"b":8.75},{"s":2,"w":"sem","a":8.75,"b":8.95},{"s":2,"w":"lâmpada...","a":8.95,"b":9.4},{"s":2,"w":"mas","a":9.4,"b":9.6},{"s":2,"w":"a","a":9.6,"b":9.7},{"s":2,"w":"casa","a":9.7,"b":10.0},{"s":2,"w":"é","a":10.0,"b":10.6},{"s":2,"w":"boa,","a":10.6,"b":10.9},{"s":2,"w":"viu?","a":10.9,"b":11.1}]}};
 let D = null, pag = 0, modo = "ouvir", seg = 0, rodando = 0;
 const au = new Audio(); au.preload = "auto";
 const nome = { joy: "Joy", todos: "Todos" };
 const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ").trim();
 
+const P = () => (modo !== "vez" && MAMAE[PAGS[pag]]) || D[PAGS[pag]];
 function montar() {
-  const p = D[PAGS[pag]];
+  const p = P();
   $("pag-img").src = `imagens/livrinho/ep9-pag${PAGS[pag]}.jpg`;
   $("pag-num").textContent = `${pag + 1} / ${PAGS.length}`;
   $("pag-txt").innerHTML = p.segs.map((s, k) => {
@@ -97,11 +99,11 @@ function montar() {
     const aspas = s.quem === "joy" ? pal : `“${pal}”`;
     return `<span class="seg${s.quem === "joy" && modo === "vez" ? " joy-vez" : ""}" data-k="${k}">${q}${aspas}</span>`;
   }).join(" ");
-  au.src = `sons/livrinho/ep9-pag${PAGS[pag]}.mp3`;
+  au.src = p.audio || `sons/livrinho/ep9-pag${PAGS[pag]}.mp3`;
   $("aviso").hidden = true; $("aviso").className = "vez-aviso";
 }
 const spans = () => [...$("pag-txt").querySelectorAll(".p")];
-function acende(t) { const p = D[PAGS[pag]]; spans().forEach((e, i) => e.classList.toggle("on", t >= p.pal[i].a && t < p.pal[i].b)); }
+function acende(t) { const p = P(); spans().forEach((e, i) => e.classList.toggle("on", t >= p.pal[i].a && t < p.pal[i].b)); }
 function limpa() { spans().forEach((e) => e.classList.remove("on")); }
 function parar() { rodando++; au.pause(); limpa(); pararMic(); }
 
@@ -122,7 +124,7 @@ function trecho(a, b) {
 
 // ===== modo 1: ouvir
 async function ouvirPagina() {
-  const p = D[PAGS[pag]];
+  const p = P();
   const fim = p.pal[p.pal.length - 1].b + 0.4;
   if (await trecho(0, fim)) { const id = rodando; setTimeout(() => { if (modo === "ouvir" && id === rodando) vai(true); }, 900); }
 }
@@ -132,7 +134,7 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let mic = null;
 function pararMic() { if (mic) { try { mic.onend = null; mic.abort(); } catch (e) {} mic = null; } }
 async function vezSeguir() {
-  const p = D[PAGS[pag]];
+  const p = P();
   if (seg >= p.segs.length) { PugsSom.acerto(); setTimeout(() => vai(true), 1200); return; }
   const s = p.segs[seg];
   if (s.quem !== "joy") {
@@ -144,7 +146,7 @@ async function vezSeguir() {
 }
 function aviso(t, ouvindo) { $("aviso").hidden = false; $("aviso").textContent = t; $("aviso").className = "vez-aviso" + (ouvindo ? " ouvindo" : ""); }
 function ouvirCrianca() {
-  const p = D[PAGS[pag]];
+  const p = P();
   const idx = p.pal.map((w, i) => i).filter((i) => p.pal[i].s === seg);
   const alvo = idx.map((i) => norm(p.pal[i].w));
   let feito = 0;
@@ -174,14 +176,14 @@ function ouvirCrianca() {
 }
 function terminouCrianca() {
   pararMic(); PugsSom.acerto(); aviso("Muito bem! 👏");
-  const p = D[PAGS[pag]]; p.pal.forEach((w, i) => { if (w.s === seg) spans()[i].classList.add("ok"); });
+  const p = P(); p.pal.forEach((w, i) => { if (w.s === seg) spans()[i].classList.add("ok"); });
   seg++; setTimeout(vezSeguir, 1000);
 }
 
 // ===== modo 3: leio sozinho
 $("pag-txt").addEventListener("click", (e) => {
   const sp = e.target.closest(".p"); if (!sp || modo !== "sozinho") return;
-  const w = D[PAGS[pag]].pal[+sp.dataset.i];
+  const w = P().pal[+sp.dataset.i];
   trecho(Math.max(0, w.a - 0.05), w.b + 0.1);
 });
 
@@ -199,7 +201,7 @@ function vai(auto) {
 $("vai").onclick = () => vai(false);
 $("volta").onclick = () => { if (pag > 0) { PugsSom.virar(); pag--; comecar(); } };
 $("acao").onclick = () => {
-  if (modo === "vez") { const p = D[PAGS[pag]]; if (seg < p.segs.length && p.segs[seg].quem === "joy") terminouCrianca(); return; }
+  if (modo === "vez") { const p = P(); if (seg < p.segs.length && p.segs[seg].quem === "joy") terminouCrianca(); return; }
   parar(); ouvirPagina();
 };
 document.querySelectorAll(".modo").forEach((b) => b.onclick = () => { modo = b.dataset.m; pag = 0; $("modos").hidden = true; $("leitura").hidden = false; comecar(); });
