@@ -46,6 +46,13 @@
 .carta .canto{position:absolute;top:3px;left:6px;color:#fff;font-weight:700;font-size:clamp(.8rem,2.6vw,1.1rem);text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .carta .canto.b{top:auto;left:auto;bottom:3px;right:6px;transform:rotate(180deg)}
 .carta.amarelo .meio{text-shadow:0 0 1px #6b4a00,0 0 1px #6b4a00}
+.carta.coringa{background:conic-gradient(#e53935 0 25%,#f5b800 0 50%,#43a047 0 75%,#1e88e5 0)}
+.carta.coringa .meio{color:#333;font-size:clamp(1.3rem,5vw,2.3rem);transform:none}
+.carta.coringa.escolhida .meio{background:var(--c);box-shadow:0 0 0 4px #fff}
+.un-cores{position:absolute;inset:0;z-index:6;background:rgba(60,30,0,.45);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.un-cores p{margin:0;background:#fff;border-radius:20px;padding:4px 16px;font:700 clamp(1.2rem,4.5vw,1.6rem) Fredoka;color:var(--marrom)}
+.un-cores div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.un-cores button{width:clamp(100px,26vw,140px);aspect-ratio:1;border-radius:24px;border:6px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.3);font:700 clamp(1rem,4vw,1.3rem) Fredoka;color:#fff;text-shadow:0 2px 2px rgba(0,0,0,.4);cursor:pointer}
 .carta.costas{background:radial-gradient(circle at 50% 50%,#4a5fc4,#2e3f8f);}
 .carta.costas .meio{background:none;color:#fff;font-size:clamp(1.3rem,5vw,2.2rem);transform:none}
 .carta.monte{box-shadow:4px 4px 0 #23306e,8px 8px 0 #1a2457,0 3px 6px rgba(0,0,0,.3)}
@@ -107,6 +114,7 @@
    </div>
    <div class="un-eu" id="eu"><span class="nome">Você <span class="un-selo" id="meu-uno">UNO!</span></span><div class="un-mao" id="mao"></div></div>
    <img class="un-joy" id="joy" src="imagens/jogos/uno-joy.png" alt="A Joy torcendo">
+   <div class="un-cores" id="cores" hidden><p>Qual cor você quer? 🎨</p><div><button type="button" data-cor="vermelho" style="background:#e53935">vermelho</button><button type="button" data-cor="amarelo" style="background:#f5b800">amarelo</button><button type="button" data-cor="verde" style="background:#43a047">verde</button><button type="button" data-cor="azul" style="background:#1e88e5">azul</button></div></div>
    <button type="button" class="un-btn-uno" id="btn-uno" hidden>UNO!<small>aperta aqui!</small></button>
   </div>
  </div>
@@ -141,7 +149,8 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   const $ = (id) => document.getElementById(id);
   const LIBERA = Date.parse("2026-12-13T15:00:00Z"); // dom 13/12, 9h Texas (Joice 07/12: jogo da semana do casamento)
   const CORES = { vermelho: "#e53935", amarelo: "#f5b800", verde: "#43a047", azul: "#1e88e5" };
-  const SIMB = { volta: "⇄", pula: "⊘", mais2: "+2" };
+  const SIMB = { volta: "⇄", pula: "⊘", mais2: "+2", cor: "🎨" };
+  const NOME_T = { volta: "Volta", pula: "Pula", mais2: "+2", cor: "a carta que escolhe a cor" };
   const GENTE = {
     papai: { nome: "Papai", img: "imagens/jogos/uno-papai.png", minha: null, uno: "uno-papai-09", compra: null, ganhei: "uno-papai-13", parabens: "uno-papai-12" },
     vitor: { nome: "Vitor", img: "imagens/jogos/uno-vitor.png", minha: "uno-vitor-01", uno: "uno-vitor-02", compra: "uno-vitor-03", ganhei: "uno-vitor-05", parabens: "uno-vitor-06", volta: "uno-vitor-04" },
@@ -170,12 +179,15 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     if (!somOk()) return new Promise((ok) => setTimeout(ok, 900));
     return carregar(arq).then((b) => new Promise((ok) => { const c = audio(); pararFonte(); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.onended = () => { if (fonte === s) { fonte = null; fimFonte = null; } ok(); }; s.start(); fonte = s; fimFonte = ok; }), () => new Promise((ok) => setTimeout(ok, 700)));
   }
+  let acaoTxt = "", tBalao = 0;
+  function acao(t) { acaoTxt = t; if (!fonte) { clearTimeout(tBalao); $("fala").innerHTML = t; } }
   function balao(arq) {
+    clearTimeout(tBalao);
     const q = dono(arq), g = GENTE[q];
     $("fala").innerHTML = g ? `<img src="${g.img}" alt=""><span><b>${g.nome}:</b> ${TXT[arq]}</span>` : TXT[arq] || "";
   }
   let fila = Promise.resolve();
-  const falar = (...arqs) => { arqs.filter(Boolean).forEach((a) => { fila = fila.then(() => { if (TXT[a]) balao(a); return tocar(a); }).then(() => new Promise((ok) => setTimeout(ok, 180))); }); return fila; };
+  const falar = (...arqs) => { arqs.filter(Boolean).forEach((a) => { fila = fila.then(() => { if (TXT[a]) balao(a); return tocar(a); }).then(() => { clearTimeout(tBalao); tBalao = setTimeout(() => { if (!fonte) $("fala").innerHTML = acaoTxt; }, 1600); return new Promise((ok) => setTimeout(ok, 180)); }); }); return fila; };
   const calar = () => { fila = Promise.resolve(); pararFonte(); };
 
   // ===== cartas
@@ -184,13 +196,14 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     for (const cor of Object.keys(CORES)) {
       for (let n = 1; n <= 5; n++) { b.push({ cor, n }); b.push({ cor, n }); }
       for (const t of ["volta", "pula", "mais2"]) b.push({ cor, t });
+      b.push({ cor: null, t: "cor" }); // carta que escolhe a cor (1 por cor = 4)
     }
     for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
     return b;
   }
   const rotulo = (c) => c.t ? SIMB[c.t] : c.n;
-  const htmlCarta = (c, extra = "") => `<span class="carta ${c.cor} ${extra}" style="--c:${CORES[c.cor]}"><span class="canto">${rotulo(c)}</span><span class="meio">${rotulo(c)}</span><span class="canto b">${rotulo(c)}</span></span>`;
-  const combina = (c, topo) => c.cor === topo.cor || (c.n != null && c.n === topo.n) || (c.t && c.t === topo.t);
+  const htmlCarta = (c, extra = "") => `<span class="carta ${c.t === "cor" ? "coringa" + (c.cor ? " escolhida" : "") : c.cor} ${extra}" style="--c:${CORES[c.cor] || "#fff"}"><span class="canto">${rotulo(c)}</span><span class="meio">${rotulo(c)}</span><span class="canto b">${rotulo(c)}</span></span>`;
+  const combina = (c, topo) => c.t === "cor" || c.cor === topo.cor || (c.n != null && c.n === topo.n) || (c.t && c.t === topo.t);
 
   // ===== estado
   let giro = false, disseUno = false, devendo = 0, monte = [], descarte = [], jog = [], vez = 0, dir = 1, rodada = 0, travado = true, comprouNaVez = false, unoTimer = null, vezesSua = 0, primeiraPartida = true;
@@ -199,7 +212,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   const seguinte = (i, passos = 1) => ((i + dir * passos) % N() + N()) % N();
   function comprar(p, k = 1) {
     for (let i = 0; i < k; i++) {
-      if (!monte.length) { const t = descarte.pop(); monte = descarte.sort(() => Math.random() - 0.5); descarte = [t]; }
+      if (!monte.length) { const t = descarte.pop(); monte = descarte.map((c) => c.t === "cor" ? { cor: null, t: "cor" } : c).sort(() => Math.random() - 0.5); descarte = [t]; }
       if (monte.length) p.mao.push(monte.pop());
     }
   }
@@ -224,12 +237,14 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
 
   function novoJogo() {
     calar(); clearTimeout(unoTimer); $("btn-uno").hidden = true;
+    $("cores").hidden = true; acaoTxt = "";
     monte = baralho(); descarte = []; dir = 1; rodada++; vezesSua = 0; devendo = 0; disseUno = false; giro = false;
     jog = [{ id: "eu", mao: [] }, { id: "papai", mao: [] }, { id: "vitor", mao: [] }];
     if ($("q-jaki").checked) jog.push({ id: "jaki", mao: [] });
     if ($("q-wel").checked) jog.push({ id: "wel", mao: [] });
     jog.forEach((p) => comprar(p, 5));
     let i = monte.findIndex((c) => c.n != null); descarte.push(monte.splice(i, 1)[0]);
+    if (location.search.includes("teste-coringa")) jog[0].mao.push({ cor: null, t: "cor" }); // só para testar
     vez = 0; travado = true;
     $("inicio").hidden = true; $("fim").hidden = true; $("jogar").hidden = false; $("festa-video").pause();
     desenhar();
@@ -261,7 +276,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       return;
     }
     calar(); travado = true; jog[0].mao.splice(+b.dataset.i, 1);
-    falar("cor-" + c.cor, c.n != null ? "numero-" + c.n : null);
+    falar(c.t === "cor" ? null : "cor-" + c.cor, c.n != null ? "numero-" + c.n : null);
     jogou(0, c);
   });
   $("monte").addEventListener("click", () => {
@@ -278,8 +293,26 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     else { $("vezde").className = "un-vez sua"; $("vezde").innerHTML = "Essa serve! Pode jogar 👇"; }
   });
 
+  const quem = (i) => i === 0 ? "Você" : GENTE[jog[i].id].nome;
+  const descr = (c) => c.t ? NOME_T[c.t] + (c.t !== "cor" ? " " + c.cor : "") : `${c.cor} ${c.n}`;
   function jogou(i, c) {
-    descarte.push(c); desenhar();
+    descarte.push(c); desenhar(); acao(`<b>${quem(i)}</b>&nbsp;${i === 0 ? "jogou" : "jogou"}: ${descr(c)}`);
+    if (c.t === "cor" && jog[i].mao.length) { // escolher a cor
+      if (i === 0) return escolherCor(c, () => jogou2(i, c));
+      const conta = {}; jog[i].mao.forEach((x) => { if (x.cor) conta[x.cor] = (conta[x.cor] || 0) + 1; });
+      c.cor = Object.keys(conta).sort((a, b) => conta[b] - conta[a])[0] || Object.keys(CORES)[Math.floor(Math.random() * 4)];
+      desenhar(); acao(`<b>${quem(i)}</b>&nbsp;escolheu a cor: ${c.cor}`); falar("cor-" + c.cor);
+    }
+    jogou2(i, c);
+  }
+  function escolherCor(c, depois) {
+    $("cores").hidden = false;
+    $("cores").onclick = (e) => {
+      const b = e.target.closest("button[data-cor]"); if (!b) return;
+      $("cores").hidden = true; c.cor = b.dataset.cor; calar(); falar("cor-" + c.cor); desenhar(); acao(`<b>Você</b>&nbsp;escolheu a cor: ${c.cor}`); depois();
+    };
+  }
+  function jogou2(i, c) {
     $("joy").classList.remove("pula"); void $("joy").offsetWidth; $("joy").classList.add("pula");
     if (typeof PugsSom !== "undefined") PugsSom.pop && PugsSom.pop();
     const p = jog[i], r = rodada;
@@ -305,6 +338,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   function passar() { passarPara(seguinte(vez)); }
   function comprarDevagar(j, k, depois) { // o outro jogador compra uma carta de cada vez, para a criança ver
     vez = j; desenhar(); const r = rodada; let n = 0;
+    acao(`<b>${GENTE[jog[j].id].nome}</b>&nbsp;compra ${k} cartas`);
     const um = () => { if (r !== rodada) return; if (n++ >= k) return setTimeout(depois, 500); comprar(jog[j]); if (typeof PugsSom !== "undefined") PugsSom.virar(); desenhar(); setTimeout(um, 650); };
     setTimeout(um, 600);
   }
@@ -318,12 +352,12 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     if (g.minha && Math.random() < 0.35) falar(g.minha);
     let opcoes = p.mao.map((c, k) => [c, k]).filter(([c]) => combina(c, t));
     if (!opcoes.length) {
-      comprar(p); desenhar(); if (g.compra && Math.random() < 0.6) falar(g.compra);
+      comprar(p); desenhar(); acao(`<b>${g.nome}</b>&nbsp;comprou uma carta`); if (g.compra && Math.random() < 0.6) falar(g.compra);
       const nova = p.mao[p.mao.length - 1];
       if (!combina(nova, t)) return fala(() => { if (r === rodada) passar(); });
       opcoes = [[nova, p.mao.length - 1]];
     }
-    opcoes.sort((a, b) => (b[0].cor === t.cor) - (a[0].cor === t.cor));
+    opcoes.sort((a, b) => ((a[0].t === "cor") - (b[0].t === "cor")) || ((b[0].cor === t.cor) - (a[0].cor === t.cor)));
     const [c, k] = opcoes[Math.floor(Math.random() * Math.min(2, opcoes.length))];
     fala(() => setTimeout(() => { if (r !== rodada) return; p.mao.splice(k, 1); jogou(j, c); }, 1100));
   }
