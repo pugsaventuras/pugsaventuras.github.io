@@ -419,7 +419,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   function hojeNiverVal() { const d = new Date(); return d.getMonth() === 11 && d.getDate() === 14 && Date.now() >= VAL_DESDE - 864e5; }
   function surpresaVal() {
     const div = document.createElement("div"); div.className = "un-niver";
-    div.innerHTML = `<img src="imagens/jogos/uno-valentina.png" alt="A Valentina"><h2>Parabéns, Valentina! 🎂</h2><p>Ei! Eu também quero jogar!</p><button type="button" class="botao rosa">Vamos jogar! 🃏</button>`;
+    div.innerHTML = `<img src="imagens/jogos/uno-valentina-festa.png" alt="A Valentina"><h2>Parabéns, Valentina! 🎂</h2><p>Ei! Eu também quero jogar!</p><button type="button" class="botao rosa">Vamos jogar! 🃏</button>`;
     document.body.appendChild(div); if (typeof PugsSom !== "undefined") PugsSom.festa();
     falar("uno-valentina-01", "uno-jaki-05", "uno-wel-05");
     div.querySelector("button").onclick = () => div.remove(); setTimeout(() => div.remove(), 9000);
