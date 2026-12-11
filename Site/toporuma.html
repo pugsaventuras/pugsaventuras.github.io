@@ -87,6 +87,11 @@
 .un-quem small{font-weight:500;opacity:.75}
 .un-fim{text-align:center}
 .un-fim video{width:min(260px,60vw);border-radius:20px;border:4px solid #fff;box-shadow:0 4px 0 var(--marrom);display:block;margin:0 auto 10px}
+.un-fim-caras{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.un-fim-caras figure{margin:0;display:flex;flex-direction:column;align-items:center;font:700 .9rem Fredoka;color:var(--marrom);animation:pula .7s infinite alternate}
+.un-fim-caras figure:nth-child(2n){animation-delay:.35s}
+.un-fim-caras img{width:72px;height:72px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 var(--marrom)}
+.un-fim-caras figure.ganhou img{width:96px;height:96px;border-color:#ffb300}
 .un-niver{position:fixed;inset:0;z-index:50;background:rgba(60,30,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
 .un-niver img{width:min(56vw,260px);border-radius:50%;border:6px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.25);animation:brota .9s cubic-bezier(.3,1.6,.5,1) both}
 .un-niver h2{margin:0;background:#fff;border-radius:24px;padding:8px 20px;font:700 clamp(1.6rem,6vw,2.4rem) Fredoka;color:#e53935;box-shadow:0 4px 0 rgba(0,0,0,.2)}
@@ -103,7 +108,7 @@
    <label class="fixo"><input type="checkbox" checked disabled><img src="imagens/jogos/uno-vitor.png" alt="">Vitor</label>
    <label><input type="checkbox" id="q-jaki"><img src="imagens/jogos/uno-jaki.png" alt="">Tia Jaki<small>toque para chamar</small></label>
    <label><input type="checkbox" id="q-wel"><img src="imagens/jogos/uno-wel.png" alt="">Tio Wel<small>toque para chamar</small></label>
-   <label id="lb-val" hidden><input type="checkbox" id="q-val"><img src="imagens/jogos/uno-valentina.png" alt="">Valentina<small>toque para chamar</small></label>
+   <label id="lb-val"><input type="checkbox" id="q-val"><img src="imagens/jogos/uno-valentina.png" alt="">Valentina<small>toque para chamar</small></label>
   </div>
   <p style="margin:0 0 14px">Jogue uma carta da <b>mesma cor</b> ou do <b>mesmo número</b>. Quem ficar sem cartas primeiro, ganha!</p>
   <button type="button" class="botao rosa" id="comecar" style="font-size:1.4rem">Vamos jogar! 🃏</button>
@@ -127,6 +132,7 @@
  <div class="un-fim cartao" id="fim" hidden>
   <video id="festa-video" src="imagens/jogos/uno-festa.mp4" muted playsinline loop></video>
   <p class="festa-titulo" id="fim-txt" style="margin:0 0 10px">🎉</p>
+  <div class="un-fim-caras" id="fim-caras"></div>
   <button type="button" class="botao rosa" id="denovo">Jogar de novo</button>
   <a class="botao" href="clube.html">Outra brincadeira</a>
  </div>
@@ -164,7 +170,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     jaki: { nome: "Tia Jaki", img: "imagens/jogos/uno-jaki.png", minha: "uno-jaki-01", uno: "uno-jaki-02", compra: "uno-jaki-03", ganhei: "uno-jaki-04", parabens: "uno-jaki-05", volta: "uno-jaki-10", mais2: "uno-jaki-11", cor: ["uno-jaki-06", "uno-jaki-07", "uno-jaki-08", "uno-jaki-09"] },
     wel: { nome: "Tio Wel", img: "imagens/jogos/uno-wel.png", minha: "uno-wel-01", uno: "uno-wel-02", compra: "uno-wel-03", ganhei: "uno-wel-04", parabens: "uno-wel-05", volta: "uno-wel-11", mais2: "uno-wel-12", cor: ["uno-wel-07", "uno-wel-08", "uno-wel-09", "uno-wel-10"] },
     joy: { nome: "Joy", img: "imagens/jogos/uno-joy.png" },
-    valentina: { nome: "Valentina", img: "imagens/jogos/uno-valentina.png", minha: "uno-valentina-02", uno: "uno-valentina-03", compra: "uno-valentina-04", ganhei: "uno-valentina-11", parabens: "uno-valentina-12", volta: "uno-valentina-05", mais2: "uno-valentina-06", cor: ["uno-valentina-07", "uno-valentina-08", "uno-valentina-09", "uno-valentina-10"] },
+    valentina: { nome: "Valentina", img: "imagens/jogos/uno-valentina.png", caras: true, minha: "uno-valentina-02", uno: "uno-valentina-03", compra: "uno-valentina-04", ganhei: "uno-valentina-11", parabens: "uno-valentina-12", volta: "uno-valentina-05", mais2: "uno-valentina-06", cor: ["uno-valentina-07", "uno-valentina-08", "uno-valentina-09", "uno-valentina-10"] },
   };
   const TXT = {
     "uno-papai-01": "Vamos jogar Tô por uma? Eu te ensino!", "uno-papai-02": "É assim: você joga uma carta da mesma cor... ou do mesmo número!", "uno-papai-03": "Sua vez!",
@@ -234,9 +240,14 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     }
   }
 
+  // Carinhas: quem tem ficha com expressões troca de rosto (comprou = surpresa, jogou especial = piscando, Tô por uma = rindo, festa no fim)
+  const humor = {};
+  function cara(id, tipo, ms) { const g = GENTE[id]; if (!g || !g.caras) return; clearTimeout((humor[id] || {}).t); humor[id] = { tipo, t: setTimeout(() => { delete humor[id]; rostos(); }, ms || 2600) }; rostos(); }
+  function rostos() { jog.slice(1).forEach((p, k) => { const im = document.querySelector(`.un-rival[data-i="${k + 1}"] img`); if (im) im.src = rosto(p.id); }); }
+  function rosto(id, tipo) { const g = GENTE[id]; tipo = tipo || (humor[id] && humor[id].tipo); return g.caras && tipo ? g.img.replace(".png", "-" + tipo + ".png") : g.img; }
   function desenhar() {
     const seta = `<span class="un-seta${giro ? " mudou" : ""}">${dir > 0 ? "➜" : "⬅"}</span>`;
-    $("rivais").innerHTML = (dir > 0 ? "⬆ " : "⬇ ").replace(/^(.)/, `<span class="un-seta${giro ? " mudou" : ""}">$1</span>`) + jog.slice(1).map((p, k) => `<div class="un-rival ${vez === k + 1 ? "vez" : ""}" data-i="${k + 1}"><img src="${GENTE[p.id].img}" alt=""><b>${GENTE[p.id].nome}</b><span class="un-costas">${"<i></i>".repeat(Math.min(p.mao.length, 9))}</span><span class="un-selo ${p.mao.length === 1 ? "on" : ""}">Tô por uma!</span></div>`).join(seta) + `<span class="un-seta${giro ? " mudou" : ""}">${dir > 0 ? "⬇" : "⬆"}</span>`;
+    $("rivais").innerHTML = (dir > 0 ? "⬆ " : "⬇ ").replace(/^(.)/, `<span class="un-seta${giro ? " mudou" : ""}">$1</span>`) + jog.slice(1).map((p, k) => `<div class="un-rival ${vez === k + 1 ? "vez" : ""}" data-i="${k + 1}"><img src="${rosto(p.id)}" alt=""><b>${GENTE[p.id].nome}</b><span class="un-costas">${"<i></i>".repeat(Math.min(p.mao.length, 9))}</span><span class="un-selo ${p.mao.length === 1 ? "on" : ""}">Tô por uma!</span></div>`).join(seta) + `<span class="un-seta${giro ? " mudou" : ""}">${dir > 0 ? "⬇" : "⬆"}</span>`;
     $("pilha").innerHTML = htmlCarta(topo(), "pilha");
     $("sentido").className = "un-sentido" + (dir < 0 ? " anti" : "") + (giro ? " mudou" : "");
     $("eu").classList.toggle("vez", vez === 0);
@@ -338,10 +349,13 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     if (!p.mao.length) return fala(() => fim(i));
     if (c.t === "volta") { dir *= -1; giro = true; desenhar(); $("vezde").className = "un-vez compra"; $("vezde").innerHTML = `O jogo voltou! Agora vai pro outro lado ${dir > 0 ? "➜" : "⬅"}`; falar(GENTE[p.id] && GENTE[p.id].volta || "uno-papai-05"); if (!voltaExplicada) { voltaExplicada = true; falar("uno-papai-22"); } setTimeout(() => { giro = false; }, 2600); }
     const alvo = seguinte(i), g2 = GENTE[p.id] || {};
+    if (c.t === "mais2" || c.t === "cor") cara(p.id, "piscando");
+    if (c.t === "volta") cara(p.id, "bicuda", 3000);
+    if (c.t === "pula" && alvo !== 0) cara(jog[alvo].id, "bicuda", 3000);
     if (c.t === "pula") falar(p.id === "vitor" && alvo === 0 ? g2.pula : "uno-papai-06");
     if (c.t === "mais2") falar(p.id === "vitor" && alvo === 0 ? g2.mais2 : (i !== 0 && g2.mais2) || "uno-papai-07");
     if (i === 0 && p.mao.length === 1) { pedirUno(c); return; }
-    if (i !== 0 && p.mao.length === 1) falar(GENTE[p.id].uno);
+    if (i !== 0 && p.mao.length === 1) { falar(GENTE[p.id].uno); cara(p.id, "rindo", 3200); }
     fala(() => { if (r === rodada) depoisDaJogada(i, c); });
   }
   const fala = (fn) => fila.then(() => setTimeout(fn, 250));
@@ -358,7 +372,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   function passar() { passarPara(seguinte(vez)); }
   function comprarDevagar(j, k, depois) { // o outro jogador compra uma carta de cada vez, para a criança ver
     vez = j; desenhar(); const r = rodada; let n = 0;
-    acao(`<b>${GENTE[jog[j].id].nome}</b>&nbsp;compra ${k} cartas`);
+    acao(`<b>${GENTE[jog[j].id].nome}</b>&nbsp;compra ${k} cartas`); cara(jog[j].id, "triste", 2600 + k * 700);
     const um = () => { if (r !== rodada) return; if (n++ >= k) return setTimeout(depois, 500); comprar(jog[j]); if (typeof PugsSom !== "undefined") PugsSom.virar(); desenhar(); setTimeout(um, 650); };
     setTimeout(um, 600);
   }
@@ -372,7 +386,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     if (g.minha && Math.random() < 0.35) falar(g.minha);
     let opcoes = p.mao.map((c, k) => [c, k]).filter(([c]) => combina(c, t));
     if (!opcoes.length) {
-      comprar(p); desenhar(); acao(`<b>${g.nome}</b>&nbsp;comprou uma carta`); if (g.compra && Math.random() < 0.6) falar(g.compra);
+      comprar(p); desenhar(); acao(`<b>${g.nome}</b>&nbsp;comprou uma carta`); cara(p.id, "triste"); if (g.compra && Math.random() < 0.6) falar(g.compra);
       const nova = p.mao[p.mao.length - 1];
       if (!combina(nova, t)) return fala(() => { if (r === rodada) passar(); });
       opcoes = [[nova, p.mao.length - 1]];
@@ -391,7 +405,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     $("btn-uno").onclick = () => {
       if (apertou) return; apertou = true; disseUno = true; clearTimeout(unoTimer); $("btn-uno").hidden = true; calar(); desenhar();
       if (typeof PugsSom !== "undefined") PugsSom.acerto();
-      $("fala").innerHTML = "<b>Tô por uma!</b> 🎉"; falar("uno-joy-01", "uno-papai-10"); $("joy").classList.remove("pula"); void $("joy").offsetWidth; $("joy").classList.add("pula");
+      $("fala").innerHTML = "<b>Tô por uma!</b> 🎉"; jog.forEach((q) => cara(q.id, "surpresa")); falar("uno-joy-01", "uno-papai-10"); $("joy").classList.remove("pula"); void $("joy").offsetWidth; $("joy").classList.add("pula");
       fala(() => { if (r === rodada) depoisDaJogada(0, c); });
     };
     unoTimer = setTimeout(lembrar, 10000); // sem castigo: o papai lembra de novo até a criança apertar
@@ -400,6 +414,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   function fim(i) {
     travado = true; clearTimeout(unoTimer); $("btn-uno").hidden = true; desenhar();
     const p = jog[i];
+    $("fim-caras").innerHTML = jog.slice(1).map((q, k) => `<figure class="${k + 1 === i ? "ganhou" : ""}"><img src="${rosto(q.id, k + 1 === i || i === 0 ? "rindo" : "feliz")}" alt=""><span>${GENTE[q.id].nome}</span></figure>`).join("");
     setTimeout(() => {
       $("jogar").hidden = true; $("fim").hidden = false;
       if (i === 0) {
@@ -424,7 +439,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     falar("uno-valentina-01", "uno-jaki-05", "uno-wel-05");
     div.querySelector("button").onclick = () => div.remove(); setTimeout(() => div.remove(), 9000);
   }
-  if (Date.now() >= VAL_DESDE || location.search.includes("valentina")) $("lb-val").hidden = false;
+  $("lb-val").hidden = false;
   $("comecar").onclick = () => { audio(); novoJogo(); };
   $("denovo").onclick = () => { audio(); novoJogo(); };
   addEventListener("pagehide", calar);
