@@ -87,6 +87,11 @@
 .un-quem small{font-weight:500;opacity:.75}
 .un-fim{text-align:center}
 .un-fim video{width:min(260px,60vw);border-radius:20px;border:4px solid #fff;box-shadow:0 4px 0 var(--marrom);display:block;margin:0 auto 10px}
+.un-niver{position:fixed;inset:0;z-index:50;background:rgba(60,30,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.un-niver img{width:min(56vw,260px);border-radius:50%;border:6px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.25);animation:brota .9s cubic-bezier(.3,1.6,.5,1) both}
+.un-niver h2{margin:0;background:#fff;border-radius:24px;padding:8px 20px;font:700 clamp(1.6rem,6vw,2.4rem) Fredoka;color:#e53935;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.un-niver p{margin:0;background:#fffdf3;border-radius:18px;padding:6px 16px;font:700 1.2rem Fredoka;color:var(--marrom)}
+@keyframes brota{0%{transform:scale(0) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
 </style>
 <div class="jogo-topo"><a class="botao" href="clube.html">← Clube</a><h1 class="jogo-titulo">Tô por uma! com o Papai 🃏</h1></div>
 <div id="esperando" class="cartao" style="text-align:center">Abrindo... 🐾</div>
@@ -98,6 +103,7 @@
    <label class="fixo"><input type="checkbox" checked disabled><img src="imagens/jogos/uno-vitor.png" alt="">Vitor</label>
    <label><input type="checkbox" id="q-jaki"><img src="imagens/jogos/uno-jaki.png" alt="">Tia Jaki<small>toque para chamar</small></label>
    <label><input type="checkbox" id="q-wel"><img src="imagens/jogos/uno-wel.png" alt="">Tio Wel<small>toque para chamar</small></label>
+   <label id="lb-val" hidden><input type="checkbox" id="q-val"><img src="imagens/jogos/uno-valentina.png" alt="">Valentina<small>toque para chamar</small></label>
   </div>
   <p style="margin:0 0 14px">Jogue uma carta da <b>mesma cor</b> ou do <b>mesmo número</b>. Quem ficar sem cartas primeiro, ganha!</p>
   <button type="button" class="botao rosa" id="comecar" style="font-size:1.4rem">Vamos jogar! 🃏</button>
@@ -158,6 +164,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     jaki: { nome: "Tia Jaki", img: "imagens/jogos/uno-jaki.png", minha: "uno-jaki-01", uno: "uno-jaki-02", compra: "uno-jaki-03", ganhei: "uno-jaki-04", parabens: "uno-jaki-05", volta: "uno-jaki-10", mais2: "uno-jaki-11", cor: ["uno-jaki-06", "uno-jaki-07", "uno-jaki-08", "uno-jaki-09"] },
     wel: { nome: "Tio Wel", img: "imagens/jogos/uno-wel.png", minha: "uno-wel-01", uno: "uno-wel-02", compra: "uno-wel-03", ganhei: "uno-wel-04", parabens: "uno-wel-05", volta: "uno-wel-11", mais2: "uno-wel-12", cor: ["uno-wel-07", "uno-wel-08", "uno-wel-09", "uno-wel-10"] },
     joy: { nome: "Joy", img: "imagens/jogos/uno-joy.png" },
+    valentina: { nome: "Valentina", img: "imagens/jogos/uno-valentina.png", minha: "uno-valentina-02", uno: "uno-valentina-03", compra: "uno-valentina-04", ganhei: "uno-valentina-11", parabens: "uno-valentina-12", volta: "uno-valentina-05", mais2: "uno-valentina-06", cor: ["uno-valentina-07", "uno-valentina-08", "uno-valentina-09", "uno-valentina-10"] },
   };
   const TXT = {
     "uno-papai-01": "Vamos jogar Tô por uma? Eu te ensino!", "uno-papai-02": "É assim: você joga uma carta da mesma cor... ou do mesmo número!", "uno-papai-03": "Sua vez!",
@@ -172,6 +179,8 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     "uno-vitor-07": "Eu escolho vermelho!", "uno-vitor-08": "Eu escolho amarelo!", "uno-vitor-09": "Eu escolho verde!", "uno-vitor-10": "Eu escolho azul!", "uno-vitor-11": "Pulei você!", "uno-vitor-12": "Mais dois pra você!",
     "uno-jaki-06": "Eu escolho vermelho!", "uno-jaki-07": "Eu escolho amarelo!", "uno-jaki-08": "Eu escolho verde!", "uno-jaki-09": "Eu escolho azul!", "uno-jaki-10": "Volta!", "uno-jaki-11": "Mais dois!",
     "uno-wel-07": "Eu escolho vermelho!", "uno-wel-08": "Eu escolho amarelo!", "uno-wel-09": "Eu escolho verde!", "uno-wel-10": "Eu escolho azul!", "uno-wel-11": "Volta!", "uno-wel-12": "Mais dois!",
+    "uno-valentina-01": "Ei! Eu também quero jogar!", "uno-valentina-02": "Minha vez!", "uno-valentina-03": "Tô por uma!", "uno-valentina-04": "Vou ter que comprar...", "uno-valentina-05": "Volta!", "uno-valentina-06": "Mais dois!",
+    "uno-valentina-07": "Eu escolho vermelho!", "uno-valentina-08": "Eu escolho amarelo!", "uno-valentina-09": "Eu escolho verde!", "uno-valentina-10": "Eu escolho azul!", "uno-valentina-11": "Ganhei!", "uno-valentina-12": "Parabéns!",
     "uno-joy-01": "Tô por uma!", "uno-joy-02": "Eba! Você ganhou!", "uno-joy-03": "Não desiste, vamos de novo!",
   };
   const dono = (arq) => arq.split("-")[1];
@@ -250,6 +259,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     jog = [{ id: "eu", mao: [] }, { id: "papai", mao: [] }, { id: "vitor", mao: [] }];
     if ($("q-jaki").checked) jog.push({ id: "jaki", mao: [] });
     if ($("q-wel").checked) jog.push({ id: "wel", mao: [] });
+    if ($("q-val").checked || hojeNiverVal()) { $("q-val").checked = true; jog.push({ id: "valentina", mao: [] }); }
     jog.forEach((p) => comprar(p, 5));
     let i = monte.findIndex((c) => c.n != null); descarte.push(monte.splice(i, 1)[0]);
     if (location.search.includes("teste-coringa")) jog[0].mao.push({ cor: null, t: "cor" }); // só para testar
@@ -261,6 +271,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     const r = rodada;
     (primeiraPartida ? falar("uno-papai-01", "uno-papai-02") : falar("uno-papai-01")).then(() => { if (r === rodada) suaVez(); });
     if (jog.some((p) => p.id === "wel") && primeiraPartida) falar("uno-wel-06");
+    if (jog.some((p) => p.id === "valentina") && primeiraPartida) { if (hojeNiverVal()) surpresaVal(); else falar("uno-valentina-01"); }
     primeiraPartida = false;
   }
 
@@ -403,6 +414,17 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     }, 900);
   }
 
+  // Valentina (sobrinha da Joice): entra no jogo no aniversário dela, seg 14/12, "brotando" com festa; depois fica para sempre como jogadora extra.
+  const VAL_DESDE = Date.parse("2026-12-14T06:00:00Z"); // 14/12, meia-noite no Texas
+  function hojeNiverVal() { const d = new Date(); return d.getMonth() === 11 && d.getDate() === 14 && Date.now() >= VAL_DESDE - 864e5; }
+  function surpresaVal() {
+    const div = document.createElement("div"); div.className = "un-niver";
+    div.innerHTML = `<img src="imagens/jogos/uno-valentina.png" alt="A Valentina"><h2>Parabéns, Valentina! 🎂</h2><p>Ei! Eu também quero jogar!</p><button type="button" class="botao rosa">Vamos jogar! 🃏</button>`;
+    document.body.appendChild(div); if (typeof PugsSom !== "undefined") PugsSom.festa();
+    falar("uno-valentina-01", "uno-jaki-05", "uno-wel-05");
+    div.querySelector("button").onclick = () => div.remove(); setTimeout(() => div.remove(), 9000);
+  }
+  if (Date.now() >= VAL_DESDE || location.search.includes("valentina")) $("lb-val").hidden = false;
   $("comecar").onclick = () => { audio(); novoJogo(); };
   $("denovo").onclick = () => { audio(); novoJogo(); };
   addEventListener("pagehide", calar);
