@@ -108,7 +108,7 @@
    <label class="fixo"><input type="checkbox" checked disabled><img src="imagens/jogos/uno-vitor.png" alt="">Vitor</label>
    <label><input type="checkbox" id="q-jaki"><img src="imagens/jogos/uno-jaki.png" alt="">Tia Jaki<small>toque para chamar</small></label>
    <label><input type="checkbox" id="q-wel"><img src="imagens/jogos/uno-wel.png" alt="">Tio Wel<small>toque para chamar</small></label>
-   <label id="lb-val"><input type="checkbox" id="q-val"><img src="imagens/jogos/uno-valentina.png" alt="">Valentina<small>toque para chamar</small></label>
+   <label id="lb-val" hidden><input type="checkbox" id="q-val"><img src="imagens/jogos/uno-valentina.png" alt="">Valentina<small>toque para chamar</small></label>
   </div>
   <p style="margin:0 0 14px">Jogue uma carta da <b>mesma cor</b> ou do <b>mesmo número</b>. Quem ficar sem cartas primeiro, ganha!</p>
   <button type="button" class="botao rosa" id="comecar" style="font-size:1.4rem">Vamos jogar! 🃏</button>
@@ -270,7 +270,8 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     jog = [{ id: "eu", mao: [] }, { id: "papai", mao: [] }, { id: "vitor", mao: [] }];
     if ($("q-jaki").checked) jog.push({ id: "jaki", mao: [] });
     if ($("q-wel").checked) jog.push({ id: "wel", mao: [] });
-    if ($("q-val").checked || hojeNiverVal()) { $("q-val").checked = true; jog.push({ id: "valentina", mao: [] }); }
+    valIntrometeu = !$("q-val").checked; $("q-val").checked = true; jog.push({ id: "valentina", mao: [] }); // a Valentina sempre se intromete e entra no jogo
+
     jog.forEach((p) => comprar(p, 5));
     let i = monte.findIndex((c) => c.n != null); descarte.push(monte.splice(i, 1)[0]);
     if (location.search.includes("teste-coringa")) jog[0].mao.push({ cor: null, t: "cor" }); // só para testar
@@ -282,7 +283,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     const r = rodada;
     (primeiraPartida ? falar("uno-papai-01", "uno-papai-02") : falar("uno-papai-01")).then(() => { if (r === rodada) suaVez(); });
     if (jog.some((p) => p.id === "wel") && primeiraPartida) falar("uno-wel-06");
-    if (jog.some((p) => p.id === "valentina") && primeiraPartida) { if (hojeNiverVal()) surpresaVal(); else falar("uno-valentina-01"); }
+    if (primeiraPartida) surpresaVal(hojeNiverVal());
     primeiraPartida = false;
   }
 
@@ -432,14 +433,15 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   // Valentina (sobrinha da Joice): entra no jogo no aniversário dela, seg 14/12, "brotando" com festa; depois fica para sempre como jogadora extra.
   const VAL_DESDE = Date.parse("2026-12-14T06:00:00Z"); // 14/12, meia-noite no Texas
   function hojeNiverVal() { const d = new Date(); return d.getMonth() === 11 && d.getDate() === 14 && Date.now() >= VAL_DESDE - 864e5; }
-  function surpresaVal() {
+  let valIntrometeu = false;
+  function surpresaVal(niver) {
     const div = document.createElement("div"); div.className = "un-niver";
-    div.innerHTML = `<img src="imagens/jogos/uno-valentina-festa.png" alt="A Valentina"><h2>Parabéns, Valentina! 🎂</h2><p>Ei! Eu também quero jogar!</p><button type="button" class="botao rosa">Vamos jogar! 🃏</button>`;
-    document.body.appendChild(div); if (typeof PugsSom !== "undefined") PugsSom.festa();
-    falar("uno-valentina-01", "uno-jaki-05", "uno-wel-05");
+    div.innerHTML = `<img src="imagens/jogos/uno-valentina-festa.png" alt="A Valentina"><h2>${niver ? "Parabéns, Valentina! 🎂" : "Olha quem chegou!"}</h2><p>Ei! Eu também quero jogar!</p><button type="button" class="botao rosa">${niver ? "Vamos jogar! 🃏" : "Pode jogar, Valentina! 🃏"}</button>`;
+    document.body.appendChild(div); if (niver && typeof PugsSom !== "undefined") PugsSom.festa();
+    if (niver) falar("uno-valentina-01", "uno-jaki-05", "uno-wel-05"); else falar("uno-valentina-01");
     div.querySelector("button").onclick = () => div.remove(); setTimeout(() => div.remove(), 9000);
   }
-  $("lb-val").hidden = false;
+  $("lb-val").hidden = true; // ela não precisa ser chamada: sempre se intromete
   $("comecar").onclick = () => { audio(); novoJogo(); };
   $("denovo").onclick = () => { audio(); novoJogo(); };
   addEventListener("pagehide", calar);
