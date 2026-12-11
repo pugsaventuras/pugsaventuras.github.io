@@ -165,10 +165,10 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   const SIMB = { volta: "⇄", pula: "⊘", mais2: "+2", cor: "🎨" };
   const NOME_T = { volta: "Volta", pula: "Pula", mais2: "+2", cor: "a carta que escolhe a cor" };
   const GENTE = {
-    papai: { nome: "Papai", img: "imagens/jogos/uno-papai.png", minha: null, uno: "uno-papai-09", compra: null, ganhei: "uno-papai-13", parabens: "uno-papai-12", cor: ["uno-papai-16", "uno-papai-17", "uno-papai-18", "uno-papai-19"] },
-    vitor: { nome: "Vitor", img: "imagens/jogos/uno-vitor.png", minha: "uno-vitor-01", uno: "uno-vitor-02", compra: "uno-vitor-03", ganhei: "uno-vitor-05", parabens: "uno-vitor-06", volta: "uno-vitor-04", pula: "uno-vitor-11", mais2: "uno-vitor-12", cor: ["uno-vitor-07", "uno-vitor-08", "uno-vitor-09", "uno-vitor-10"] },
-    jaki: { nome: "Tia Jaki", img: "imagens/jogos/uno-jaki.png", minha: "uno-jaki-01", uno: "uno-jaki-02", compra: "uno-jaki-03", ganhei: "uno-jaki-04", parabens: "uno-jaki-05", volta: "uno-jaki-10", mais2: "uno-jaki-11", cor: ["uno-jaki-06", "uno-jaki-07", "uno-jaki-08", "uno-jaki-09"] },
-    wel: { nome: "Tio Wel", img: "imagens/jogos/uno-wel.png", minha: "uno-wel-01", uno: "uno-wel-02", compra: "uno-wel-03", ganhei: "uno-wel-04", parabens: "uno-wel-05", volta: "uno-wel-11", mais2: "uno-wel-12", cor: ["uno-wel-07", "uno-wel-08", "uno-wel-09", "uno-wel-10"] },
+    papai: { nome: "Papai", img: "imagens/jogos/uno-papai.png", caras: true, minha: null, uno: "uno-papai-09", compra: null, ganhei: "uno-papai-13", parabens: "uno-papai-12", cor: ["uno-papai-16", "uno-papai-17", "uno-papai-18", "uno-papai-19"] },
+    vitor: { nome: "Vitor", img: "imagens/jogos/uno-vitor.png", caras: true, minha: "uno-vitor-01", uno: "uno-vitor-02", compra: "uno-vitor-03", ganhei: "uno-vitor-05", parabens: "uno-vitor-06", volta: "uno-vitor-04", pula: "uno-vitor-11", mais2: "uno-vitor-12", cor: ["uno-vitor-07", "uno-vitor-08", "uno-vitor-09", "uno-vitor-10"] },
+    jaki: { nome: "Tia Jaki", img: "imagens/jogos/uno-jaki.png", caras: true, minha: "uno-jaki-01", uno: "uno-jaki-02", compra: "uno-jaki-03", ganhei: "uno-jaki-04", parabens: "uno-jaki-05", volta: "uno-jaki-10", mais2: "uno-jaki-11", cor: ["uno-jaki-06", "uno-jaki-07", "uno-jaki-08", "uno-jaki-09"] },
+    wel: { nome: "Tio Wel", img: "imagens/jogos/uno-wel.png", caras: true, minha: "uno-wel-01", uno: "uno-wel-02", compra: "uno-wel-03", ganhei: "uno-wel-04", parabens: "uno-wel-05", volta: "uno-wel-11", mais2: "uno-wel-12", cor: ["uno-wel-07", "uno-wel-08", "uno-wel-09", "uno-wel-10"] },
     joy: { nome: "Joy", img: "imagens/jogos/uno-joy.png" },
     valentina: { nome: "Valentina", img: "imagens/jogos/uno-valentina.png", caras: true, minha: "uno-valentina-02", uno: "uno-valentina-03", compra: "uno-valentina-04", ganhei: "uno-valentina-11", parabens: "uno-valentina-12", volta: "uno-valentina-05", mais2: "uno-valentina-06", cor: ["uno-valentina-07", "uno-valentina-08", "uno-valentina-09", "uno-valentina-10"] },
   };
@@ -244,7 +244,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   const humor = {};
   function cara(id, tipo, ms) { const g = GENTE[id]; if (!g || !g.caras) return; clearTimeout((humor[id] || {}).t); humor[id] = { tipo, t: setTimeout(() => { delete humor[id]; rostos(); }, ms || 2600) }; rostos(); }
   function rostos() { jog.slice(1).forEach((p, k) => { const im = document.querySelector(`.un-rival[data-i="${k + 1}"] img`); if (im) im.src = rosto(p.id); }); }
-  function rosto(id, tipo) { const g = GENTE[id]; tipo = tipo || (humor[id] && humor[id].tipo); return g.caras && tipo ? g.img.replace(".png", "-" + tipo + ".png") : g.img; }
+  function rosto(id, tipo) { const g = GENTE[id]; tipo = tipo || (humor[id] && humor[id].tipo); return g.caras ? g.img.replace(".png", "-" + (tipo || "feliz") + ".png") : g.img; }
   function desenhar() {
     const seta = `<span class="un-seta${giro ? " mudou" : ""}">${dir > 0 ? "➜" : "⬅"}</span>`;
     $("rivais").innerHTML = (dir > 0 ? "⬆ " : "⬇ ").replace(/^(.)/, `<span class="un-seta${giro ? " mudou" : ""}">$1</span>`) + jog.slice(1).map((p, k) => `<div class="un-rival ${vez === k + 1 ? "vez" : ""}" data-i="${k + 1}"><img src="${rosto(p.id)}" alt=""><b>${GENTE[p.id].nome}</b><span class="un-costas">${"<i></i>".repeat(Math.min(p.mao.length, 9))}</span><span class="un-selo ${p.mao.length === 1 ? "on" : ""}">Tô por uma!</span></div>`).join(seta) + `<span class="un-seta${giro ? " mudou" : ""}">${dir > 0 ? "⬇" : "⬆"}</span>`;
