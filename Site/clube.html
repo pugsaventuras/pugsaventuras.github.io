@@ -14,6 +14,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
+<style>
+/* Clube mais compacto (Joice 17/12): cards menores para ver tudo, principalmente no celular */
+.brincar{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.brinquedo .icone{width:58px;height:58px;font-size:2.2rem}
+.brinquedo .nome{font-size:1.2rem}
+.brinquedo.novo::after{content:"NOVO";position:absolute;top:10px;right:10px;background:#e8578f;color:#fff;font:700 .95rem Fredoka,sans-serif;padding:3px 10px;border-radius:999px;border:3px solid #fff;box-shadow:0 2px 0 var(--marrom);transform:rotate(6deg)}
+.brinquedo.so-joice-futuro{outline:4px dashed #e8578f;outline-offset:-10px}
+.sub-secao{margin:-4px 0 10px}
+.cantinho{margin-top:26px;background:#fff;border:4px solid var(--marrom);border-radius:22px;padding:10px 16px;box-shadow:5px 5px 0 var(--marrom)}
+.cantinho summary{cursor:pointer;font:700 1.4rem Fredoka,sans-serif;color:var(--marrom);list-style:none}
+.cantinho summary::-webkit-details-marker{display:none}
+.cantinho summary::before{content:"▸ ";}
+.cantinho[open] summary::before{content:"▾ ";}
+.cantinho summary small{font-size:.9rem;font-weight:500}
+.cantinho .brincar{margin:14px 0 6px}
+.escolhe-desenho{display:block;margin:6px 0 12px}
+.escolhe-desenho span{display:block;font-weight:700;margin-bottom:6px}
+.escolhe-desenho select{width:100%;font:600 1.05rem Fredoka,sans-serif;padding:10px 12px;border:3px solid var(--marrom);border-radius:14px;background:#fffdf3;color:var(--marrom)}
+@media (max-width:600px){
+  .brincar{grid-template-columns:repeat(3,1fr);gap:10px}
+  .brinquedo{border-width:3px;border-radius:16px;box-shadow:3px 3px 0 var(--marrom)}
+  .brinquedo .icone{width:30px;height:30px;font-size:1.05rem;top:4px;left:4px;border-width:2px}
+  .brinquedo .nome{font-size:.8rem;line-height:1.15;padding:5px 3px 6px;border-top-width:3px}
+  .brinquedo.novo::after{font-size:.62rem;padding:2px 6px;top:4px;right:4px;border-width:2px}
+  .cantinho summary{font-size:1.15rem}
+}
+</style>
 </head><body>
 <header class="topo">
 <a class="marca" href="index.html" aria-label="Pugs Aventuras, página inicial"><img src="imagens/marca-pugs-aventuras.png" alt=""><span class="marca-nome">Pugs <span class="av">Aven</span><span class="tu">turas</span></span></a>
@@ -32,25 +59,18 @@
 
 <div id="liberado">
 <h2 class="brincar-titulo">Hora de brincar! 🐾</h2>
-<div class="brincar">
-<a class="brinquedo" id="card-moldura" href="moldura-natal.html"><span class="figura" style="background-image:url('imagens/jogos/moldura-card.jpg')"></span><span class="icone">📸</span><span class="nome">Foto de Natal</span></a><script>if (Date.now() >= Date.parse("2027-01-07T03:00:00Z")) document.getElementById("card-moldura").hidden = true;</script>
-<a class="brinquedo" id="card-arvore" href="arvore.html"><span class="figura" style="background-image:url('imagens/jogos/arvore-card.jpg')"></span><span class="icone">🎄</span><span class="nome">A árvore de Natal</span></a><script>if (Date.now() >= Date.parse("2027-01-07T03:00:00Z")) document.getElementById("card-arvore").hidden = true;</script>
+<div class="brincar" id="grade-jogos">
+<a class="brinquedo" data-ate="2027-01-07T03:00:00Z" href="arvore.html"><span class="figura" style="background-image:url('imagens/jogos/arvore-card.jpg')"></span><span class="icone">🎄</span><span class="nome">A árvore de Natal</span></a>
+<a class="brinquedo" data-desde="2026-12-20T15:00:00Z" href="pescaria.html"><span class="figura" style="background-image:url('imagens/jogos/pesca-card.jpg')"></span><span class="icone">🎣</span><span class="nome">A pescaria do biso e da bisa</span></a>
+<a class="brinquedo" data-desde="2026-12-13T15:00:00Z" href="toporuma.html"><span class="figura" style="background-image:url('imagens/jogos/uno-card.jpg')"></span><span class="icone">🃏</span><span class="nome">Tô por uma! com o Papai</span></a>
+<a class="brinquedo" data-desde="2026-12-02T22:00:00Z" href="domino.html"><span class="figura" style="background-image:url('imagens/jogos/domino-card.jpg')"></span><span class="icone">👑</span><span class="nome">O dominó do vô Joaquim</span></a>
+<a class="brinquedo" data-desde="2026-11-28T14:00:00Z" href="sitio.html"><span class="figura" style="background-image:url('imagens/jogos/sitio-bichinhos-card.jpg')"></span><span class="icone">🐔</span><span class="nome">Sítio do biso e da bisa</span></a>
+<a class="brinquedo" data-desde="2026-11-18T22:00:00Z" href="frutas.html"><span class="figura" style="background-image:url('imagens/jogos/feira-lucy-card.jpg')"></span><span class="icone">🍑</span><span class="nome">Feirinha da vovó Lucy</span></a>
+<a class="brinquedo" data-desde="2026-11-11T22:00:00Z" href="caca-palavras.html"><span class="figura" style="background-image:url('imagens/jogos/caca-palavras.jpg')"></span><span class="icone">🔎</span><span class="nome">Caça-palavras</span></a>
 <a class="brinquedo" href="cuidar.html"><span class="figura" style="background-image:url('imagens/jogos/pet-joy-feliz.png');background-size:contain;background-repeat:no-repeat;background-position:center bottom;background-color:#fde9c8"></span><span class="icone">🐶</span><span class="nome">Cuidar das pugs</span></a>
-<a class="brinquedo so-joice" href="estoura-baloes.html" hidden><span class="figura" style="background-image:url('imagens/jogos/baloes-numeros.jpg')"></span><span class="icone">🎈</span><span class="nome">Estoura o balão</span></a>
 <a class="brinquedo" href="banho.html"><span class="figura" style="background-image:url('imagens/jogos/banho.jpg')"></span><span class="icone">🛁</span><span class="nome">Hora do banho</span></a>
+<a class="brinquedo so-joice" href="estoura-baloes.html" hidden><span class="figura" style="background-image:url('imagens/jogos/baloes-numeros.jpg')"></span><span class="icone">🎈</span><span class="nome">Estoura o balão</span></a>
 <a class="brinquedo so-joice" href="ligue-pontos.html" hidden><span class="figura" style="background-image:url('imagens/jogos/ligue-pontos.jpg')"></span><span class="icone">✏️</span><span class="nome">Ligue os pontos</span></a>
-<a class="brinquedo" id="card-caca" href="caca-palavras.html" hidden><span class="figura" style="background-image:url('imagens/jogos/caca-palavras.jpg')"></span><span class="icone">🔎</span><span class="nome">Caça-palavras</span></a>
-<script>/* caça-palavras: entra junto com o Ep. 6 (qua 11/11, 19h); antes só a Joice */ (typeof pugsSouAdmin === "function" ? pugsSouAdmin() : Promise.resolve(false)).catch(() => false).then((a) => { if (a || Date.now() >= Date.parse("2026-11-11T22:00:00Z")) document.getElementById("card-caca").hidden = false; });</script>
-<a class="brinquedo" id="card-frutas" href="frutas.html" hidden><span class="figura" style="background-image:url('imagens/jogos/feira-lucy-card.jpg')"></span><span class="icone">🍑</span><span class="nome">Feirinha da vovó Lucy</span></a>
-<a class="brinquedo" id="card-pesca" href="pescaria.html" hidden><span class="figura" style="background-image:url('imagens/jogos/pesca-card.jpg')"></span><span class="icone">🎣</span><span class="nome">A pescaria do biso e da bisa</span></a>
-<a class="brinquedo" id="card-sitio" href="sitio.html" hidden><span class="figura" style="background-image:url('imagens/jogos/sitio-bichinhos-card.jpg')"></span><span class="icone">🐔</span><span class="nome">Sítio do biso e da bisa</span></a>
-<script>/* sítio do biso e da bisa: sáb 28/11, 8h Texas, junto com a musiquinha dos bichinhos (Joice 27/11) */ if (Date.now() >= Date.parse("2026-11-28T14:00:00Z")) document.getElementById("card-sitio").hidden = false;</script>
-<a class="brinquedo" id="card-domino" href="domino.html" hidden><span class="figura" style="background-image:url('imagens/jogos/domino-card.jpg')"></span><span class="icone">👑</span><span class="nome">O dominó do vô Joaquim</span></a>
-<a class="brinquedo" id="card-uno" href="toporuma.html" hidden><span class="figura" style="background-image:url('imagens/jogos/uno-card.jpg')"></span><span class="icone">🃏</span><span class="nome">Tô por uma! com o Papai</span></a>
-<script>/* Tô por uma! com o Papai (antes "UNO"): dom 13/12, 9h Texas, semana do Ep. 10 (Joice 07/12) */ if (Date.now() >= Date.parse("2026-12-13T15:00:00Z")) document.getElementById("card-uno").hidden = false;</script>
-<script>/* dominó do vô Joaquim: qua 02/12, 16h Texas / 19h Brasília, junto com a estreia do Ep. 9 (Joice 30/11) */ if (Date.now() >= Date.parse("2026-12-02T22:00:00Z")) document.getElementById("card-domino").hidden = false;</script>
-<script>/* pescaria do biso e da bisa: dom 20/12, 9h Texas (Joice 07/12: o dia 13 ficou com o UNO) */ if (Date.now() >= Date.parse("2026-12-20T15:00:00Z")) document.getElementById("card-pesca").hidden = false;</script>
-<script>/* feirinha da vovó Lucy: entra junto com o Ep. 7 (qua 18/11, 19h); antes só a Joice */ (typeof pugsSouAdmin === "function" ? pugsSouAdmin() : Promise.resolve(false)).catch(() => false).then((a) => { if (a || Date.now() >= Date.parse("2026-11-18T22:00:00Z")) document.getElementById("card-frutas").hidden = false; });</script>
 <a class="brinquedo" href="labirinto.html"><span class="figura" style="background-image:url('imagens/jogos/labirinto.jpg')"></span><span class="icone">🧩</span><span class="nome">Labirinto</span></a>
 <a class="brinquedo" href="pintar.html"><span class="figura" style="background-image:url('imagens/pintar-dia-das-criancas.png')"></span><span class="icone">🎨</span><span class="nome">Pintar</span></a>
 <a class="brinquedo" href="quebra-cabeca.html"><span class="figura" style="background-image:url('imagens/capa-ep2.jpg')"></span><span class="icone">🧩</span><span class="nome">Quebra-cabeça</span></a>
@@ -60,38 +80,40 @@
 <a class="brinquedo" href="livrinho.html"><span class="figura" style="background-image:url('imagens/livrinho/ep1-pag01.jpg')"></span><span class="icone">📖</span><span class="nome">Livrinhos</span></a>
 <a class="brinquedo" href="album.html"><span class="figura" style="background-image:url('imagens/fig-ep2.jpg')"></span><span class="icone">📒</span><span class="nome">Álbum</span></a>
 </div>
+<h2 class="brincar-titulo">Molduras de foto 📸</h2>
+<p class="sub-secao">Coloque a foto do seu pequeno numa moldura da Joy e da Jane.</p>
+<div class="brincar" id="grade-molduras">
+<a class="brinquedo" data-ate="2027-01-07T03:00:00Z" href="moldura-natal.html"><span class="figura" style="background-image:url('imagens/jogos/moldura-card.jpg')"></span><span class="icone">📸</span><span class="nome">Foto de Natal</span></a>
+</div>
+<details class="cantinho" id="cantinho-datas"><summary>🎉 Datas especiais <small>(jogos de Natal e de outras festas)</small></summary>
+<div class="brincar" id="grade-datas"></div>
+</details>
+<script>/* Organização do Clube (Joice 17/12):
+   - data-desde: o jogo só aparece a partir da data (antes, só a Joice). Até 7 dias depois, ganha o selo NOVO.
+   - data-ate: jogo/moldura de época. Passada a data, vai para o cantinho "Datas especiais" (não some). */
+(function () {
+  const agora = Date.now();
+  (typeof pugsSouAdmin === "function" ? pugsSouAdmin() : Promise.resolve(false)).catch(() => false).then((admin) => {
+    document.querySelectorAll("[data-desde]").forEach((a) => {
+      const d = Date.parse(a.dataset.desde);
+      if (agora < d) { if (admin) { a.hidden = false; a.classList.add("so-joice-futuro"); } else a.hidden = true; return; }
+      if (agora - d < 7 * 864e5) a.classList.add("novo");
+    });
+  });
+  document.querySelectorAll("[data-desde]").forEach((a) => { if (agora < Date.parse(a.dataset.desde)) a.hidden = true; });
+  const datas = document.getElementById("grade-datas");
+  document.querySelectorAll("[data-ate]").forEach((a) => { if (agora >= Date.parse(a.dataset.ate)) datas.appendChild(a); });
+  if (!datas.children.length) document.getElementById("cantinho-datas").hidden = true;
+})();</script>
 <h2 class="brincar-titulo" style="margin-top:30px">Para os pais 📚</h2>
 <div class="grade" style="margin-top:12px">
 <article class="cartao">
 <h2>🖍️ Para colorir</h2>
 <p>Um desenho de cada episódio, em folha A4 para imprimir e pintar.</p>
-<p><a class="botao rosa" href="arquivos/colorir-ep1-A4.pdf" download>Ep. 1 · O lambeijo</a></p>
-<p><a class="botao rosa" href="arquivos/colorir-ep2-A4.pdf" download>Ep. 2 · Dormindo com o RanRan</a></p>
-<p><a class="botao rosa" href="arquivos/colorir-ep3-A4.pdf" download>Ep. 3 · Olha eu de roupinha!</a></p>
-<p><a class="botao" href="arquivos/colorir-dia-das-criancas-A4.pdf" download>Dia das Crianças</a></p>
-<p class="so-acao" hidden><a class="botao" href="arquivos/colorir-acao-de-gracas-A4.pdf" download>🍂 Dia de Ação de Graças</a></p>
-<script>if (Date.now() >= Date.parse("2026-11-26T12:00:00Z")) document.querySelectorAll(".so-acao").forEach((e) => e.hidden = false);</script>
-<div class="so-ep8" hidden>
-<p><a class="botao rosa" href="arquivos/colorir-ep8-priminhos-A4.pdf" download>Ep. 8 · A Joy com os priminhos</a></p>
-<p><a class="botao rosa" href="arquivos/colorir-ep8-escorregador-A4.pdf" download>Ep. 8 · No escorregador com o Vitor</a></p>
-<p><a class="botao" href="arquivos/colorir-bichinhos-do-sitio-A4.pdf" download>🐔 Os bichinhos do sítio</a></p>
-</div>
-<div class="so-ep10" hidden>
-<p><a class="botao rosa" href="arquivos/colorir-ep10-0-a-joy-vai-ao-casamento-A4.pdf" download>Ep. 10 · A Joy vai ao casamento!</a></p>
-<p><a class="botao rosa" href="arquivos/colorir-ep10-1-homens-de-preto-A4.pdf" download>Ep. 10 · Os Homens de Preto</a></p>
-<p><a class="botao rosa" href="arquivos/colorir-ep10-2-joy-na-cabeca-da-vovo-lucy-A4.pdf" download>Ep. 10 · Na cabeça da vovó Lucy</a></p>
-<p><a class="botao rosa" href="arquivos/colorir-ep10-3-joy-dorme-com-o-vitor-A4.pdf" download>Ep. 10 · A Joy dorme com o Vitor</a></p>
-<p><a class="botao rosa" href="arquivos/colorir-ep10-4-chegada-mamae-papai-e-joy-A4.pdf" download>Ep. 10 · Chegando no casamento</a></p>
-</div>
-<script>/* Ep. 10: desenhos para imprimir aparecem na estreia, qua 09/12 19h Brasília */ if (Date.now() >= Date.parse("2026-12-09T22:00:00Z")) document.querySelectorAll(".so-ep10").forEach((e) => e.hidden = false);</script>
-<div class="so-ep9" hidden>
-<p><a class="botao rosa" href="arquivos/colorir-ep9-miquinho-e-a-banana-A4.pdf" download>Ep. 9 · O miquinho e a banana</a></p>
-<p><a class="botao rosa" href="arquivos/colorir-ep9-vestidinho-A4.pdf" download>Ep. 9 · O vestidinho preto</a></p>
-<p><a class="botao rosa" href="arquivos/colorir-ep9-pet-shop-joy-emburrada-A4.pdf" download>Ep. 9 · No pet shop</a></p>
-<p><a class="botao rosa" href="arquivos/colorir-ep9-salao-super-poderosas-A4.pdf" download>Ep. 9 · No salão com a vovó Lucy</a></p>
-</div>
-<script>/* Ep. 9: desenhos para imprimir aparecem na estreia, qua 02/12 19h Brasília */ if (Date.now() >= Date.parse("2026-12-02T22:00:00Z")) document.querySelectorAll(".so-ep9").forEach((e) => e.hidden = false);</script>
-<script>/* Ep. 8 (Joice 24/11): desenhos para imprimir aparecem na estreia, qua 25/11 19h Brasília */ if (Date.now() >= Date.parse("2026-11-25T22:00:00Z")) document.querySelectorAll(".so-ep8").forEach((e) => e.hidden = false);</script>
+<label class="escolhe-desenho"><span>Escolha o desenho:</span>
+<select id="colorir-sel"><optgroup label="Episódios"><option value="arquivos/colorir-ep10-0-a-joy-vai-ao-casamento-A4.pdf">Ep. 10 · A Joy vai ao casamento!</option><option value="arquivos/colorir-ep10-1-homens-de-preto-A4.pdf">Ep. 10 · Os Homens de Preto</option><option value="arquivos/colorir-ep10-2-joy-na-cabeca-da-vovo-lucy-A4.pdf">Ep. 10 · Na cabeça da vovó Lucy</option><option value="arquivos/colorir-ep10-3-joy-dorme-com-o-vitor-A4.pdf">Ep. 10 · A Joy dorme com o Vitor</option><option value="arquivos/colorir-ep10-4-chegada-mamae-papai-e-joy-A4.pdf">Ep. 10 · Chegando no casamento</option><option value="arquivos/colorir-ep9-miquinho-e-a-banana-A4.pdf">Ep. 9 · O miquinho e a banana</option><option value="arquivos/colorir-ep9-vestidinho-A4.pdf">Ep. 9 · O vestidinho preto</option><option value="arquivos/colorir-ep9-pet-shop-joy-emburrada-A4.pdf">Ep. 9 · No pet shop</option><option value="arquivos/colorir-ep9-salao-super-poderosas-A4.pdf">Ep. 9 · No salão com a vovó Lucy</option><option value="arquivos/colorir-ep8-priminhos-A4.pdf">Ep. 8 · A Joy com os priminhos</option><option value="arquivos/colorir-ep8-escorregador-A4.pdf">Ep. 8 · No escorregador com o Vitor</option><option value="arquivos/colorir-ep3-A4.pdf">Ep. 3 · Olha eu de roupinha!</option><option value="arquivos/colorir-ep2-A4.pdf">Ep. 2 · Dormindo com o RanRan</option><option value="arquivos/colorir-ep1-A4.pdf">Ep. 1 · O lambeijo</option></optgroup><optgroup label="Bichinhos e datas especiais"><option value="arquivos/colorir-bichinhos-do-sitio-A4.pdf">Os bichinhos do sítio</option><option value="arquivos/colorir-acao-de-gracas-A4.pdf">Dia de Ação de Graças</option><option value="arquivos/colorir-dia-das-criancas-A4.pdf">Dia das Crianças</option></optgroup></select></label>
+<p><a class="botao rosa" id="colorir-baixar" href="arquivos/colorir-ep10-0-a-joy-vai-ao-casamento-A4.pdf" download>Baixar o desenho</a></p>
+<script>(function () { const s = document.getElementById("colorir-sel"), b = document.getElementById("colorir-baixar"); s.onchange = () => { b.href = s.value; }; b.href = s.value; })();</script>
 </article>
 <article class="cartao">
 <h2>📖 Livrinhos</h2>
