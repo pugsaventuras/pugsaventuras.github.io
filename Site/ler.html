@@ -50,6 +50,7 @@
     <h2 class="centro" style="margin-top:0">Vamos ver se você lembra? 💭</h2>
     <p class="centro" id="pq-num" style="opacity:.75;margin:0"></p>
     <p class="pq-texto" id="pq-texto"></p>
+    <p class="centro" style="margin:0 0 10px"><button type="button" class="botao pequeno" id="pq-ouvir">🔊 Ouvir a pergunta</button></p>
     <div class="pq-opcoes" id="pq-opcoes"></div>
     <div id="pq-fim" hidden>
       <p class="pq-texto">💬 <b>Converse com a mamãe:</b><br>Na sua casa, todo mundo ajuda a arrumar? Conta pra mamãe como você ajuda! 🧹</p>
@@ -233,17 +234,35 @@ const PERGUNTAS = [
   { q: "O que o papai trocou na casinha de madeira?", o: [["🚪 A porta", 0], ["🛋️ O sofá", 0], ["💡 As lâmpadas", 1]] },
   { q: "O que a Joy não gostava no pet shop?", o: [["✂️ Cortar a unha", 1], ["🎀 Ganhar lacinho", 0], ["🍌 Comer banana", 0]] },
 ];
+// A mamãe lê as perguntinhas em voz alta (Joice 17/12: "se ela não souber ler não vai conseguir").
+// Usa a gravação da mamãe (sons/livrinho/pq-ep9-N.mp3); enquanto não existir, a voz do aparelho lê.
+const PQ_FALA = [
+  "Quem deu o Mu para a Joy? Foi o papai, o vô Joaquim, ou a vovó Lucy?",
+  "Por que o sítio ganhou o nome de Sítio dos Macacos? Porque tinha muitas vaquinhas, muitos macaquinhos, ou muitos peixinhos?",
+  "O que o papai trocou na casinha de madeira? A porta, o sofá, ou as lâmpadas?",
+  "O que a Joy não gostava no pet shop? Cortar a unha, ganhar lacinho, ou comer banana?",
+];
+const PQ_EXTRA = { certo: "Isso mesmo! Muito bem!", quase: "Quase! Tenta de novo!", fim: "Converse com a mamãe: na sua casa, todo mundo ajuda a arrumar? Conta pra mamãe como você ajuda!" };
+let pqAudio = null;
+function pqFalar(nome, texto) {
+  try { if (pqAudio) pqAudio.pause(); speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+  const robo = () => { try { const u = new SpeechSynthesisUtterance(texto); u.lang = "pt-BR"; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {} };
+  pqAudio = new Audio("sons/livrinho/pq-ep9-" + nome + ".mp3");
+  pqAudio.onerror = robo; pqAudio.play().catch(robo);
+}
 let pq = 0;
 function mostrarPerguntas() { $("leitura").hidden = true; $("perguntas").hidden = false; $("pq-fim").hidden = true; pq = 0; pergunta(); }
 function pergunta() {
-  if (pq >= PERGUNTAS.length) { $("pq-texto").hidden = true; $("pq-opcoes").innerHTML = ""; $("pq-num").textContent = ""; $("pq-fim").hidden = false; PugsSom.festa(); return; }
+  if (pq >= PERGUNTAS.length) { $("pq-texto").hidden = true; $("pq-opcoes").innerHTML = ""; $("pq-num").textContent = ""; $("pq-fim").hidden = false; PugsSom.festa(); $("pq-ouvir").hidden = true; setTimeout(() => pqFalar("fim", PQ_EXTRA.fim), 1200); return; }
   const P_ = PERGUNTAS[pq]; $("pq-texto").hidden = false; $("pq-num").textContent = `Pergunta ${pq + 1} de ${PERGUNTAS.length}`; $("pq-texto").textContent = P_.q;
   $("pq-opcoes").innerHTML = P_.o.map(([t, c]) => `<button type="button" class="botao" data-c="${c}">${t}</button>`).join("");
+  $("pq-ouvir").hidden = false; setTimeout(() => pqFalar(pq + 1, PQ_FALA[pq]), 500);
 }
+$("pq-ouvir").onclick = () => pqFalar(pq + 1, PQ_FALA[pq]);
 $("pq-opcoes").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.c === "1") { b.classList.add("certo"); PugsSom.acerto(); pq++; setTimeout(pergunta, 1200); }
-  else { b.classList.remove("errado"); void b.offsetWidth; b.classList.add("errado"); }
+  if (b.dataset.c === "1") { b.classList.add("certo"); PugsSom.acerto(); pqFalar("certo", PQ_EXTRA.certo); pq++; setTimeout(pergunta, 2000); }
+  else { b.classList.remove("errado"); void b.offsetWidth; b.classList.add("errado"); pqFalar("quase", PQ_EXTRA.quase); }
 });
 $("ler-de-novo").onclick = () => { $("perguntas").hidden = true; $("modos").hidden = false; };
 $("trocar").onclick = () => { parar(); $("leitura").hidden = true; $("modos").hidden = false; };
