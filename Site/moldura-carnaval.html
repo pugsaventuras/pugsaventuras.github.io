@@ -115,7 +115,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       const mx = Math.abs(w - BW) / 2, my = Math.abs(h - BH) / 2;
       ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy));
       g.drawImage(foto, BX + (BW - w) / 2 + ox, BY + (BH - h) / 2 + oy, w, h);
-    } else { g.fillStyle = "#eef6fc"; g.fillRect(BX, BY, BW, BH); texto("📷", W / 2, BY + BH / 2 - 70, 150, "#9fc3df"); texto("Toque para pôr a sua foto", W / 2, BY + BH / 2 + 80, 50, "#7aa7c9"); }
+    } else { g.save(); g.setLineDash([26, 18]); g.lineWidth = 6; g.strokeStyle = "#cfcfcf"; g.strokeRect(BX + 40, BY + 40, BW - 80, BH - 80); g.restore(); texto("Toque aqui para pôr a sua foto", W / 2, BY + BH / 2, 46, "#b5b5b5"); }
     if (fundo.complete && fundo.naturalWidth) g.drawImage(fundo, 0, 0, W, H);
     const nome = $("nome").value.trim(), lh = nome ? 136 : 92, ly = BY + 26;
     g.fillStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.roundRect(W / 2 - 300, ly, 600, lh, 32); g.fill();
