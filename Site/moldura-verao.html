@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#d7f0fc">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head><body>
 <header class="topo">
@@ -74,8 +74,10 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
 (() => {
   const $ = (id) => document.getElementById(id);
   const tela = $("tela"), g = tela.getContext("2d");
-  const W = 1080, H = 1920, PX = 470, PY = 560, PW = 680, PH = 800, FOTO = 600, GIRO = -3 * Math.PI / 180;
-  const fundo = new Image(); fundo.src = "imagens/moldura-verao-fundo.jpg";
+  // polaroide de verdade (Joice 20/12: "mais legal... fosse polaroide"): foto grande, borda branca larga embaixo, fitinhas e legenda escrita à mão
+  const W = 1080, H = 1920, FOTO = 760, PW = FOTO + 80, PH = FOTO + 250, PX = 540, PY = 150 + PH / 2, GIRO = -2.5 * Math.PI / 180;
+  const fundo = new Image(); if (document.fonts) document.fonts.load("700 80px Caveat").then(() => desenhar()).catch(() => {});
+  fundo.src = "imagens/moldura-verao-fundo.jpg";
   let foto = null, zoom = 1, ox = 0, oy = 0;
 
   function cobrir() {
@@ -103,6 +105,8 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     if (contorno) { g.lineJoin = "round"; g.lineWidth = tam / 6; g.strokeStyle = contorno; g.strokeText(t, x, y); }
     g.fillStyle = cor; g.fillText(t, x, y);
   }
+  function mao(t, x, y, tam, cor) { g.font = `700 ${tam}px Caveat, Fredoka, cursive`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = cor; g.fillText(t, x, y); }
+  function fita(x, y, ang, cor) { g.save(); g.translate(x, y); g.rotate(ang * Math.PI / 180); g.fillStyle = cor; g.shadowColor = "rgba(0,0,0,.12)"; g.shadowBlur = 6; g.fillRect(-85, -26, 170, 52); g.shadowBlur = 0; g.fillStyle = "rgba(255,255,255,.25)"; for (let i = -80; i < 85; i += 22) g.fillRect(i, -26, 8, 52); g.restore(); }
   function desenhar() {
     g.clearRect(0, 0, W, H);
     if (fundo.complete && fundo.naturalWidth) g.drawImage(fundo, 0, 0, W, H); else { g.fillStyle = "#d7f0fc"; g.fillRect(0, 0, W, H); }
@@ -110,22 +114,23 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     // a "polaroide" com a foto
     g.save(); g.translate(PX, PY); g.rotate(GIRO);
     g.shadowColor = "rgba(40,60,90,.35)"; g.shadowBlur = 30; g.shadowOffsetY = 12;
-    g.fillStyle = "#fff"; g.beginPath(); g.roundRect(-PW / 2, -PH / 2, PW, PH, 18); g.fill();
+    g.fillStyle = "#fffdf8"; g.beginPath(); g.roundRect(-PW / 2, -PH / 2, PW, PH, 6); g.fill();
     g.shadowColor = "transparent";
     const fx = -FOTO / 2, fy = -PH / 2 + 40;
     g.save(); g.beginPath(); g.roundRect(fx, fy, FOTO, FOTO, 10); g.clip();
     const c = cobrir();
     if (c) g.drawImage(foto, fx + (FOTO - c.w) / 2 + ox, fy + (FOTO - c.h) / 2 + oy, c.w, c.h);
-    else { g.fillStyle = "#eef6fc"; g.fillRect(fx, fy, FOTO, FOTO); texto("📷", 0, fy + 250, 120, "#9fc3df"); texto("Sua foto aqui", 0, fy + 380, 52, "#7aa7c9"); }
+    else { g.fillStyle = "#eef6fc"; g.fillRect(fx, fy, FOTO, FOTO); texto("📷", 0, fy + FOTO / 2 - 50, 140, "#9fc3df"); texto("Toque para pôr a sua foto", 0, fy + FOTO / 2 + 90, 52, "#7aa7c9"); }
     g.restore();
     g.strokeStyle = "#5a3a22"; g.lineWidth = 4; g.beginPath(); g.roundRect(fx, fy, FOTO, FOTO, 10); g.stroke();
     const nome = $("nome").value.trim();
-    const baseY = fy + FOTO + (nome ? 62 : 82);
-    texto("Férias de verão! ☀️", 0, baseY, 66, "#e07a00");
-    if (nome) texto(nome, 0, baseY + 64, 44, "#5a3a22");
+    const baseY = fy + FOTO + (nome ? 78 : 112);
+    mao("Férias de verão! ☀️", 0, baseY, 92, "#e07a00");
+    if (nome) mao(nome, 0, baseY + 82, 66, "#5a3a22");
+    // fitinhas segurando a polaroide
+    fita(-PW / 2 + 40, -PH / 2 + 6, -38, "rgba(255,210,63,.78)"); fita(PW / 2 - 40, -PH / 2 + 6, 38, "rgba(255,122,200,.72)");
     g.restore();
     // laço vermelho no canto da polaroide
-    texto("🏖️", PX + PW / 2 - 40, PY - PH / 2 + 10, 90, "#e07a00");
     // rodapé
     g.fillStyle = "rgba(255,255,255,.88)"; g.beginPath(); g.roundRect(W / 2 - 300, H - 92, 600, 66, 33); g.fill();
     texto("🐾 Pugs Aventuras • pugsaventuras.com", W / 2, H - 58, 34, "#5a3a22");
