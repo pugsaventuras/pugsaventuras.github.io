@@ -9,6 +9,11 @@
         musica: "natal", contagem: true },  // música de Natal no site desde 03/12 (a Joice pediu: "a musiquinha não tá de Natal")
       // Ano Novo (Joice, 17/12): de 26/12 até o Dia de Reis. Jogo dos fogos + moldura "Feliz 2027!".
       { nome: "anonovo", de: "2026-12-26T03:00:00Z", ate: "2027-01-07T03:00:00Z", banner: "imagens/banner-anonovo.jpg", alt: "Feliz Ano Novo! A Joy e a Jane de chapeuzinho de festa, com fogos no céu.", contagem: true },
+      // Férias de Verão (07/01 até o Carnaval) e Carnaval 2027 (terça 09/02).
+      { nome: "verao", de: "2027-01-07T03:00:00Z", ate: "2027-02-06T03:00:00Z", banner: "imagens/banner-verao.jpg", alt: "Férias de verão! A Joy e a Jane de óculos de sol na praia.",
+        faixa: '☀️ Férias de verão com a Joy e a Jane! 🏖️<br><a href="moldura-verao.html">📸 Foto de Férias</a>' },
+      { nome: "carnaval", de: "2027-02-06T03:00:00Z", ate: "2027-02-11T03:00:00Z", banner: "imagens/banner-carnaval.jpg", alt: "É Carnaval! A Joy de máscara e plumas e a Jane de coroa de flores.",
+        faixa: '🎊 É Carnaval com a Joy e a Jane! 🎭<br><a href="moldura-carnaval.html">📸 Foto de Carnaval</a>' },
     ];
     const q = new URLSearchParams(location.search).get("tema"), t = Date.now();
     const tema = q ? (q === "normal" ? "" : q) : ((TEMAS.find((x) => t >= Date.parse(x.de) && t < Date.parse(x.ate)) || {}).nome || "");
@@ -17,8 +22,8 @@
     const info = TEMAS.find((x) => x.nome === tema);
     if (info && info.musica && (q || !info.musicaDesde || t >= Date.parse(info.musicaDesde))) window.PUGS_MUSICA_TEMA = info.musica;
     // flocos de neve caindo (só no Natal)
-    // confete caindo no Ano Novo
-    if (tema === "anonovo") document.addEventListener("DOMContentLoaded", () => {
+    // confete caindo no Ano Novo e no Carnaval
+    if (tema === "anonovo" || tema === "carnaval") document.addEventListener("DOMContentLoaded", () => {
       if (/admin|entrar/.test(location.pathname)) return;
       const n = document.createElement("div"); n.className = "neve-natal confete-anonovo"; n.setAttribute("aria-hidden", "true");
       const cs = ["#ffd23f", "#ff7ac8", "#4da6ff", "#4ddc6b", "#ff9a3c", "#b07cff"];
@@ -35,6 +40,7 @@
       const im = document.querySelector('.banner img[src*="banner-pugs-aventuras"]');
       if (im) { im.src = info.banner; if (info.alt) im.alt = info.alt; }
       // contagem para o Natal, embaixo do banner da página inicial
+      if (im && info.faixa) { const d = document.createElement("div"); d.className = "contagem-natal faixa-tema"; d.innerHTML = info.faixa; im.closest(".banner").insertAdjacentElement("afterend", d); }
       if (im && info.contagem) {
         const agora = new Date(t), ano = agora.getMonth() === 0 ? agora.getFullYear() - 1 : agora.getFullYear();
         const hoje = Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate()), natal = Date.UTC(ano, 11, 25);
