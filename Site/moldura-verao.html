@@ -44,7 +44,7 @@
     <label class="md-foto">📷 Escolher a foto<input type="file" id="arquivo" accept="image/*"></label>
     <p class="md-seguro">🔒 A foto <b>não sai do seu aparelho</b>: a moldura é feita aqui mesmo, e nada é enviado para a internet.</p>
     <div><label for="nome">Nome na moldura (se quiser)</label><input type="text" id="nome" maxlength="28" placeholder="Ex.: Família Silva"></div>
-    <div><label for="zoom">Aproximar a foto 🔍</label><input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></div>
+    <div><label for="zoom">Aproximar a foto 🔍 (se quiser)</label><input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></div>
     <p class="md-seguro" style="background:#fff8e6">👆 Arraste a foto com o dedo para arrumar o lugar.</p>
     <div class="md-botoes">
       <button type="button" class="botao rosa" id="baixar" disabled>⬇️ Baixar a foto</button>
@@ -75,7 +75,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   const $ = (id) => document.getElementById(id);
   const tela = $("tela"), g = tela.getContext("2d");
   // polaroide de verdade (Joice 20/12: "mais legal... fosse polaroide"): foto grande, borda branca larga embaixo, fitinhas e legenda escrita à mão
-  const W = 1080, H = 1920, FOTO = 760, PW = FOTO + 80, PH = FOTO + 250, PX = 540, PY = 150 + PH / 2, GIRO = -2.5 * Math.PI / 180;
+  const W = 1080, H = 1920, FOTO = 760, PW = FOTO + 80, PH = FOTO + 250, PX = 540, PY = 150 + PH / 2, GIRO = 0;
   const fundo = new Image(); if (document.fonts) document.fonts.load("700 80px Caveat").then(() => desenhar()).catch(() => {});
   fundo.src = "imagens/moldura-verao-fundo.jpg";
   let foto = null, zoom = 1, ox = 0, oy = 0;
@@ -111,25 +111,25 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     g.clearRect(0, 0, W, H);
     if (fundo.complete && fundo.naturalWidth) g.drawImage(fundo, 0, 0, W, H); else { g.fillStyle = "#d7f0fc"; g.fillRect(0, 0, W, H); }
     // (sem luzinhas no verão)
-    // a "polaroide" com a foto
-    g.save(); g.translate(PX, PY); g.rotate(GIRO);
-    g.shadowColor = "rgba(40,60,90,.35)"; g.shadowBlur = 30; g.shadowOffsetY = 12;
-    g.fillStyle = "#fffdf8"; g.beginPath(); g.roundRect(-PW / 2, -PH / 2, PW, PH, 6); g.fill();
-    g.shadowColor = "transparent";
-    const fx = -FOTO / 2, fy = -PH / 2 + 40;
-    g.save(); g.beginPath(); g.roundRect(fx, fy, FOTO, FOTO, 10); g.clip();
-    const c = cobrir();
-    if (c) g.drawImage(foto, fx + (FOTO - c.w) / 2 + ox, fy + (FOTO - c.h) / 2 + oy, c.w, c.h);
-    else { g.fillStyle = "#eef6fc"; g.fillRect(fx, fy, FOTO, FOTO); texto("📷", 0, fy + FOTO / 2 - 50, 140, "#9fc3df"); texto("Toque para pôr a sua foto", 0, fy + FOTO / 2 + 90, 52, "#7aa7c9"); }
+    // a foto INTEIRA, sem cortar (Joice 20/12: "não quero a polaroide, tá cortando as imagens")
+    const MAXW = 620, MAXH = 620, TOPO = 190, B = 12;
+    let fw = 560, fh = 560;
+    if (foto) { const s0 = Math.min(MAXW / foto.width, MAXH / foto.height); fw = foto.width * s0; fh = foto.height * s0; }
+    const fx = (W - fw) / 2, fy = TOPO + (MAXH - fh) / 2;
+    g.save(); g.shadowColor = "rgba(40,60,90,.35)"; g.shadowBlur = 30; g.shadowOffsetY = 12;
+    g.fillStyle = "#fff"; g.beginPath(); g.roundRect(fx - B, fy - B, fw + 2 * B, fh + 2 * B, 22); g.fill(); g.restore();
+    g.save(); g.beginPath(); g.roundRect(fx, fy, fw, fh, 12); g.clip();
+    if (foto) {
+      const w = fw * zoom, h = fh * zoom, mx = (w - fw) / 2, my = (h - fh) / 2;
+      ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy));
+      g.drawImage(foto, fx - mx + ox, fy - my + oy, w, h);
+    } else { g.fillStyle = "#eef6fc"; g.fillRect(fx, fy, fw, fh); texto("📷", W / 2, fy + fh / 2 - 40, 110, "#9fc3df"); texto("Toque para pôr a sua foto", W / 2, fy + fh / 2 + 70, 40, "#7aa7c9"); }
     g.restore();
-    g.strokeStyle = "#5a3a22"; g.lineWidth = 4; g.beginPath(); g.roundRect(fx, fy, FOTO, FOTO, 10); g.stroke();
     const nome = $("nome").value.trim();
-    const baseY = fy + FOTO + (nome ? 78 : 112);
-    mao("Férias de verão! ☀️", 0, baseY, 92, "#e07a00");
-    if (nome) mao(nome, 0, baseY + 82, 66, "#5a3a22");
-    // fitinhas segurando a polaroide
-    fita(-PW / 2 + 40, -PH / 2 + 6, -38, "rgba(255,210,63,.78)"); fita(PW / 2 - 40, -PH / 2 + 6, 38, "rgba(255,122,200,.72)");
-    g.restore();
+    const ly = fy + fh + B + 22, lh = nome ? 140 : 96;
+    g.fillStyle = "rgba(255,255,255,.92)"; g.beginPath(); g.roundRect(W / 2 - 300, ly, 600, lh, 34); g.fill();
+    mao("Férias de verão! ☀️", W / 2, ly + 50, 70, "#e07a00");
+    if (nome) mao(nome, W / 2, ly + 108, 50, "#5a3a22");
     // laço vermelho no canto da polaroide
     // rodapé
     g.fillStyle = "rgba(255,255,255,.88)"; g.beginPath(); g.roundRect(W / 2 - 300, H - 92, 600, 66, 33); g.fill();
