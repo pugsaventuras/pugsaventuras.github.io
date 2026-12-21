@@ -23,7 +23,7 @@
 <style>
 .md-caixa{max-width:900px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:18px;align-items:start}
 @media (max-width:760px){.md-caixa{grid-template-columns:1fr}}
-.md-tela{position:relative;max-width:min(100%,calc((100dvh - 180px) * .5625));margin:0 auto;border:4px solid var(--marrom);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--marrom);touch-action:none;background:#d7f0fc}
+.md-tela{position:relative;max-width:min(100%,calc((100dvh - 180px) * .8));margin:0 auto;border:4px solid var(--marrom);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--marrom);touch-action:none;background:#d7f0fc}
 .md-tela canvas{display:block;width:100%;height:auto;cursor:grab}
 .md-lado{display:flex;flex-direction:column;gap:12px}
 .md-lado label{font:700 1.05rem Fredoka,Arial,sans-serif;color:var(--marrom)}
@@ -39,12 +39,12 @@
 <div class="jogo-topo"><a class="botao" href="index.html">← Início</a><h1 class="jogo-titulo">Foto de Ano Novo com a Joy e a Jane 📸🎆</h1></div>
 <p class="jogo-dica">Escolha uma foto da família e ela entra na moldura de Ano Novo da Joy e da Jane. Depois é só baixar e mandar para quem você ama!</p>
 <div class="md-caixa">
-  <div class="md-tela"><canvas id="tela" width="1080" height="1920" aria-label="Sua foto na moldura de Ano Novo"></canvas></div>
+  <div class="md-tela"><canvas id="tela" width="1080" height="1350" aria-label="Sua foto na moldura de Ano Novo"></canvas></div>
   <div class="md-lado">
     <label class="md-foto">📷 Escolher a foto<input type="file" id="arquivo" accept="image/*"></label>
     <p class="md-seguro">🔒 A foto <b>não sai do seu aparelho</b>: a moldura é feita aqui mesmo, e nada é enviado para a internet.</p>
     <div><label for="nome">Nome na moldura (se quiser)</label><input type="text" id="nome" maxlength="28" placeholder="Ex.: Família Silva"></div>
-    <div><label for="zoom">Aproximar a foto 🔍 (se quiser)</label><input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></div>
+    <div><label for="zoom">Aumentar ou diminuir a foto 🔍</label><input type="range" id="zoom" min="0.5" max="3" step="0.01" value="1"></div>
     <p class="md-seguro" style="background:#fff8e6">👆 Arraste a foto com o dedo para arrumar o lugar.</p>
     <div class="md-botoes">
       <button type="button" class="botao rosa" id="baixar" disabled>⬇️ Baixar a foto</button>
@@ -75,9 +75,10 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   const $ = (id) => document.getElementById(id);
   const tela = $("tela"), g = tela.getContext("2d");
   // polaroide de verdade (Joice 20/12: "mais legal... fosse polaroide"): foto grande, borda branca larga embaixo, fitinhas e legenda escrita à mão
-  const W = 1080, H = 1920, FOTO = 760, PW = FOTO + 80, PH = FOTO + 250, PX = 540, PY = 150 + PH / 2, GIRO = 0;
+  // moldura de BORDA (Joice 20/12: "não queria quadradinho... a foto fica junto"): a foto ocupa o meio todo e a borda desenhada fica por cima
+  const W = 1080, H = 1350, BX = 110, BY = 110, BW = 860, BH = 1130, GIRO = 0;
   const fundo = new Image(); if (document.fonts) document.fonts.load("700 80px Caveat").then(() => desenhar()).catch(() => {});
-  fundo.src = "imagens/moldura-anonovo-fundo.jpg";
+  fundo.src = "imagens/moldura-anonovo-borda.webp";
   let foto = null, zoom = 1, ox = 0, oy = 0;
 
   function cobrir() {
@@ -108,32 +109,18 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   function mao(t, x, y, tam, cor) { g.font = `700 ${tam}px Caveat, Fredoka, cursive`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = cor; g.fillText(t, x, y); }
   function fita(x, y, ang, cor) { g.save(); g.translate(x, y); g.rotate(ang * Math.PI / 180); g.fillStyle = cor; g.shadowColor = "rgba(0,0,0,.12)"; g.shadowBlur = 6; g.fillRect(-85, -26, 170, 52); g.shadowBlur = 0; g.fillStyle = "rgba(255,255,255,.25)"; for (let i = -80; i < 85; i += 22) g.fillRect(i, -26, 8, 52); g.restore(); }
   function desenhar() {
-    g.clearRect(0, 0, W, H);
-    if (fundo.complete && fundo.naturalWidth) g.drawImage(fundo, 0, 0, W, H); else { g.fillStyle = "#d7f0fc"; g.fillRect(0, 0, W, H); }
-    luzinhas();
-    // a foto INTEIRA, sem cortar (Joice 20/12: "não quero a polaroide, tá cortando as imagens")
-    const MAXW = 620, MAXH = 620, TOPO = 190, B = 12;
-    let fw = 560, fh = 560;
-    if (foto) { const s0 = Math.min(MAXW / foto.width, MAXH / foto.height); fw = foto.width * s0; fh = foto.height * s0; }
-    const fx = (W - fw) / 2, fy = TOPO + (MAXH - fh) / 2;
-    g.save(); g.shadowColor = "rgba(40,60,90,.35)"; g.shadowBlur = 30; g.shadowOffsetY = 12;
-    g.fillStyle = "#fff"; g.beginPath(); g.roundRect(fx - B, fy - B, fw + 2 * B, fh + 2 * B, 22); g.fill(); g.restore();
-    g.save(); g.beginPath(); g.roundRect(fx, fy, fw, fh, 12); g.clip();
+    g.clearRect(0, 0, W, H); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
     if (foto) {
-      const w = fw * zoom, h = fh * zoom, mx = (w - fw) / 2, my = (h - fh) / 2;
+      const s0 = Math.max(BW / foto.width, BH / foto.height) * zoom, w = foto.width * s0, h = foto.height * s0;
+      const mx = Math.abs(w - BW) / 2, my = Math.abs(h - BH) / 2;
       ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy));
-      g.drawImage(foto, fx - mx + ox, fy - my + oy, w, h);
-    } else { g.fillStyle = "#eef6fc"; g.fillRect(fx, fy, fw, fh); texto("📷", W / 2, fy + fh / 2 - 40, 110, "#9fc3df"); texto("Toque para pôr a sua foto", W / 2, fy + fh / 2 + 70, 40, "#7aa7c9"); }
-    g.restore();
-    const nome = $("nome").value.trim();
-    const ly = fy + fh + B + 22, lh = nome ? 140 : 96;
-    g.fillStyle = "rgba(255,255,255,.92)"; g.beginPath(); g.roundRect(W / 2 - 300, ly, 600, lh, 34); g.fill();
-    mao("Feliz 2027! 🎉", W / 2, ly + 50, 70, "#1f4fa8");
-    if (nome) mao(nome, W / 2, ly + 108, 50, "#5a3a22");
-    // laço vermelho no canto da polaroide
-    // rodapé
-    g.fillStyle = "rgba(255,255,255,.88)"; g.beginPath(); g.roundRect(W / 2 - 300, H - 92, 600, 66, 33); g.fill();
-    texto("🐾 Pugs Aventuras • pugsaventuras.com", W / 2, H - 58, 34, "#5a3a22");
+      g.drawImage(foto, BX + (BW - w) / 2 + ox, BY + (BH - h) / 2 + oy, w, h);
+    } else { g.fillStyle = "#eef6fc"; g.fillRect(BX, BY, BW, BH); texto("📷", W / 2, BY + BH / 2 - 70, 150, "#9fc3df"); texto("Toque para pôr a sua foto", W / 2, BY + BH / 2 + 80, 50, "#7aa7c9"); }
+    if (fundo.complete && fundo.naturalWidth) g.drawImage(fundo, 0, 0, W, H);
+    const nome = $("nome").value.trim(), lh = nome ? 136 : 92, ly = BY + 26;
+    g.fillStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.roundRect(W / 2 - 300, ly, 600, lh, 32); g.fill();
+    mao("Feliz 2027! 🎉", W / 2, ly + 48, 70, "#1f4fa8");
+    if (nome) mao(nome, W / 2, ly + 104, 48, "#5a3a22");
   }
 
   // escolher a foto
@@ -159,7 +146,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   });
   const solta = () => { arr = null; };
   tela.addEventListener("pointerup", solta); tela.addEventListener("pointercancel", solta);
-  tela.addEventListener("wheel", (e) => { if (!foto) return; e.preventDefault(); zoom = Math.max(1, Math.min(3, zoom * (e.deltaY < 0 ? 1.06 : 0.94))); $("zoom").value = zoom; desenhar(); }, { passive: false });
+  tela.addEventListener("wheel", (e) => { if (!foto) return; e.preventDefault(); zoom = Math.max(0.5, Math.min(3, zoom * (e.deltaY < 0 ? 1.06 : 0.94))); $("zoom").value = zoom; desenhar(); }, { passive: false });
 
   // baixar / mandar
   const arquivo = () => new Promise((ok) => tela.toBlob(ok, "image/jpeg", 0.92));
