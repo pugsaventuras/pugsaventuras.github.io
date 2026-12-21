@@ -5,8 +5,10 @@
     const TEMAS = [
       { nome: "halloween", de: "2026-10-24T03:00:00Z", ate: "2026-11-02T03:00:00Z", banner: "imagens/banner-halloween.jpg", alt: "Festinha de Halloween: a Joy de abobrinha e a Jane de bruxinha.",
         musica: "halloween", musicaDesde: "2026-10-29T14:00:00Z" },  // música de fundo do site = a música da data (depois que ela for lançada)
-      { nome: "natal", de: "2026-12-01T03:00:00Z", ate: "2027-01-07T03:00:00Z", banner: "imagens/banner-natal.jpg", alt: "Feliz Natal! A Joy e a Jane de gorrinho de Papai Noel na neve, do lado da árvore de Natal.",
+      { nome: "natal", de: "2026-12-01T03:00:00Z", ate: "2026-12-26T03:00:00Z", banner: "imagens/banner-natal.jpg", alt: "Feliz Natal! A Joy e a Jane de gorrinho de Papai Noel na neve, do lado da árvore de Natal.",
         musica: "natal", contagem: true },  // música de Natal no site desde 03/12 (a Joice pediu: "a musiquinha não tá de Natal")
+      // Ano Novo (Joice, 17/12): de 26/12 até o Dia de Reis. Jogo dos fogos + moldura "Feliz 2027!".
+      { nome: "anonovo", de: "2026-12-26T03:00:00Z", ate: "2027-01-07T03:00:00Z", banner: "imagens/banner-anonovo.jpg", alt: "Feliz Ano Novo! A Joy e a Jane de chapeuzinho de festa, com fogos no céu.", contagem: true },
     ];
     const q = new URLSearchParams(location.search).get("tema"), t = Date.now();
     const tema = q ? (q === "normal" ? "" : q) : ((TEMAS.find((x) => t >= Date.parse(x.de) && t < Date.parse(x.ate)) || {}).nome || "");
@@ -15,6 +17,14 @@
     const info = TEMAS.find((x) => x.nome === tema);
     if (info && info.musica && (q || !info.musicaDesde || t >= Date.parse(info.musicaDesde))) window.PUGS_MUSICA_TEMA = info.musica;
     // flocos de neve caindo (só no Natal)
+    // confete caindo no Ano Novo
+    if (tema === "anonovo") document.addEventListener("DOMContentLoaded", () => {
+      if (/admin|entrar/.test(location.pathname)) return;
+      const n = document.createElement("div"); n.className = "neve-natal confete-anonovo"; n.setAttribute("aria-hidden", "true");
+      const cs = ["#ffd23f", "#ff7ac8", "#4da6ff", "#4ddc6b", "#ff9a3c", "#b07cff"];
+      for (let i = 0; i < 18; i++) { const f = document.createElement("span"); f.textContent = i % 3 ? "■" : "✦"; f.style.color = cs[i % cs.length]; f.style.left = Math.random() * 100 + "%"; f.style.fontSize = 8 + Math.random() * 10 + "px"; f.style.animationDuration = 8 + Math.random() * 9 + "s"; f.style.animationDelay = -Math.random() * 16 + "s"; n.appendChild(f); }
+      document.body.appendChild(n);
+    });
     if (tema === "natal") document.addEventListener("DOMContentLoaded", () => {
       if (/admin|entrar/.test(location.pathname)) return;
       const n = document.createElement("div"); n.className = "neve-natal"; n.setAttribute("aria-hidden", "true");
@@ -30,7 +40,13 @@
         const hoje = Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate()), natal = Date.UTC(ano, 11, 25);
         const falta = Math.round((natal - hoje) / 864e5);
         const txt = falta > 1 ? "🎄 Faltam <b>" + falta + "</b> dias para o Natal! 🎁" : falta === 1 ? "🎄 Amanhã é Natal! 🎁" : falta === 0 ? "🎄 Feliz Natal! Um lambeijo bem grande da Joy e da Jane! 🎁" : "🎆 Feliz Ano Novo! Um lambeijo bem grande da Joy e da Jane! ✨";
-        const d = document.createElement("div"); d.className = "contagem-natal"; d.innerHTML = txt + '<br><a href="arvore.html">🎄 Enfeitar a árvore</a> <a href="moldura-natal.html">📸 Foto de Natal</a>';
+        let html = txt + '<br><a href="arvore.html">🎄 Enfeitar a árvore</a> <a href="moldura-natal.html">📸 Foto de Natal</a>';
+        if (tema === "anonovo") {
+          const ano = agora.getMonth() === 11 ? agora.getFullYear() + 1 : agora.getFullYear(), rev = Date.UTC(ano, 0, 1), f2 = Math.round((rev - hoje) / 864e5);
+          const t2 = f2 > 1 ? "🎆 Faltam <b>" + f2 + "</b> dias para o Ano Novo! ✨" : f2 === 1 ? "🎆 Amanhã é Ano Novo! ✨" : "🎆 Feliz " + ano + "! Um lambeijo bem grande da Joy e da Jane! ✨";
+          html = t2 + '<br><a href="fogos.html">🎆 Soltar fogos</a> <a href="moldura-anonovo.html">📸 Foto de Ano Novo</a>';
+        }
+        const d = document.createElement("div"); d.className = "contagem-natal"; d.innerHTML = html;
         im.closest(".banner").insertAdjacentElement("afterend", d);
       }
     });
