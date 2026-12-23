@@ -121,8 +121,15 @@ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; pic
 <div class="foto "><img src="imagens/capa-ep10.jpg" alt="Capa do Episódio 10: A Joy vai ao casamento!" loading="lazy"></div>
 <h2>Episódio 10 · A Joy vai ao casamento!</h2>
 <p class="quando">Estreia quarta, 09/12, às 19h (Brasília)</p>
-<p>Dia de festa! A tia Van e o tio Zé vão casar, e a Joy foi toda arrumada. Teve os Homens de Preto cuidando da festa, o Vitor e a Clarinha entrando de mãos dadas com os balões, chuva de papel colorido, foto com todo mundo... e de noite, UNO na chácara com a Joy deitada na cabeça da vovó Lucy!</p>
+<p>Dia de festa! A tia Van e o tio Zé vão casar, e a Joy foi toda arrumada. Teve os Homens de Preto cuidando da festa, o Vitor e a Clarinha entrando de mãos dadas com os balões, chuva de papel colorido, foto com todo mundo... e de noite, joguinho de cartas na chácara com a Joy deitada na cabeça da vovó Lucy!</p>
 <p class="licao"><b>Lição:</b> casar é prometer cuidar um do outro pra sempre... e amigo de verdade segura a mão da gente quando dá medo.</p>
+</article>
+<article class="cartao" data-ep="natal">
+<div class="foto"><iframe src="https://www.youtube-nocookie.com/embed/gvFr2_HZxr4" title="Pugs Aventuras - Especial de Natal: O Primeiro Natal da Joy!" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<h2>🎄 Especial de Natal · O Primeiro Natal da Joy!</h2>
+<p class="quando" data-estreia="2026-12-23T22:00:00Z">Estreia quarta, 23/12, às 19h (Brasília) · 16h (Texas)</p>
+<p>A Joy conheceu o Natal pela primeira vez: viu uma árvore gigante, o Papai Noel passando com a banda, conheceu o Tony e a Valentina... e descobriu que a família cresce!</p>
+<p class="licao"><b>Pergunta para os amiguinhos:</b> com quem você vai passar o Natal?</p>
 </article>
 </div>
 <div class="patinhas" aria-hidden="true">🐾 🐾 🐾</div>
@@ -172,4 +179,5 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
 })();
 </script>
 <script src="sons.js"></script>
+<script>document.querySelectorAll("[data-estreia]").forEach((q)=>{if(Date.now()>=Date.parse(q.dataset.estreia))q.textContent="Já está no ar! 🎉";});</script>
 </body></html>
