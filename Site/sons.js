@@ -291,3 +291,5 @@ const PugsSom = (() => {
   });
   return api;
 })();
+
+window.PugsSom = PugsSom; // jogos que checam window.PugsSom (fogos, frutas, caixinha) passam a ter som (27/12)
