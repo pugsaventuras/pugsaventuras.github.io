@@ -94,8 +94,8 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     const gg = c.createGain(); gg.gain.setValueAtTime(vol, t); gg.gain.exponentialRampToValueAtTime(0.001, t + dur);
     s.connect(f).connect(gg).connect(c.destination); s.start(t);
   }
-  const subir = () => ruido(0.7, { de: 600, para: 3500, vol: 0.06, q: 2 });
-  const estourar = (q) => { ruido(0.9, { de: 900, para: 120, vol: 0.45, quando: q || 0, q: 0.6 }); ruido(1.2, { de: 5000, para: 2500, vol: 0.05, quando: (q || 0) + 0.15, q: 1 }); };
+  const subir = () => ruido(0.6, { de: 900, para: 2600, vol: 0.025, q: 2 }); // bem baixinho (Joice 27/12: "da até medo")
+  const estourar = (q) => { ruido(0.35, { de: 2200, para: 900, vol: 0.06, quando: q || 0, q: 0.8 }); ruido(0.9, { de: 6000, para: 3500, vol: 0.035, quando: (q || 0) + 0.08, q: 1.2 }); }; // "puf" suave + brilhinho, sem estrondo
 
   const foguetes = [], faiscas = [];
   function lancar(x, y, cor, falarCor) {
@@ -141,7 +141,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   function aleatorio(falar) { lancar(W * (0.15 + Math.random() * 0.7), H * (0.08 + Math.random() * 0.17), CORES[Math.floor(Math.random() * CORES.length)], falar); }
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   $("contar").onclick = async () => {
-    if (contando) return; contando = true; ac(); if (window.PugsSom && PugsSom.calar) PugsSom.calar(true); $("viva").hidden = true; $("dica").hidden = true;
+    if (contando) return; contando = true; ac(); if (window.PugsSom && PugsSom.volumeMusica) PugsSom.volumeMusica(0.18); $("viva").hidden = true; $("dica").hidden = true;
     const num = $("num"); num.hidden = false;
     for (let n = 10; n >= 0; n--) {
       num.textContent = n; num.classList.add("pulo"); setTimeout(() => num.classList.remove("pulo"), 200);
@@ -152,7 +152,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     num.hidden = true; $("viva").hidden = false;
     if (window.PugsSom) PugsSom.festa();
     for (let i = 0; i < 18; i++) { setTimeout(() => aleatorio(false), i * 220); }
-    await espera(5000); contando = false; if (window.PugsSom && PugsSom.calar) PugsSom.calar(false);
+    await espera(5000); contando = false; if (window.PugsSom && PugsSom.volumeMusica) PugsSom.volumeMusica(0.4);
   };
   // Sobe e desce (21/12, junto com a musiquinha de Ano Novo): toca de 1 a 10 (os foguetinhos sobem), depois de 10 a 1 (estouram).
   const sd = $("sd");
@@ -160,7 +160,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   $("sobedesce").onclick = () => {
     if (contando) return; contando = true; ac(); $("viva").hidden = true; $("dica").hidden = true; $("num").hidden = true;
     sd.innerHTML = ""; let fase = "sobe", prox = 1; const bts = [];
-    if (window.PugsSom && PugsSom.calar) PugsSom.calar(true); // música pausa para ouvir os números
+    if (window.PugsSom && PugsSom.volumeMusica) PugsSom.volumeMusica(0.18); // música abaixa para ouvir os números
     const fala = (t, k) => { if (window.PugsSom) PugsSom.falar(t, k); };
     const NOMES = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"];
     const pede = (n) => { msg("Cadê o " + n + "? 👆"); if (window.PugsSom) PugsSom.numero(n); pisca(n); }; // a voz fala o número da vez (Joice 27/12)
@@ -199,14 +199,14 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
           $("viva").hidden = false; $("viva").textContent = "Feliz Ano Novo! Pum, pum, pum! 🎉";
           if (window.PugsSom) { PugsSom.falar("Feliz Ano Novo! Pum, pum, pum!", "ano-novo-feliz"); PugsSom.festa(); }
           for (let i = 0; i < 18; i++) setTimeout(() => aleatorio(false), i * 220);
-          await espera(5000); sd.innerHTML = ""; $("viva").textContent = "Feliz Ano Novo! 🎉"; contando = false; if (window.PugsSom && PugsSom.calar) PugsSom.calar(false);
+          await espera(5000); sd.innerHTML = ""; $("viva").textContent = "Feliz Ano Novo! 🎉"; contando = false; if (window.PugsSom && PugsSom.volumeMusica) PugsSom.volumeMusica(0.4);
         }
       }
     }
   };
   $("show").onclick = () => { ac(); for (let i = 0; i < 8; i++) setTimeout(() => aleatorio(i % 3 === 0), i * 450); };
   if (window.PugsSom) PugsSom.preparar(Array.from({ length: 11 }, (_, i) => "numero-" + i).concat(CORES.map((c) => "cor-" + c.k), ["ano-novo-feliz", "ano-novo-la-no-alto", "anonovo-vitor-regressiva", "anonovo-vitor-vamos-contar"]));
-  if (window.PugsSom && PugsSom.volumeMusica) PugsSom.volumeMusica(0.45);
+  if (window.PugsSom && PugsSom.volumeMusica) PugsSom.volumeMusica(0.4);
 })();
 </script>
 </body></html>
