@@ -163,7 +163,10 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     if (window.PugsSom && PugsSom.volumeMusica) PugsSom.volumeMusica(0.18); // música abaixa para ouvir os números
     const fala = (t, k) => { if (window.PugsSom) PugsSom.falar(t, k); };
     const NOMES = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"];
-    const pede = (n) => { msg("Cadê o " + n + "? 👆"); if (window.PugsSom) PugsSom.numero(n); pisca(n); }; // a voz fala o número da vez (Joice 27/12)
+    let lembrete = null;
+    // mostra e pisca o número da vez; a voz fala o número quando começa, quando erra ou se a criança ficar parada (Joice 27/12)
+    const pede = (n, falarJa) => { clearTimeout(lembrete); msg("Cadê o " + n + "? 👆"); pisca(n); if (falarJa && window.PugsSom) PugsSom.numero(n);
+      lembrete = setTimeout(() => { if (prox === n && (fase === "sobe" || fase === "desce")) pede(n, true); }, 5000); };
     msg("Vamos contar até dez!");
     const ordem = [7, 2, 9, 4, 1, 6, 10, 3, 8, 5]; // embaralhado embaixo
     ordem.forEach((n, i) => {
@@ -174,26 +177,27 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       sd.appendChild(b); bts[n] = b;
     });
     function pisca(n) { const c = bts[n]; if (!c) return; c.classList.remove("pisca"); void c.offsetWidth; c.classList.add("pisca"); }
-    (async () => { fala("Vamos contar até dez!", "anonovo-vitor-vamos-contar"); await espera(2600); if (fase === "sobe" && prox === 1) pede(1); })();
+    (async () => { fala("Vamos contar até dez!", "anonovo-vitor-vamos-contar"); await espera(2600); if (fase === "sobe" && prox === 1) pede(1, true); })();
     async function toque(b, n, cor) {
-      if (n !== prox || fase === "espera") { if (fase !== "espera") pede(prox); return; }
-      if (window.PugsSom) PugsSom.numero(n);
+      if (n !== prox || fase === "espera") { if (fase !== "espera") pede(prox, true); return; }
+      clearTimeout(lembrete);
+      if (window.PugsSom) PugsSom.falar(String(n), "vitor-numero-" + n); // o Vitor conta o número que a criança acertou
       if (fase === "sobe") {
         subir(); b.style.left = (8 + (n - 1) * 9.4) + "%"; b.style.top = (31 - Math.sin((n - 1) / 9 * Math.PI) * 12 - (n - 1) * 0.6) + "%";
         prox++;
-        if (n < 10) setTimeout(() => { if (fase === "sobe" && prox === n + 1) pede(prox); }, 900);
+        if (n < 10) setTimeout(() => { if (fase === "sobe" && prox === n + 1) pede(prox, false); }, 900);
         if (n === 10) {
           fase = "espera"; await espera(1100);
           if (window.PugsSom) PugsSom.falar("Lá no alto!", "ano-novo-la-no-alto");
           msg("Lá no alto! ✨"); await espera(1800);
           msg("E agora, a contagem regressiva!"); fala("E agora... a contagem regressiva!", "anonovo-vitor-regressiva"); await espera(3500);
-          fase = "desce"; prox = 10; pede(10);
+          fase = "desce"; prox = 10; pede(10, true);
         }
       } else if (fase === "desce") {
         const r = b.getBoundingClientRect(), rc = cena.getBoundingClientRect();
         explodir({ x: r.left - rc.left + r.width / 2, y: r.top - rc.top + r.height / 2, cor, falar: false });
         b.classList.add("some"); prox--;
-        if (n > 1) setTimeout(() => { if (fase === "desce" && prox === n - 1) pede(prox); }, 900);
+        if (n > 1) setTimeout(() => { if (fase === "desce" && prox === n - 1) pede(prox, false); }, 900);
         if (n === 1) {
           fase = "fim"; msg(""); await espera(700);
           $("viva").hidden = false; $("viva").textContent = "Feliz Ano Novo! Pum, pum, pum! 🎉";
@@ -205,7 +209,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     }
   };
   $("show").onclick = () => { ac(); for (let i = 0; i < 8; i++) setTimeout(() => aleatorio(i % 3 === 0), i * 450); };
-  if (window.PugsSom) PugsSom.preparar(Array.from({ length: 11 }, (_, i) => "numero-" + i).concat(CORES.map((c) => "cor-" + c.k), ["ano-novo-feliz", "ano-novo-la-no-alto", "anonovo-vitor-regressiva", "anonovo-vitor-vamos-contar"]));
+  if (window.PugsSom) PugsSom.preparar(Array.from({ length: 11 }, (_, i) => "numero-" + i).concat(CORES.map((c) => "cor-" + c.k), ["ano-novo-feliz", "ano-novo-la-no-alto", "anonovo-vitor-regressiva", "anonovo-vitor-vamos-contar"], Array.from({ length: 10 }, (_, i) => "vitor-numero-" + (i + 1))));
   if (window.PugsSom && PugsSom.volumeMusica) PugsSom.volumeMusica(0.4);
 })();
 </script>
