@@ -8,7 +8,7 @@
       { nome: "natal", de: "2026-12-01T03:00:00Z", ate: "2026-12-26T03:00:00Z", banner: "imagens/banner-natal.jpg", alt: "Feliz Natal! A Joy e a Jane de gorrinho de Papai Noel na neve, do lado da árvore de Natal.",
         musica: "natal", contagem: true },  // música de Natal no site desde 03/12 (a Joice pediu: "a musiquinha não tá de Natal")
       // Ano Novo (Joice, 17/12): de 26/12 até o Dia de Reis. Jogo dos fogos + moldura "Feliz 2027!".
-      { nome: "anonovo", de: "2026-12-26T03:00:00Z", ate: "2027-01-07T03:00:00Z", banner: "imagens/banner-anonovo.jpg", alt: "Feliz Ano Novo! A Joy e a Jane de chapeuzinho de festa, com fogos no céu.", contagem: true },
+      { nome: "anonovo", de: "2026-12-26T03:00:00Z", ate: "2027-01-07T03:00:00Z", banner: "imagens/banner-anonovo.jpg", alt: "Feliz Ano Novo! A Joy e a Jane de chapeuzinho de festa, com fogos no céu.", contagem: true, musica: "anonovo" },
       // Férias de Verão (07/01 até o Carnaval) e Carnaval 2027 (terça 09/02).
       { nome: "verao", de: "2027-01-07T03:00:00Z", ate: "2027-02-06T03:00:00Z", banner: "imagens/banner-verao.jpg", alt: "Férias de verão! A Joy e a Jane de óculos de sol na praia.",
         faixa: '☀️ Férias de verão com a Joy e a Jane! 🏖️<br><a href="moldura-verao.html">📸 Foto de Férias</a>' },
@@ -281,7 +281,7 @@ const PugsSom = (() => {
     const b = document.createElement("button"); b.type = "button"; b.className = "botao som";
     const pinta = () => { b.textContent = ligado ? "🔊" : "🔇"; b.setAttribute("aria-label", ligado ? "Desligar o som" : "Ligar o som"); };
     pinta(); b.onclick = () => { api.alternar(); pinta(); }; topo.appendChild(b);
-    const nome = { pintar: "pintar", "quebra-cabeca": "quebra", "jogo-da-memoria": "memoria", album: "site", "escrever-nome": "nome", "onde-esta-a-joy": "joy", cuidar: "site", "estoura-baloes": "joy", frutas: "frutas", sitio: "sitio", pescaria: "pescaria", domino: "domino", uno: "domino", toporuma: "domino", arvore: "natal-jogo", "moldura-natal": "natal-jogo", bolhas: "bolhas", brincar: "bolinha", "labirinto-dupla": "labirinto-dupla", banho: (Date.now() >= Date.parse("2026-11-07T15:00:00Z") ? "banho" : "joy") }[pagina];
+    const nome = { fogos: "anonovo", pintar: "pintar", "quebra-cabeca": "quebra", "jogo-da-memoria": "memoria", album: "site", "escrever-nome": "nome", "onde-esta-a-joy": "joy", cuidar: "site", "estoura-baloes": "joy", frutas: "frutas", sitio: "sitio", pescaria: "pescaria", domino: "domino", uno: "domino", toporuma: "domino", arvore: "natal-jogo", "moldura-natal": "natal-jogo", bolhas: "bolhas", brincar: "bolinha", "labirinto-dupla": "labirinto-dupla", banho: (Date.now() >= Date.parse("2026-11-07T15:00:00Z") ? "banho" : "joy") }[pagina];
     if (nome) {
       qual = nome;
       const bm = document.createElement("button"); bm.type = "button"; bm.className = "botao som";
