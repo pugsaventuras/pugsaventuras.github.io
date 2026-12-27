@@ -33,7 +33,7 @@
 .fg-bt.pisca{animation:fgpisca .5s 3}
 @keyframes fgpisca{50%{transform:scale(1.35);box-shadow:0 0 30px #fff}}
 .fg-bt.some{opacity:0;transform:scale(1.8);pointer-events:none}
-.fg-msg{position:absolute;left:4%;right:4%;top:4%;text-align:center;pointer-events:none}
+.fg-msg{position:absolute;left:4%;right:4%;bottom:3%;text-align:center;pointer-events:none}
 .fg-msg span{display:inline-block;background:rgba(255,255,255,.94);color:var(--marrom);font:700 clamp(1rem,4.5vw,1.3rem) Fredoka,Arial,sans-serif;border-radius:999px;padding:6px 16px}
 .fg-pais{max-width:560px;margin:14px auto 0;text-align:center;background:#fff8e6;border:2px dashed var(--marrom);border-radius:16px;padding:10px 14px}
 </style>
@@ -172,7 +172,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     ordem.forEach((n, i) => {
       const b = document.createElement("button"); b.type = "button"; b.className = "fg-bt"; b.textContent = n;
       const cor = CORES[(n - 1) % CORES.length]; b.style.background = cor.c; b.dataset.n = n;
-      b.style.left = (12 + (i % 5) * 19) + "%"; b.style.top = (i < 5 ? 81 : 92) + "%";
+      b.style.left = (12 + (i % 5) * 19) + "%"; b.style.top = (i < 5 ? 34 : 44) + "%"; // no céu livre, acima do Vitor e das cachorrinhas
       b.addEventListener("pointerdown", (e) => { e.stopPropagation(); toque(b, n, cor); });
       sd.appendChild(b); bts[n] = b;
     });
@@ -183,7 +183,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       clearTimeout(lembrete);
       if (window.PugsSom) PugsSom.falar(String(n), "vitor-numero-" + n); // o Vitor conta o número que a criança acertou
       if (fase === "sobe") {
-        subir(); b.style.left = (8 + (n - 1) * 9.4) + "%"; b.style.top = (31 - Math.sin((n - 1) / 9 * Math.PI) * 12 - (n - 1) * 0.6) + "%";
+        subir(); b.style.left = (8 + (n - 1) * 9.4) + "%"; b.style.top = (24 - Math.sin((n - 1) / 9 * Math.PI) * 10 - (n - 1) * 0.3) + "%";
         prox++;
         if (n < 10) setTimeout(() => { if (fase === "sobe" && prox === n + 1) pede(prox, false); }, 900);
         if (n === 10) {
