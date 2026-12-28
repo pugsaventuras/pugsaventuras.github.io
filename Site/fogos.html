@@ -23,9 +23,6 @@
 <style>
 .fg-cena{position:relative;max-width:min(560px,100%);margin:0 auto;aspect-ratio:9/14;max-height:calc(100dvh - 170px);border:4px solid var(--marrom);border-radius:26px;overflow:hidden;background:#10234a url('imagens/jogos/fogos-fundo.jpg') center bottom/cover no-repeat;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
 .fg-cena canvas{position:absolute;inset:0;width:100%;height:100%}
-.fg-chao{position:absolute;left:0;right:0;bottom:0;height:52%;background:url('imagens/jogos/fogos-fundo.jpg') center bottom/auto 192.3% no-repeat;pointer-events:none;transform-origin:50% 100%}
-.fg-chao.pula{animation:fgpula .55s ease-out}
-@keyframes fgpula{0%{transform:none}35%{transform:translateY(-4%) scaleY(1.02)}70%{transform:translateY(1%)}100%{transform:none}}
 .fg-cor{color:var(--c);text-shadow:0 2px 0 rgba(0,0,0,.25)}
 .fg-num{position:absolute;left:0;right:0;top:20%;text-align:center;font:700 clamp(5rem,30vw,11rem) Fredoka,Arial,sans-serif;color:#fff;text-shadow:0 6px 0 #c0392b,0 0 30px rgba(255,215,64,.9);pointer-events:none;transition:transform .25s}
 .fg-num.pulo{transform:scale(1.25)}
@@ -44,7 +41,6 @@
 <div class="jogo-topo"><a class="botao" href="index.html">← Início</a><h1 class="jogo-titulo">Fogos de Ano Novo da Joy e da Jane 🎆</h1></div>
 <p class="jogo-dica">Toque no céu para soltar fogos! A Joy fala a cor de cada fogo. E quando quiser, aperte <b>Contagem!</b> para contar de 10 até 0 com a gente, ou <b>Sobe e desce!</b> para contar de 1 a 10 e depois de 10 a 1. 🥳</p>
 <div class="fg-cena" id="cena" aria-label="Céu de Ano Novo com a Joy e a Jane. Toque para soltar fogos.">
-  <div class="fg-chao" id="chao"></div>
   <canvas id="tela"></canvas>
   <div class="fg-num" id="num" hidden></div>
   <div class="fg-viva" id="viva" hidden>Feliz Ano Novo! 🎉</div>
@@ -84,7 +80,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     { k: "rosa", c: "#ff7ac8" }, { k: "roxo", c: "#b07cff" }, { k: "laranja", c: "#ff9a3c" },
   ];
   // o Vitor, a Joy e a Jane dão um pulinho de alegria (Joice 27/12: "não se move")
-  const pular = () => { const c = $("chao"); if (!c) return; c.classList.remove("pula"); void c.offsetWidth; c.classList.add("pula"); };
+  const pular = () => {}; const _pularAntigo = () => { const c = $("chao"); if (!c) return; c.classList.remove("pula"); void c.offsetWidth; c.classList.add("pula"); };
   const NOME_COR = { vermelho: "Vermelho", azul: "Azul", verde: "Verde", amarelo: "Amarelo", rosa: "Rosa", roxo: "Roxo", laranja: "Laranja" };
   let corTimer = null;
   function mostraCor(cor) { if (contando) return; $("dica").hidden = true; const m = $("msg"); m.firstElementChild.innerHTML = '<span class="fg-cor" style="--c:' + cor.c + '">' + NOME_COR[cor.k] + '!</span> 🎆'; m.hidden = false; clearTimeout(corTimer); corTimer = setTimeout(() => { if (!contando) m.hidden = true; }, 1400); }
@@ -150,6 +146,9 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   });
   function aleatorio(falar) { lancar(W * (0.15 + Math.random() * 0.7), H * (0.08 + Math.random() * 0.17), CORES[Math.floor(Math.random() * CORES.length)], falar); }
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  // fim: toca o finalzinho da musiquinha do Vitor ("um abraço bem apertado em quem você ama...") (Joice 28/12)
+  function fimComMusica() { const S = typeof PugsSom !== "undefined" && PugsSom; if (!S) return;
+    S.falar("Feliz Ano Novo!", "anonovo-final-musica"); }
   $("contar").onclick = async () => {
     if (contando) return; contando = true; ac(); if ((typeof PugsSom !== "undefined" && PugsSom) && PugsSom.volumeMusica) PugsSom.volumeMusica(0.18); $("viva").hidden = true; $("dica").hidden = true;
     const num = $("num"); num.hidden = false;
@@ -160,9 +159,9 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
       await espera(Math.max(0, 950 - (Date.now() - t0)));
     }
     num.hidden = true; $("viva").hidden = false;
-    if ((typeof PugsSom !== "undefined" && PugsSom)) PugsSom.festa();
+    if ((typeof PugsSom !== "undefined" && PugsSom)) { PugsSom.festa(); fimComMusica(); }
     for (let i = 0; i < 18; i++) { setTimeout(() => aleatorio(false), i * 220); } [0, 600, 1200].forEach((t) => setTimeout(pular, t));
-    await espera(5000); contando = false; if ((typeof PugsSom !== "undefined" && PugsSom) && PugsSom.volumeMusica) PugsSom.volumeMusica(0.4);
+    await espera(8500); contando = false; if ((typeof PugsSom !== "undefined" && PugsSom) && PugsSom.volumeMusica) PugsSom.volumeMusica(0.4);
   };
   // Sobe e desce (21/12, junto com a musiquinha de Ano Novo): toca de 1 a 10 (os foguetinhos sobem), depois de 10 a 1 (estouram).
   const sd = $("sd");
@@ -210,10 +209,10 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
         if (n > 1) setTimeout(() => { if (fase === "desce" && prox === n - 1) pede(prox, false); }, 900);
         if (n === 1) {
           fase = "fim"; msg(""); await espera(700);
-          $("viva").hidden = false; $("viva").textContent = "Feliz Ano Novo! Pum, pum, pum! 🎉";
-          if ((typeof PugsSom !== "undefined" && PugsSom)) { PugsSom.falar("Feliz Ano Novo! Pum, pum, pum!", "ano-novo-feliz"); PugsSom.festa(); }
+          $("viva").hidden = false; $("viva").textContent = "Feliz Ano Novo! 🎉";
+          if ((typeof PugsSom !== "undefined" && PugsSom)) { PugsSom.festa(); fimComMusica(); }
           for (let i = 0; i < 18; i++) setTimeout(() => aleatorio(false), i * 220); [0, 600, 1200].forEach((t) => setTimeout(pular, t));
-          await espera(5000); sd.innerHTML = ""; $("viva").textContent = "Feliz Ano Novo! 🎉"; contando = false; if ((typeof PugsSom !== "undefined" && PugsSom) && PugsSom.volumeMusica) PugsSom.volumeMusica(0.4);
+          await espera(8500); sd.innerHTML = ""; $("viva").textContent = "Feliz Ano Novo! 🎉"; contando = false; if ((typeof PugsSom !== "undefined" && PugsSom) && PugsSom.volumeMusica) PugsSom.volumeMusica(0.4);
         }
       }
     }
@@ -224,7 +223,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
     const cores = CORES.slice().sort(() => Math.random() - 0.5).slice(0, 6);
     cores.forEach((cor, i) => setTimeout(() => { lancar(W * (0.2 + Math.random() * 0.6), H * (0.1 + Math.random() * 0.15), cor, true); if (i === cores.length - 1) setTimeout(() => { showRodando = false; pular(); }, 1600); }, i * 1700));
   };
-  if ((typeof PugsSom !== "undefined" && PugsSom)) PugsSom.preparar(Array.from({ length: 11 }, (_, i) => "numero-" + i).concat(CORES.map((c) => "cor-" + c.k), ["ano-novo-feliz", "ano-novo-la-no-alto", "anonovo-vitor-regressiva", "anonovo-vitor-vamos-contar"], Array.from({ length: 10 }, (_, i) => "vitor-numero-" + (i + 1))));
+  if ((typeof PugsSom !== "undefined" && PugsSom)) PugsSom.preparar(Array.from({ length: 11 }, (_, i) => "numero-" + i).concat(CORES.map((c) => "cor-" + c.k), ["anonovo-final-musica", "ano-novo-la-no-alto", "anonovo-vitor-regressiva", "anonovo-vitor-vamos-contar"], Array.from({ length: 10 }, (_, i) => "vitor-numero-" + (i + 1))));
   if ((typeof PugsSom !== "undefined" && PugsSom) && PugsSom.volumeMusica) PugsSom.volumeMusica(0.4);
 })();
 </script>
