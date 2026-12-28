@@ -150,7 +150,7 @@ Site desenvolvido por <a href="https://jgpazotto.com">JG Pazotto</a></small></di
   function fimComMusica() { const S = typeof PugsSom !== "undefined" && PugsSom; if (!S) return;
     S.falar("Feliz Ano Novo!", "anonovo-final-musica"); }
   $("contar").onclick = async () => {
-    if (contando) return; contando = true; ac(); if ((typeof PugsSom !== "undefined" && PugsSom) && PugsSom.volumeMusica) PugsSom.volumeMusica(0.18); $("viva").hidden = true; $("dica").hidden = true;
+    if (contando) return; contando = true; ac(); if ((typeof PugsSom !== "undefined" && PugsSom) && PugsSom.volumeMusica) PugsSom.volumeMusica(0.18); $("viva").hidden = true; $("dica").hidden = true; $("msg").hidden = true;
     const num = $("num"); num.hidden = false;
     for (let n = 10; n >= 0; n--) {
       num.textContent = n; num.classList.add("pulo"); setTimeout(() => num.classList.remove("pulo"), 200);
